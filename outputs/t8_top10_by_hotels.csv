@@ -1,0 +1,11 @@
+rank,osm_id,name,category,area_id,neighbourhood,has_wiki,hotels_within_1km,priced_within_1km,affordable_within_1km,budget_per_night,cheapest_hotel_id,cheapest_hotel_name,cheapest_hotel_nightly,cheapest_hotel_provider,check_in,nights,guests,lat,lon,osm_url
+1,node/12917522000,Museum of Broadway,museum,18,Precinct 18,False,277,166,32,250.0,g60763-d121981,Americana Inn,139.0,Trip.com,2027-03-15,3,2,40.7575933,-73.9843375,https://www.openstreetmap.org/node/12917522000
+2,node/3597257542,Le Carrousel,attraction,14,Precinct 14,True,276,172,33,250.0,g60763-d121981,Americana Inn,139.0,Trip.com,2027-03-15,3,2,40.7534287,-73.9838795,https://www.openstreetmap.org/node/3597257542
+3,way/702492597,Diamond District,attraction,18,Precinct 18,True,273,164,27,250.0,g60763-d121981,Americana Inn,139.0,Trip.com,2027-03-15,3,2,40.7573718,-73.9801578,https://www.openstreetmap.org/way/702492597
+4,way/265302076,Stephen A. Schwarzman Building,attraction,14,Precinct 14,True,272,164,27,250.0,g60763-d121981,Americana Inn,139.0,Trip.com,2027-03-15,3,2,40.7532182,-73.9822454,https://www.openstreetmap.org/way/265302076
+5,way/22727025,Bryant Park,attraction,14,Precinct 14,True,270,169,31,250.0,g60763-d121981,Americana Inn,139.0,Trip.com,2027-03-15,3,2,40.7537508,-73.9835384,https://www.openstreetmap.org/way/22727025
+6,way/218327131,Verizon Plaza,park,14,Precinct 14,False,269,160,30,250.0,g60763-d121981,Americana Inn,139.0,Trip.com,2027-03-15,3,2,40.7548157,-73.9851583,https://www.openstreetmap.org/way/218327131
+7,way/113690621,Marsh & McLennan Public Space,park,18,Precinct 18,False,268,164,28,250.0,g60763-d121981,Americana Inn,139.0,Trip.com,2027-03-15,3,2,40.75669,-73.9815898,https://www.openstreetmap.org/way/113690621
+8,way/702540318,Times Square,attraction,14,Precinct 14,True,265,153,32,250.0,g60763-d121981,Americana Inn,139.0,Trip.com,2027-03-15,3,2,40.7572603,-73.9860053,https://www.openstreetmap.org/way/702540318
+9,way/266774911,Times Square Ball,attraction,14,Precinct 14,True,260,151,30,250.0,g60763-d121981,Americana Inn,139.0,Trip.com,2027-03-15,3,2,40.756132,-73.9865766,https://www.openstreetmap.org/way/266774911
+10,node/5258640021,The Ride,attraction,14,Precinct 14,False,256,147,33,250.0,g60763-d23218957,Lamartine Chelsea,123.0,Vio.com,2027-03-15,3,2,40.7549459,-73.991113,https://www.openstreetmap.org/node/5258640021

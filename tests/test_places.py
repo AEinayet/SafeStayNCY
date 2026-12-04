@@ -112,3 +112,47 @@ def test_big_area_rule_merges_parks_but_not_galleries_or_generic_names():
     assert merged == 1 and len(out) == 5
     kept = [r for r in out if r["name"] == "Great Kills Park"][0]
     assert kept["osm_id"] == "node/1" and kept["merged_osm_ids"] == "relation/2"  # wiki wins
+
+
+def _hotel(hid, lat, lon, nightly):
+    return {"hotel_id": hid, "name": hid, "lat": lat, "lon": lon, "area_id": "14",
+            "nightly": nightly, "provider": "Site" if nightly else None}
+
+
+def test_hotels_within_1km_counts_all_priced_and_affordable_separately():
+    a = _row("node/1", "Times Square", 40.7580, -73.9855, cat="attraction")
+    hotels = [
+        _hotel("h1", 40.7590, -73.9850, 300.0),   # ~120 m, over budget
+        _hotel("h2", 40.7600, -73.9860, 180.0),   # ~230 m, affordable
+        _hotel("h3", 40.7570, -73.9840, None),    # ~170 m, no price for the dates
+        _hotel("h4", 40.7700, -73.9855, 90.0),    # ~1.33 km, too far
+    ]
+    r = P.add_hotel_context([a], hotels, budget=250)[0]
+    assert r["hotels_within_1km"] == 3            # unpriced hotels still count
+    assert r["priced_within_1km"] == 2
+    assert r["affordable_within_1km"] == 1
+    assert r["cheapest_hotel_id"] == "h2" and r["cheapest_hotel_nightly"] == 180.0
+
+
+def test_radius_uses_our_haversine_at_the_edge():
+    a = _row("node/1", "A", 40.7580, -73.9855)
+    just_in = _hotel("in", 40.7580 + 0.0089, -73.9855, 100.0)    # ~0.99 km north
+    just_out = _hotel("out", 40.7580 + 0.0091, -73.9855, 100.0)  # ~1.01 km north
+    r = P.add_hotel_context([a], [just_in, just_out])[0]
+    assert geo.haversine_km(40.7580, -73.9855, just_in["lat"], just_in["lon"]) <= 1.0
+    assert r["hotels_within_1km"] == 1 and r["cheapest_hotel_id"] == "in"
+
+
+def test_no_hotels_nearby_leaves_cheapest_blank():
+    a = _row("node/1", "Far Park", 40.55, -74.15, cat="park")
+    r = P.add_hotel_context([a], [_hotel("h", 40.75, -73.98, 100.0)])[0]
+    assert r["hotels_within_1km"] == 0 and r["cheapest_hotel_id"] == ""
+
+
+def test_rank_by_hotels_breaks_ties_with_wiki_tag():
+    rows = [
+        dict(_row("node/1", "Playground", 40.7, -73.9, cat="park"), hotels_within_1km=5, affordable_within_1km=2),
+        dict(_row("node/2", "The Met", 40.7, -73.9, wiki=True), hotels_within_1km=5, affordable_within_1km=0),
+        dict(_row("node/3", "Busy Corner", 40.7, -73.9), hotels_within_1km=9, affordable_within_1km=0),
+    ]
+    assert [r["name"] for r in P.rank_by_hotels(rows)] == ["Busy Corner", "The Met", "Playground"]

@@ -285,3 +285,91 @@ def save_csv(rows, path=ATTRACTIONS_CSV):
         w.writeheader()
         w.writerows(rows)
     return path
+
+
+# ---------------------------------------------------------------------------
+# Task 8 step 2: hotels within 1 km of each attraction
+# ---------------------------------------------------------------------------
+HOTEL_RADIUS_KM = 1.0
+DEFAULT_BUDGET = 250.0   # USD per night before taxes, same meaning as Task 4
+_DEG_LAT_KM = 111.0      # 1 degree of latitude ~ 111 km (used only to skip far hotels fast)
+
+
+def task4_hotels(check_in, nights, guests, allow_live=False):
+    """The Task 4 hotel inventory for these dates: every listed hotel inside an
+    NYC precinct, once each, with its cheapest booking-site nightly rate for
+    the exact dates/guests (None when no site has a price)."""
+    import hotels as H  # imported here so places.py works without Xotelo files
+    priced, _ = H.get_priced_hotels(check_in, nights, guests, allow_live=allow_live)
+    out = []
+    for h in priced.values():
+        if h["area_id"] is None or h["lat"] is None or h["lon"] is None:
+            continue
+        p = h.get("price")
+        out.append({"hotel_id": h["hotel_id"], "name": h["name"],
+                    "lat": float(h["lat"]), "lon": float(h["lon"]),
+                    "area_id": h["area_id"],
+                    "nightly": p["nightly"] if p else None,
+                    "provider": p["cheapest_provider"] if p else None})
+    return out
+
+
+def add_hotel_context(attractions, hotels, budget=DEFAULT_BUDGET, radius_km=HOTEL_RADIUS_KM):
+    """Adds to every attraction (with our own haversine):
+      hotels_within_1km      ALL distinct Task 4 hotels within radius (priced or not)
+      priced_within_1km      those with a price for the dates
+      affordable_within_1km  those whose cheapest nightly rate <= budget (separate count)
+      cheapest_hotel_*       cheapest priced hotel within radius (blank if none)
+    A hotel is counted once, never once per booking site. Returns new rows."""
+    lat_pad = radius_km / _DEG_LAT_KM * 1.05
+    by_lat = sorted(hotels, key=lambda h: h["lat"])
+    lats = [h["lat"] for h in by_lat]
+    import bisect
+    out = []
+    for a in attractions:
+        lo = bisect.bisect_left(lats, a["lat"] - lat_pad)
+        hi = bisect.bisect_right(lats, a["lat"] + lat_pad)
+        near = [h for h in by_lat[lo:hi]
+                if geo.haversine_km(a["lat"], a["lon"], h["lat"], h["lon"]) <= radius_km]
+        priced = [h for h in near if h["nightly"] is not None]
+        cheapest = min(priced, key=lambda h: (h["nightly"], h["name"] or "", h["hotel_id"]),
+                       default=None)
+        row = dict(a)
+        row.update({
+            "hotels_within_1km": len(near),
+            "priced_within_1km": len(priced),
+            "affordable_within_1km": sum(1 for h in priced if h["nightly"] <= budget),
+            "budget_per_night": budget,
+            "cheapest_hotel_id": cheapest["hotel_id"] if cheapest else "",
+            "cheapest_hotel_name": cheapest["name"] if cheapest else "",
+            "cheapest_hotel_nightly": cheapest["nightly"] if cheapest else "",
+            "cheapest_hotel_provider": cheapest["provider"] if cheapest else "",
+        })
+        out.append(row)
+    return out
+
+
+def rank_by_hotels(rows, top=10):
+    """Most hotels within 1 km first. Ties: Wikipedia/Wikidata tag first, then
+    more affordable hotels, then name and OSM id (so the order is stable)."""
+    return sorted(rows, key=lambda r: (-r["hotels_within_1km"], not r["has_wiki"],
+                                       -r["affordable_within_1km"], r["name"], r["osm_id"]))[:top]
+
+
+HOTEL_CONTEXT_COLS = ["rank", "osm_id", "name", "category", "area_id", "neighbourhood",
+                      "has_wiki", "hotels_within_1km", "priced_within_1km",
+                      "affordable_within_1km", "budget_per_night", "cheapest_hotel_id",
+                      "cheapest_hotel_name", "cheapest_hotel_nightly",
+                      "cheapest_hotel_provider", "check_in", "nights", "guests",
+                      "lat", "lon", "osm_url"]
+
+
+def write_hotel_context_csv(path, rows, check_in, nights, guests):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=HOTEL_CONTEXT_COLS, extrasaction="ignore")
+        w.writeheader()
+        for i, r in enumerate(rows, 1):
+            w.writerow({**r, "rank": i, "check_in": str(check_in),
+                        "nights": nights, "guests": guests})
+    return path
