@@ -1,0 +1,26 @@
+# Secrets: never commit real keys (10-mark deduction). Commit .env.example only.
+.env
+.env.*
+!.env.example
+*.key
+secrets*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# Final submission archive (built at the end, not versioned)
+Group47-NewYork-GP2.zip

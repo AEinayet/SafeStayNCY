@@ -1,0 +1,46 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d93526",
+  "chk_in": "2027-03-15",
+  "chk_out": "2027-03-18",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d93526&chk_in=2027-03-15&chk_out=2027-03-18&adults=2",
+ "retrieved_utc": "2026-12-03T23:57:51.098686+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2027-03-15",
+   "chk_out": "2027-03-18",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "Marriott1",
+     "name": "Autograph",
+     "rate": 550,
+     "tax": null
+    },
+    {
+     "code": "BookingCom",
+     "name": "Booking.com",
+     "rate": 496,
+     "tax": null
+    },
+    {
+     "code": "Agoda",
+     "name": "Agoda.com",
+     "rate": 496,
+     "tax": null
+    },
+    {
+     "code": "CtripTA",
+     "name": "Trip.com",
+     "rate": 568,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796342268398
+ }
+}

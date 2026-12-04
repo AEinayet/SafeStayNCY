@@ -1,0 +1,540 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 30,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=30&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:01:03.995478+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 30,
+   "list": [
+    {
+     "name": "Fitzpatrick Grand Central",
+     "key": "g60763-d99327",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d99327-Reviews-Fitzpatrick_Grand_Central-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.5,
+      "count": 3364
+     },
+     "geo": {
+      "latitude": 40.752644,
+      "longitude": -73.97461
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/56/58/fd/hotel-exterior.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Park Lane Hotel NY",
+     "key": "g60763-d93579",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d93579-Reviews-Park_Lane_Hotel_NY-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 1715
+     },
+     "geo": {
+      "latitude": 40.76508,
+      "longitude": -73.975266
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/2e/ed/a0/exterior-park-lane-new.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Freehand New York",
+     "key": "g60763-d12934485",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d12934485-Reviews-Freehand_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.8,
+      "count": 628
+     },
+     "geo": {
+      "latitude": 40.73979,
+      "longitude": -73.98439
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/23/1d/14/38/deluxe-queen-room-at.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Ace Hotel New York",
+     "key": "g60763-d1201072",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1201072-Reviews-Ace_Hotel_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 2880
+     },
+     "geo": {
+      "latitude": 40.74571,
+      "longitude": -73.988365
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/de/00/36/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "DoubleTree by Hilton New York Times Square South",
+     "key": "g60763-d19105227",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d19105227-Reviews-DoubleTree_by_Hilton_New_York_Times_Square_South-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.5,
+      "count": 1128
+     },
+     "geo": {
+      "latitude": 40.754047,
+      "longitude": -73.9929
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/21/5f/64/3c/doubletree-by-hilton.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hard Rock Hotel New York",
+     "key": "g60763-d23627300",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23627300-Reviews-Hard_Rock_Hotel_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.6,
+      "count": 1845
+     },
+     "geo": {
+      "latitude": 40.75984,
+      "longitude": -73.983284
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/23/80/46/93/main-entrance-alicia.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "voco Times Square South New York by IHG",
+     "key": "g60763-d1149404",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1149404-Reviews-Voco_Times_Square_South_New_York_by_IHG-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.6,
+      "count": 819
+     },
+     "geo": {
+      "latitude": 40.754448,
+      "longitude": -73.9941
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/e9/53/9f/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hotel Belleclaire",
+     "key": "g60763-d93390",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d93390-Reviews-Hotel_Belleclaire-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.2,
+      "count": 6334
+     },
+     "geo": {
+      "latitude": 40.782486,
+      "longitude": -73.98117
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/12/72/5f/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Arlo NoMad",
+     "key": "g60763-d10541730",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d10541730-Reviews-Arlo_NoMad-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.6,
+      "count": 2852
+     },
+     "geo": {
+      "latitude": 40.74627,
+      "longitude": -73.98494
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/ab/81/08/arlo-nomad.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Kixby Hotel",
+     "key": "g60763-d99392",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d99392-Reviews-Kixby_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.4,
+      "count": 5442
+     },
+     "geo": {
+      "latitude": 40.750156,
+      "longitude": -73.98599
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/48/b1/93/kixby-is-waiting-to-welcome.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hilton New York Times Square",
+     "key": "g60763-d208453",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d208453-Reviews-Hilton_New_York_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 9074
+     },
+     "geo": {
+      "latitude": 40.75665,
+      "longitude": -73.988815
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/d2/f5/8b/barlounge.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Lucerne Hotel",
+     "key": "g60763-d99281",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d99281-Reviews-The_Lucerne_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.4,
+      "count": 3602
+     },
+     "geo": {
+      "latitude": 40.78343,
+      "longitude": -73.97847
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/25/28/e4/d9/the-lucerne-hotel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hilton Garden Inn NYC Financial Center / Manhattan Downtown",
+     "key": "g60763-d12297961",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d12297961-Reviews-Hilton_Garden_Inn_NYC_Financial_Center_Manhattan_Downtown-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.6,
+      "count": 1759
+     },
+     "geo": {
+      "latitude": 40.70296,
+      "longitude": -74.01228
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/f2/71/27/exterior.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Pestana Park Avenue",
+     "key": "g60763-d19120877",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d19120877-Reviews-Pestana_Park_Avenue-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.8,
+      "count": 886
+     },
+     "geo": {
+      "latitude": 40.750854,
+      "longitude": -73.98015
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/c8/dd/78/pestana-park-avenue.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "INNSiDE New York Nomad",
+     "key": "g60763-d8873263",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d8873263-Reviews-INNSiDE_New_York_Nomad-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.4,
+      "count": 4891
+     },
+     "geo": {
+      "latitude": 40.745975,
+      "longitude": -73.99255
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/e3/a0/b5/innside-new-york-entrance.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "The Knickerbocker Hotel",
+     "key": "g60763-d7255276",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d7255276-Reviews-The_Knickerbocker_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.6,
+      "count": 9421
+     },
+     "geo": {
+      "latitude": 40.755608,
+      "longitude": -73.986275
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/51/ad/20/main-image.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Warwick New York",
+     "key": "g60763-d112064",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d112064-Reviews-Warwick_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 5591
+     },
+     "geo": {
+      "latitude": 40.762466,
+      "longitude": -73.9781
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/70/b6/63/premier-plus-king-room.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hotel Riu Plaza Manhattan Times Square",
+     "key": "g60763-d23124360",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23124360-Reviews-Hotel_Riu_Plaza_Manhattan_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 1393
+     },
+     "geo": {
+      "latitude": 40.758915,
+      "longitude": -73.98361
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/97/84/37/model.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Fairfield by Marriott Inn & Suites New York Manhattan/Central Park",
+     "key": "g60763-d10368723",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d10368723-Reviews-Fairfield_by_Marriott_Inn_Suites_New_York_Manhattan_Central_Park-New_York_City_New_Yor.html",
+     "review_summary": {
+      "rating": 4.1,
+      "count": 791
+     },
+     "geo": {
+      "latitude": 40.770447,
+      "longitude": -73.989685
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/5f/0d/16/exterior.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "New York Marriott Marquis",
+     "key": "g60763-d93507",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d93507-Reviews-New_York_Marriott_Marquis-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.1,
+      "count": 13934
+     },
+     "geo": {
+      "latitude": 40.758854,
+      "longitude": -73.98587
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Pestana CR7 Times Square",
+     "key": "g60763-d23510531",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23510531-Reviews-Pestana_CR7_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.7,
+      "count": 1239
+     },
+     "geo": {
+      "latitude": 40.7507,
+      "longitude": -73.9804
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/54/a1/01/pestana-cr7-times-square.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "West Side YMCA",
+     "key": "g60763-d93627",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d93627-Reviews-West_Side_YMCA-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.2,
+      "count": 1686
+     },
+     "geo": {
+      "latitude": 40.77086,
+      "longitude": -73.98063
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/b0/58/94/welcome-to-the-historic.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Millennium Hotel Broadway Times Square",
+     "key": "g60763-d93486",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d93486-Reviews-Millennium_Hotel_Broadway_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.7,
+      "count": 8288
+     },
+     "geo": {
+      "latitude": 40.75714,
+      "longitude": -73.98472
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/a0/a7/84/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The George Manhattan, Tapestry Collection By Hilton",
+     "key": "g60763-d33378288",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33378288-Reviews-The_George_Manhattan_Tapestry_Collection_By_Hilton-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.6,
+      "count": 123
+     },
+     "geo": {
+      "latitude": 40.812206,
+      "longitude": -73.95433
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/f5/b4/9c/exterior.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Ly New York Hotel",
+     "key": "g60763-d27416412",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d27416412-Reviews-Ly_New_York_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 50
+     },
+     "geo": {
+      "latitude": 40.78345,
+      "longitude": -73.840515
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/ce/d6/fa/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hilton Garden Inn New York/Central Park South-Midtown West",
+     "key": "g60763-d5786212",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d5786212-Reviews-Hilton_Garden_Inn_New_York_Central_Park_South_Midtown_West-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.9,
+      "count": 4323
+     },
+     "geo": {
+      "latitude": 40.7645,
+      "longitude": -73.983116
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/7b/7c/31/hotel-exterior-at-dusk.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Sheraton New York Times Square Hotel",
+     "key": "g60763-d93555",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d93555-Reviews-Sheraton_New_York_Times_Square_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.7,
+      "count": 12459
+     },
+     "geo": {
+      "latitude": 40.762634,
+      "longitude": -73.98202
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/0a/27/e4/exterior.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Arlo Soho",
+     "key": "g60763-d7891458",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d7891458-Reviews-Arlo_Soho-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.7,
+      "count": 4159
+     },
+     "geo": {
+      "latitude": 40.72449,
+      "longitude": -74.00797
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/86/f4/cc/arlo-bicycle-and-message.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Margaritaville Resort Times Square",
+     "key": "g60763-d23462501",
+     "accommodation_type": "Resort",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23462501-Reviews-Margaritaville_Resort_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.5,
+      "count": 970
+     },
+     "geo": {
+      "latitude": 40.755108,
+      "longitude": -73.98815
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/a1/00/89/mom-and-son-enjoying.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Marlton Hotel",
+     "key": "g60763-d4972409",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d4972409-Reviews-The_Marlton_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 1025
+     },
+     "geo": {
+      "latitude": 40.732635,
+      "longitude": -73.99677
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/a9/4f/d7/the-marlton-hotel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796338863658
+ }
+}

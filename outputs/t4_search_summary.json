@@ -1,0 +1,94 @@
+{
+ "request": {
+  "check_in": "2027-03-15",
+  "check_out": "2027-03-18",
+  "nights": 3,
+  "guests": 2,
+  "budget_per_night": 250,
+  "currency": "USD",
+  "month": 3
+ },
+ "answer_a": {
+  "hotel_id": "g60763-d9015308",
+  "name": "Central Park West Hostel",
+  "lat": 40.788612,
+  "lon": -73.97476,
+  "area_id": "24",
+  "neighbourhood": "Precinct 24",
+  "check_in": "2027-03-15",
+  "check_out": "2027-03-18",
+  "nights": 3,
+  "guests": 2,
+  "currency": "USD",
+  "cheapest_provider": "Official Site",
+  "nightly_price": 83.0,
+  "stay_total": 249.0,
+  "taxes_fees": "not included (not reported by Xotelo)",
+  "prices_by_site": "Official Site: 83; Agoda.com: 114; Trip.com: 114; Vio.com: 117",
+  "price_source": "cache",
+  "retrieved_utc": "2026-12-04T00:06:49.185820+00:00",
+  "cache_age": "4 h 21 min"
+ },
+ "answer_b": {
+  "hotel_id": "g60763-d9015308",
+  "name": "Central Park West Hostel",
+  "lat": 40.788612,
+  "lon": -73.97476,
+  "area_id": "24",
+  "neighbourhood": "Precinct 24",
+  "check_in": "2027-03-15",
+  "check_out": "2027-03-18",
+  "nights": 3,
+  "guests": 2,
+  "currency": "USD",
+  "cheapest_provider": "Official Site",
+  "nightly_price": 83.0,
+  "stay_total": 249.0,
+  "taxes_fees": "not included (not reported by Xotelo)",
+  "prices_by_site": "Official Site: 83; Agoda.com: 114; Trip.com: 114; Vio.com: 117",
+  "price_source": "cache",
+  "retrieved_utc": "2026-12-04T00:06:49.185820+00:00",
+  "cache_age": "4 h 21 min"
+ },
+ "message": null,
+ "how_we_pick": "How we pick hotels: we only show hotels that (1) are inside an NYC police precinct, (2) have a real price from a booking site for your exact dates and number of guests, and (3) cost no more than your nightly budget. A hotel's price is its cheapest booking site's nightly rate in USD, before taxes and fees; the stay total is that rate times the number of nights. We never guess a price or reuse one from other dates. Answer (a) is the cheapest such hotel. Answer (b) is the cheapest one outside the five precincts with the most reported incidents in your travel month.",
+ "top5_areas": [
+  "14",
+  "18",
+  "75",
+  "40",
+  "44"
+ ],
+ "top5_note": "STUB: Member 1's get_outlook(month) is not in the repository yet, so these five precincts are a placeholder for testing, not real results.",
+ "sources": [
+  "Hotel list and prices: Xotelo API (data.xotelo.com), location g60763",
+  "Precinct boundaries: NYC Open Data, Police Precincts (y76i-bdw7)"
+ ],
+ "data_status": {
+  "live_prices_ok": true,
+  "live_calls": 0,
+  "newest_price_retrieved_utc": "2026-12-04T01:32:12.800882+00:00",
+  "oldest_price_retrieved_utc": "2026-12-03T23:01:09.773449+00:00",
+  "oldest_cache_age": "5 h 27 min"
+ },
+ "filter_stats": {
+  "listed": 1013,
+  "outside_precincts": 12,
+  "no_price": 554,
+  "not_checked": 0,
+  "live_calls": 0,
+  "cache_hits": 1001,
+  "api_failed": false,
+  "api_error": null,
+  "list_pages": 37,
+  "list_retrieved_oldest": "2026-12-03T23:01:02.958779+00:00",
+  "safestay_hotels": 447,
+  "within_budget": 137,
+  "within_budget_outside_top5": 100
+ },
+ "nearby_selected_hotels": [
+  "g60763-d9015308",
+  "g60763-d23218957"
+ ],
+ "nearby_rows": 243
+}

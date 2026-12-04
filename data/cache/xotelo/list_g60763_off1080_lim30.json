@@ -1,0 +1,21 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 1080,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=1080&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:54:13.112582+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 1080,
+   "list": []
+  },
+  "timestamp": 1796342052609
+ }
+}

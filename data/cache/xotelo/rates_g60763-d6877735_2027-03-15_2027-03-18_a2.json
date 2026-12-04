@@ -1,0 +1,52 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d6877735",
+  "chk_in": "2027-03-15",
+  "chk_out": "2027-03-18",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d6877735&chk_in=2027-03-15&chk_out=2027-03-18&adults=2",
+ "retrieved_utc": "2026-12-04T00:06:33.320341+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2027-03-15",
+   "chk_out": "2027-03-18",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "Marriott1",
+     "name": "Fairfield Inn",
+     "rate": 235,
+     "tax": null
+    },
+    {
+     "code": "BookingCom",
+     "name": "Booking.com",
+     "rate": 234,
+     "tax": null
+    },
+    {
+     "code": "Agoda",
+     "name": "Agoda.com",
+     "rate": 234,
+     "tax": null
+    },
+    {
+     "code": "Vio",
+     "name": "Vio.com",
+     "rate": 234,
+     "tax": null
+    },
+    {
+     "code": "CtripTA",
+     "name": "Trip.com",
+     "rate": 251,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796342790526
+ }
+}

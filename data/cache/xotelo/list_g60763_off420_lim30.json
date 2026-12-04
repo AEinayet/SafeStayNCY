@@ -1,0 +1,540 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 420,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=420&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:53:36.222892+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 420,
+   "list": [
+    {
+     "name": "Nine Orchard",
+     "key": "g60763-d24350794",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d24350794-Reviews-Nine_Orchard-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.7,
+      "count": 76
+     },
+     "geo": {
+      "latitude": 40.71469,
+      "longitude": -73.99208
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/24/f2/e3/32/nine-orchard-exterior.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "The Central Park North",
+     "key": "g60763-d6899174",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6899174-Reviews-The_Central_Park_North-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.6,
+      "count": 117
+     },
+     "geo": {
+      "latitude": 40.799618,
+      "longitude": -73.953766
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/43/72/e0/street--v11510547.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Lowell Hotel",
+     "key": "g60763-d93585",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d93585-Reviews-Lowell_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.7,
+      "count": 702
+     },
+     "geo": {
+      "latitude": 40.76574,
+      "longitude": -73.96922
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/74/a1/b8/exterior-of-the-lowell.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Warren Street Hotel",
+     "key": "g60763-d27416337",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d27416337-Reviews-Warren_Street_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.8,
+      "count": 31
+     },
+     "geo": {
+      "latitude": 40.71557,
+      "longitude": -74.01047
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/c6/ea/d0/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Henn Na Hotel New York",
+     "key": "g60763-d23297468",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23297468-Reviews-Henn_Na_Hotel_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.1,
+      "count": 73
+     },
+     "geo": {
+      "latitude": 40.7523,
+      "longitude": -73.99127
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/f6/df/6d/henn-na-hotel-new-york.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Interfaith Retreats",
+     "key": "g60763-d10036825",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d10036825-Reviews-Interfaith_Retreats-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.2,
+      "count": 32
+     },
+     "geo": {
+      "latitude": 40.748745,
+      "longitude": -73.99568
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/ce/39/2e/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "The New Yorker Hotel",
+     "key": "g60763-d34427180",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34427180-Reviews-The_New_Yorker_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.66762,
+      "longitude": -73.97766
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/19/2b/50/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Sunday Hotel And Residences Formerly Sonder, Battery Park, Financial District",
+     "key": "g60763-d34817991",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34817991-Reviews-Sunday_Hotel_And_Residences_Formerly_Sonder_Battery_Park_Financial_District-New_York_C.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.705734,
+      "longitude": -74.015465
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/59/7a/7a/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Interfaith 21",
+     "key": "g60763-d33259954",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33259954-Reviews-Interfaith_21-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.743645,
+      "longitude": -73.99851
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "City Hall Park",
+     "key": "g60763-d23300953",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23300953-Reviews-City_Hall_Park-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.8,
+      "count": 153
+     },
+     "geo": {
+      "latitude": 40.709965,
+      "longitude": -74.008736
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/91/79/43/sonder-city-hall-park.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Twenty Two New York",
+     "key": "g60763-d28218148",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d28218148-Reviews-The_Twenty_Two_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 9
+     },
+     "geo": {
+      "latitude": 40.73684,
+      "longitude": -73.99174
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/9e/7a/29/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Crosby Street Hotel",
+     "key": "g60763-d1572980",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1572980-Reviews-Crosby_Street_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.8,
+      "count": 948
+     },
+     "geo": {
+      "latitude": 40.723072,
+      "longitude": -73.99744
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/42/0b/c6/crosby-street-hotel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Ned Nomad",
+     "key": "g60763-d24898774",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d24898774-Reviews-The_Ned_Nomad-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 54
+     },
+     "geo": {
+      "latitude": 40.744957,
+      "longitude": -73.98847
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/ca/68/8b/studio.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Henri on 24 Hotel Chelsea, Sonder by Marriott Bonvoy",
+     "key": "g60763-d34221208",
+     "accommodation_type": "Specialty Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34221208-Reviews-Henri_on_24_Hotel_Chelsea_Sonder_by_Marriott_Bonvoy-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.5,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.74326,
+      "longitude": -73.99103
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Harlem Flophouse",
+     "key": "g60763-d504803",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d504803-Reviews-The_Harlem_Flophouse-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.4,
+      "count": 222
+     },
+     "geo": {
+      "latitude": 40.80827,
+      "longitude": -73.95091
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/03/6f/92/89/the-harlem-flophouse.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Comfort Inn Manhattan Midtown West",
+     "key": "g60763-d3502291",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d3502291-Reviews-Comfort_Inn_Manhattan_Midtown_West-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.6,
+      "count": 868
+     },
+     "geo": {
+      "latitude": 40.764145,
+      "longitude": -73.994965
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/56/81/89/entrance.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "BeHome by LuxUrban",
+     "key": "g60763-d12823041",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d12823041-Reviews-BeHome_by_LuxUrban-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3,
+      "count": 145
+     },
+     "geo": {
+      "latitude": 40.760345,
+      "longitude": -73.9878
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/f9/ee/5f/be-home-hotel-by-luxurban.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Court Square Hotel Long Island City New York , Belvilla District 6 Formerly Sonder",
+     "key": "g60763-d34159186",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34159186-Reviews-Court_Square_Hotel_Long_Island_City_New_York_Belvilla_District_6_Formerly_Sonder-New_Y.html",
+     "review_summary": {
+      "rating": 1.7,
+      "count": 9
+     },
+     "geo": {
+      "latitude": 40.745804,
+      "longitude": -73.94496
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/8a/86/ca/facade.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Washington",
+     "key": "g60763-d26684316",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d26684316-Reviews-The_Washington-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 21
+     },
+     "geo": {
+      "latitude": 40.709198,
+      "longitude": -74.013695
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/0f/d3/71/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hotel Moca NYC",
+     "key": "g60763-d27695942",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d27695942-Reviews-Hotel_Moca_NYC-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.3,
+      "count": 7
+     },
+     "geo": {
+      "latitude": 40.848503,
+      "longitude": -73.93143
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/45/57/0f/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Umbrella Hotel Brooklyn",
+     "key": "g60763-d21132238",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21132238-Reviews-Umbrella_Hotel_Brooklyn-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.8,
+      "count": 6
+     },
+     "geo": {
+      "latitude": -2.610258,
+      "longitude": 29.741428
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/1b/3c/3f/umbrella-motel.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Hotel And The City, Empire State Building",
+     "key": "g60763-d21508039",
+     "accommodation_type": "Lodge",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21508039-Reviews-Hotel_And_The_City_Empire_State_Building-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.5,
+      "count": 10
+     },
+     "geo": {
+      "latitude": 40.74736,
+      "longitude": -73.98818
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/partner/bookingcom/photo-o/2e/1b/bb/11/hotel-and-the-city-em.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Skylux Hotel",
+     "key": "g60763-d34732680",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34732680-Reviews-Skylux_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.753387,
+      "longitude": -73.93397
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "NYC Empire Apartments",
+     "key": "g60763-d23997977",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23997977-Reviews-NYC_Empire_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.3,
+      "count": 6
+     },
+     "geo": {
+      "latitude": 40.747208,
+      "longitude": -73.987946
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hotel and the City-Midtown",
+     "key": "g60763-d24944598",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d24944598-Reviews-Hotel_and_the_City_Midtown-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.3,
+      "count": 6
+     },
+     "geo": {
+      "latitude": 40.747322,
+      "longitude": -73.98803
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/46/76/5c/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "101 Hotel",
+     "key": "g60763-d34711284",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34711284-Reviews-101_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.717487,
+      "longitude": -73.99502
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/bc/92/30/cell-like-rooms.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "17john",
+     "key": "g60763-d33430978",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33430978-Reviews-17john-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.1,
+      "count": 13
+     },
+     "geo": {
+      "latitude": 40.70997,
+      "longitude": -74.00874
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/4d/dc/fc/elite-king.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "American Dream Guest House",
+     "key": "g60763-d33007119",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33007119-Reviews-American_Dream_Guest_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.763954,
+      "longitude": -73.99439
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/partner/bookingcom/photo-o/34/3a/c1/4b/photo-of-the-whole-ro.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Four Seasons Hotel New York",
+     "key": "g60763-d113298",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d113298-Reviews-Four_Seasons_Hotel_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.6,
+      "count": 451
+     },
+     "geo": {
+      "latitude": 40.762413,
+      "longitude": -73.97127
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/e9/d2/8e/nyf-lobby.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Aman New York",
+     "key": "g60763-d23951860",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23951860-Reviews-Aman_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.8,
+      "count": 48
+     },
+     "geo": {
+      "latitude": 40.76298,
+      "longitude": -73.974686
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/25/49/0a/c9/aman-new-york-garden.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342014875
+ }
+}

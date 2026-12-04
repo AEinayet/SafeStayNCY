@@ -1,0 +1,532 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 750,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=750&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:53:55.290785+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 750,
+   "list": [
+    {
+     "name": "Hotel Caribe",
+     "key": "g60763-d19275856",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d19275856-Reviews-Hotel_Caribe-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.8258,
+      "longitude": -73.94856
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Bryant Park Studio Apartment Times Square South",
+     "key": "g60763-d20044200",
+     "accommodation_type": "Specialty Inn",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d20044200-Reviews-Bryant_Park_Studio_Apartment_Times_Square_South-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.75289,
+      "longitude": -73.98518
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Prime Residences",
+     "key": "g60763-d33053812",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33053812-Reviews-Prime_Residences-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.756367,
+      "longitude": -73.96843
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "BeHome New York City",
+     "key": "g60763-d23905182",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23905182-Reviews-BeHome_New_York_City-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.763832,
+      "longitude": -73.99314
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Executive Plaza New York City",
+     "key": "g60763-d25384439",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d25384439-Reviews-Executive_Plaza_New_York_City-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.76143,
+      "longitude": -73.98254
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Uptown Manhattan Deluxe Apartments",
+     "key": "g60763-d20952343",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d20952343-Reviews-Uptown_Manhattan_Deluxe_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.81549,
+      "longitude": -73.9431
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Residences in Turtle Bay Monthly Rentals",
+     "key": "g60763-d21409276",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21409276-Reviews-Residences_in_Turtle_Bay_Monthly_Rentals-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.75178,
+      "longitude": -73.97036
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Upper East Side Apartments",
+     "key": "g60763-d17754117",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d17754117-Reviews-Upper_East_Side_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.77973,
+      "longitude": -73.95995
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Allies' Inn Bed and Breakfast",
+     "key": "g60763-d33873958",
+     "accommodation_type": "Specialty B&B",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33873958-Reviews-Allies_Inn_Bed_and_Breakfast-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.81751,
+      "longitude": -73.94678
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Murray Hill Tower Apartments",
+     "key": "g60763-d33042190",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33042190-Reviews-Murray_Hill_Tower_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.74887,
+      "longitude": -73.97319
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Harlem Hospitality House",
+     "key": "g60763-d1947226",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1947226-Reviews-Harlem_Hospitality_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.80733,
+      "longitude": -73.95071
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Deedee's Sky Rise Apartments - Newport 2",
+     "key": "g60763-d34017850",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34017850-Reviews-Deedee_s_Sky_Rise_Apartments_Newport_2-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.72429,
+      "longitude": -74.03776
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "183 Orchard St",
+     "key": "g60763-d33872312",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33872312-Reviews-183_Orchard_St-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.722,
+      "longitude": -73.98847
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hamilton Heights Stylish Apartments",
+     "key": "g60763-d21401394",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21401394-Reviews-Hamilton_Heights_Stylish_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.824856,
+      "longitude": -73.95109
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Modern Loft Apartments, Stylish Design Near Midtown",
+     "key": "g60763-d34359859",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34359859-Reviews-Modern_Loft_Apartments_Stylish_Design_Near_Midtown-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.75856,
+      "longitude": -73.95904
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "My Favorite Place B&B",
+     "key": "g60763-d16929608",
+     "accommodation_type": "Villa",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d16929608-Reviews-My_Favorite_Place_B_B-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.79931,
+      "longitude": -73.94378
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Deficryptowalle",
+     "key": "g60763-d28123199",
+     "accommodation_type": "Cabin/Campground",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d28123199-Reviews-Deficryptowalle-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.71427,
+      "longitude": -74.00597
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Churchill At Sky",
+     "key": "g60763-d23278423",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23278423-Reviews-Churchill_At_Sky-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.76153,
+      "longitude": -73.99878
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Kore Properties 83",
+     "key": "g60763-d1878408",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1878408-Reviews-Kore_Properties_83-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.785133,
+      "longitude": -73.97531
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Apartments by Month Manhattan",
+     "key": "g60763-d34737101",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34737101-Reviews-Apartments_by_Month_Manhattan-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.86687,
+      "longitude": -73.927605
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "NYC Home Suites",
+     "key": "g60763-d20235736",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d20235736-Reviews-NYC_Home_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.8687,
+      "longitude": -73.92214
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Forten at Columbia",
+     "key": "g60763-d33970657",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33970657-Reviews-The_Forten_at_Columbia-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.81224,
+      "longitude": -73.95441
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Dom-Nyc Dreamaker",
+     "key": "g60763-d21205667",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21205667-Reviews-Dom_Nyc_Dreamaker-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.75794,
+      "longitude": -73.98136
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Gowanus Inn & Yard",
+     "key": "g60763-d23971468",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23971468-Reviews-Gowanus_Inn_Yard-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.67777,
+      "longitude": -73.9835
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Shared Room In Manhattan Near Central Park",
+     "key": "g60763-d20881834",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d20881834-Reviews-Shared_Room_In_Manhattan_Near_Central_Park-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.786743,
+      "longitude": -73.95143
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/7a/ff/64/best-orthodontic-treatment.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Apartments Upper West Side",
+     "key": "g60763-d15688600",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15688600-Reviews-Apartments_Upper_West_Side-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.79356,
+      "longitude": -73.96705
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "New York Guest Suites",
+     "key": "g60763-d34138500",
+     "accommodation_type": "Specialty B&B",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34138500-Reviews-New_York_Guest_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.74673,
+      "longitude": -73.99215
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Victim Accomodation",
+     "key": "g60763-d24068627",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d24068627-Reviews-Victim_Accomodation-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.64378,
+      "longitude": -74.07843
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Quick Walk To Central Park",
+     "key": "g60763-d21304437",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21304437-Reviews-Quick_Walk_To_Central_Park-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.7653,
+      "longitude": -73.98711
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Union League Club",
+     "key": "g60763-d34498565",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34498565-Reviews-The_Union_League_Club-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.74905,
+      "longitude": -73.98047
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342034248
+ }
+}

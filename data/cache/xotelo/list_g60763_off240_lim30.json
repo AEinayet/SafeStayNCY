@@ -1,0 +1,544 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 240,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=240&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:53:24.840702+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 240,
+   "list": [
+    {
+     "name": "Orchard Street Hotel",
+     "key": "g60763-d26785444",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d26785444-Reviews-Orchard_Street_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 41
+     },
+     "geo": {
+      "latitude": 40.721146,
+      "longitude": -73.988785
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/59/e5/c0/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Placemakr Wall Street",
+     "key": "g60763-d23748199",
+     "accommodation_type": "Specialty Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23748199-Reviews-Placemakr_Wall_Street-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.6,
+      "count": 148
+     },
+     "geo": {
+      "latitude": 40.704903,
+      "longitude": -74.00642
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/21/66/72/e6/front-wall-street-operated.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Walker Hotel Tribeca",
+     "key": "g60763-d15327417",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15327417-Reviews-Walker_Hotel_Tribeca-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.2,
+      "count": 788
+     },
+     "geo": {
+      "latitude": 40.718433,
+      "longitude": -74.00228
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/20/97/a5/5e/walker-hotel-tribeca.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Conrad New York Downtown",
+     "key": "g60763-d208452",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d208452-Reviews-Conrad_New_York_Downtown-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.6,
+      "count": 4925
+     },
+     "geo": {
+      "latitude": 40.715042,
+      "longitude": -74.01584
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/af/d3/e4/the-16-story-atrium-lobby.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "TownePlace Suites by Marriott New York Manhattan/Times Square",
+     "key": "g60763-d13449907",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d13449907-Reviews-TownePlace_Suites_by_Marriott_New_York_Manhattan_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.1,
+      "count": 378
+     },
+     "geo": {
+      "latitude": 40.758953,
+      "longitude": -73.990005
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/65/38/3c/lobby-sitting-area.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "The Hotel At Fifth Avenue",
+     "key": "g60763-d99774",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d99774-Reviews-The_Hotel_At_Fifth_Avenue-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.7,
+      "count": 3288
+     },
+     "geo": {
+      "latitude": 40.747826,
+      "longitude": -73.98653
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/e3/05/1b/the-hotel-fifth-avenue.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Courtyard by Marriott New York Manhattan/Midtown West",
+     "key": "g60763-d15113805",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15113805-Reviews-Courtyard_by_Marriott_New_York_Manhattan_Midtown_West-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 181
+     },
+     "geo": {
+      "latitude": 40.75472,
+      "longitude": -73.99886
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/5d/cd/e3/skyline-king.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Le M\u00e9ridien New York, Central Park",
+     "key": "g60763-d4232686",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d4232686-Reviews-Le_Meridien_New_York_Central_Park-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 680
+     },
+     "geo": {
+      "latitude": 40.76473,
+      "longitude": -73.97842
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/a3/e7/71/the-exterior-of-le-meridien.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hotel on Rivington",
+     "key": "g60763-d514488",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d514488-Reviews-Hotel_on_Rivington-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.2,
+      "count": 2284
+     },
+     "geo": {
+      "latitude": 40.71976,
+      "longitude": -73.98809
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/cd/ed/99/hotel-on-rivington.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Langham, New York, Fifth Avenue",
+     "key": "g60763-d1776857",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1776857-Reviews-The_Langham_New_York_Fifth_Avenue-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.7,
+      "count": 3441
+     },
+     "geo": {
+      "latitude": 40.75007,
+      "longitude": -73.983765
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/e5/84/82/the-langham-new-york.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hilton Club The Quin New York",
+     "key": "g60763-d234762",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d234762-Reviews-Hilton_Club_The_Quin_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.5,
+      "count": 3790
+     },
+     "geo": {
+      "latitude": 40.76458,
+      "longitude": -73.97743
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/24/c0/75/exterior.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Bowery Hotel",
+     "key": "g60763-d634696",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d634696-Reviews-The_Bowery_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.7,
+      "count": 1098
+     },
+     "geo": {
+      "latitude": 40.726044,
+      "longitude": -73.991684
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/e1/54/57/hotel-lobby.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Maritime Hotel",
+     "key": "g60763-d273530",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d273530-Reviews-The_Maritime_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.5,
+      "count": 1308
+     },
+     "geo": {
+      "latitude": 40.742332,
+      "longitude": -74.003815
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/12/f0/65/junior-penthouse.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Hotel Park Ave NYC",
+     "key": "g60763-d12845266",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d12845266-Reviews-Hotel_Park_Ave_NYC-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 152
+     },
+     "geo": {
+      "latitude": 40.744804,
+      "longitude": -73.98323
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/57/58/0a/studio-balcony-king.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hyatt Place New York / Chelsea",
+     "key": "g60763-d23115585",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23115585-Reviews-Hyatt_Place_New_York_Chelsea-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.7,
+      "count": 2015
+     },
+     "geo": {
+      "latitude": 40.74422,
+      "longitude": -73.99415
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/a8/ec/ba/guest-room.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Delta Hotels New York Times Square",
+     "key": "g60763-d23947235",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23947235-Reviews-Delta_Hotels_New_York_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 6704
+     },
+     "geo": {
+      "latitude": 40.75672,
+      "longitude": -73.992744
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/4f/36/fe/delta-hotels-by-marriott.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hotel Indigo NYC Financial District by IHG",
+     "key": "g60763-d24147418",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d24147418-Reviews-Hotel_Indigo_NYC_Financial_District_by_IHG-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.1,
+      "count": 110
+     },
+     "geo": {
+      "latitude": 40.707695,
+      "longitude": -74.01334
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/fc/9c/88/hotel-exterior.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Gansevoort Meatpacking NYC",
+     "key": "g60763-d287626",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d287626-Reviews-Gansevoort_Meatpacking_NYC-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.2,
+      "count": 252
+     },
+     "geo": {
+      "latitude": 40.739933,
+      "longitude": -74.00575
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/23/3f/7c/5d/gansevoort-meatpacking.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Library Hotel by Library Hotel Collection",
+     "key": "g60763-d224221",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d224221-Reviews-Library_Hotel_by_Library_Hotel_Collection-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.8,
+      "count": 5569
+     },
+     "geo": {
+      "latitude": 40.752186,
+      "longitude": -73.97954
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/da/85/90/relax-in-our-reading.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "TownePlace Suites by Marriott New York Manhattan/Chelsea",
+     "key": "g60763-d23335464",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23335464-Reviews-TownePlace_Suites_by_Marriott_New_York_Manhattan_Chelsea-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.9,
+      "count": 235
+     },
+     "geo": {
+      "latitude": 40.74679,
+      "longitude": -73.99241
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/65/f1/a1/chelsea.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Equinox Hotel New York",
+     "key": "g60763-d17780633",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d17780633-Reviews-Equinox_Hotel_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.7,
+      "count": 749
+     },
+     "geo": {
+      "latitude": 40.75465,
+      "longitude": -74.00221
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/bc/60/b9/the-terrace.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Courtyard by Marriott New York World Trade Center Area",
+     "key": "g60763-d12906143",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d12906143-Reviews-Courtyard_by_Marriott_New_York_World_Trade_Center_Area-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.2,
+      "count": 351
+     },
+     "geo": {
+      "latitude": 40.7083,
+      "longitude": -74.0137
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/45/54/44/courtyard-new-york-world.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hotel Shocard Times Square",
+     "key": "g60763-d254605",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d254605-Reviews-Hotel_Shocard_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.1,
+      "count": 560
+     },
+     "geo": {
+      "latitude": 40.755413,
+      "longitude": -73.98808
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/3a/12/77/deluxe-penthouse--v13299220.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Fairfield by Marriott Inn & Suites New York Manhattan/Financial District",
+     "key": "g60763-d6877735",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6877735-Reviews-Fairfield_by_Marriott_Inn_Suites_New_York_Manhattan_Financial_District-New_York_City_Ne.html",
+     "review_summary": {
+      "rating": 3.9,
+      "count": 716
+     },
+     "geo": {
+      "latitude": 40.70592,
+      "longitude": -74.005
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/5f/0d/88/front-desk.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "The Flat NYC",
+     "key": "g60763-d25573124",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d25573124-Reviews-The_Flat_NYC-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 6
+     },
+     "geo": {
+      "latitude": 40.743034,
+      "longitude": -73.99072
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/79/0e/a5/the-flat-ny.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Holiday Inn Express New York City-Wall Street by IHG",
+     "key": "g60763-d1465008",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1465008-Reviews-Holiday_Inn_Express_New_York_City_Wall_Street_by_IHG-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.7,
+      "count": 721
+     },
+     "geo": {
+      "latitude": 40.705566,
+      "longitude": -74.00719
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/4c/0c/0d/king-guestroom.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Park Hyatt New York",
+     "key": "g60763-d6582176",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6582176-Reviews-Park_Hyatt_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.6,
+      "count": 3197
+     },
+     "geo": {
+      "latitude": 40.765343,
+      "longitude": -73.97915
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/21/8f/74/e0/one-king-bed-studio-suite.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Central Park West Hostel",
+     "key": "g60763-d9015308",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d9015308-Reviews-Central_Park_West_Hostel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.9,
+      "count": 107
+     },
+     "geo": {
+      "latitude": 40.788612,
+      "longitude": -73.97476
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/84/2d/25/central-park-west-hostel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Midtown West Hotel",
+     "key": "g60763-d6701149",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6701149-Reviews-Midtown_West_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.6,
+      "count": 194
+     },
+     "geo": {
+      "latitude": 40.749947,
+      "longitude": -73.995575
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/be/ea/44/manhattan-west-hotel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "U.S. Pacific Hotel",
+     "key": "g60763-d8722421",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d8722421-Reviews-U_S_Pacific_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.7,
+      "count": 87
+     },
+     "geo": {
+      "latitude": 40.717915,
+      "longitude": -73.99538
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/df/1f/58/hotel-plaza.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342003745
+ }
+}

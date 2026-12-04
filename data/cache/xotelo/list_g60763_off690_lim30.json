@@ -1,0 +1,532 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 690,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=690&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:53:52.026164+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 690,
+   "list": [
+    {
+     "name": "Gramercy Park Apartments",
+     "key": "g60763-d21268695",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21268695-Reviews-Gramercy_Park_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.73619,
+      "longitude": -73.98055
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Central Park Plaza",
+     "key": "g60763-d34183661",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34183661-Reviews-Central_Park_Plaza-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.78134,
+      "longitude": -73.97393
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Signature SoHo Suites",
+     "key": "g60763-d294812",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d294812-Reviews-Signature_SoHo_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.72436,
+      "longitude": -74.00133
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Studio 75",
+     "key": "g60763-d1378973",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1378973-Reviews-Studio_75-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.78227,
+      "longitude": -73.98453
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Museum Mile By Central Park",
+     "key": "g60763-d26492541",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d26492541-Reviews-Museum_Mile_By_Central_Park-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.79359,
+      "longitude": -73.95154
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Comfy Guest House in Hell's Kitchen",
+     "key": "g60763-d33006831",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33006831-Reviews-Comfy_Guest_House_in_Hell_s_Kitchen-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.765152,
+      "longitude": -73.9881
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Harlem Chateau",
+     "key": "g60763-d21232475",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21232475-Reviews-Harlem_Chateau-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.80418,
+      "longitude": -73.94654
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hamilton Heights Lovely Apartments",
+     "key": "g60763-d15737063",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15737063-Reviews-Hamilton_Heights_Lovely_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.82002,
+      "longitude": -73.95304
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Murray Hill Inn",
+     "key": "g60763-d24130440",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d24130440-Reviews-Murray_Hill_Inn-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.7437,
+      "longitude": -73.98066
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Williamsburg Hostel",
+     "key": "g60763-d33828955",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33828955-Reviews-Williamsburg_Hostel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.683662,
+      "longitude": -73.90902
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Upper East Suites & Duplex",
+     "key": "g60763-d1155221",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1155221-Reviews-Upper_East_Suites_Duplex-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.77232,
+      "longitude": -73.95649
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Empire 120",
+     "key": "g60763-d6581320",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6581320-Reviews-Empire_120-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.80026,
+      "longitude": -73.93812
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "East Village Townhouse",
+     "key": "g60763-d34140150",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34140150-Reviews-East_Village_Townhouse-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.72713,
+      "longitude": -73.98819
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Bethel",
+     "key": "g60763-d34707116",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34707116-Reviews-Bethel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.699142,
+      "longitude": -73.78416
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Shared Room Manhattan",
+     "key": "g60763-d20854124",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d20854124-Reviews-Shared_Room_Manhattan-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.850746,
+      "longitude": -73.93233
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Oakwood Sonoma",
+     "key": "g60763-d234766",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d234766-Reviews-Oakwood_Sonoma-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.7476,
+      "longitude": -73.97324
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Cozy Fully Furnished Apartment Near Prospect Park & Public Transport",
+     "key": "g60763-d28656161",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d28656161-Reviews-Cozy_Fully_Furnished_Apartment_Near_Prospect_Park_Public_Transport-New_York_City_New_Y.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.67785,
+      "longitude": -73.972664
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Kore 58",
+     "key": "g60763-d1536437",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1536437-Reviews-Kore_58-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.75839,
+      "longitude": -73.96133
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Fane Hotel",
+     "key": "g60763-d1637482",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1637482-Reviews-Fane_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.81571,
+      "longitude": -73.94428
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Inn at 60 Pine",
+     "key": "g60763-d19901101",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d19901101-Reviews-The_Inn_at_60_Pine-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.70661,
+      "longitude": -74.0083
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Upper East Guesthouse",
+     "key": "g60763-d8526227",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d8526227-Reviews-Upper_East_Guesthouse-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.78231,
+      "longitude": -73.95373
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/9c/d5/4f/getlstd-property-photo.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Courtyard New York LaGuardia Airport",
+     "key": "g60763-d34006909",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34006909-Reviews-Courtyard_New_York_LaGuardia_Airport-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.7694,
+      "longitude": -73.87992
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Highline West Village",
+     "key": "g60763-d27924705",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d27924705-Reviews-Highline_West_Village-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.737175,
+      "longitude": -74.008446
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "UN Apartments",
+     "key": "g60763-d21305936",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21305936-Reviews-UN_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.75495,
+      "longitude": -73.96895
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Dom-Nyc",
+     "key": "g60763-d23123195",
+     "accommodation_type": "Lodge",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23123195-Reviews-Dom_Nyc-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.75794,
+      "longitude": -73.98136
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "WestHouse Hotel NYC",
+     "key": "g60763-d34088458",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34088458-Reviews-WestHouse_Hotel_NYC-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.764378,
+      "longitude": -73.9811
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Gorgeous Bedroom View Times Square NY",
+     "key": "g60763-d21292377",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21292377-Reviews-Gorgeous_Bedroom_View_Times_Square_NY-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.75858,
+      "longitude": -73.99379
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Webster Hotel Times Square, New York",
+     "key": "g60763-d34162125",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34162125-Reviews-The_Webster_Hotel_Times_Square_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.75594,
+      "longitude": -73.98132
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/0c/73/c5/thewebster-nyc-highres.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Global Luxury Suites at 300 East 39th Street",
+     "key": "g60763-d16750237",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d16750237-Reviews-Global_Luxury_Suites_at_300_East_39th_Street-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.7476,
+      "longitude": -73.97324
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Marlow Midtown",
+     "key": "g60763-d34181401",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34181401-Reviews-The_Marlow_Midtown-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.74943,
+      "longitude": -73.98653
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342030994
+ }
+}

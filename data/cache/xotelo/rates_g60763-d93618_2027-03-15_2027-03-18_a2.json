@@ -1,0 +1,52 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d93618",
+  "chk_in": "2027-03-15",
+  "chk_out": "2027-03-18",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d93618&chk_in=2027-03-15&chk_out=2027-03-18&adults=2",
+ "retrieved_utc": "2026-12-04T00:03:41.852352+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2027-03-15",
+   "chk_out": "2027-03-18",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "HiltonImages",
+     "name": "Waldorf Astoria",
+     "rate": 1256,
+     "tax": null
+    },
+    {
+     "code": "BookingCom",
+     "name": "Booking.com",
+     "rate": 1256,
+     "tax": null
+    },
+    {
+     "code": "Agoda",
+     "name": "Agoda.com",
+     "rate": 935,
+     "tax": null
+    },
+    {
+     "code": "CtripTA",
+     "name": "Trip.com",
+     "rate": 935,
+     "tax": null
+    },
+    {
+     "code": "Vio",
+     "name": "Vio.com",
+     "rate": 945,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796342619101
+ }
+}

@@ -1,0 +1,532 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 930,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=930&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:54:05.744178+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 930,
+   "list": [
+    {
+     "name": "The Hotel @ New York City",
+     "key": "g60763-d99388",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d99388-Reviews-The_Hotel_New_York_City-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.8,
+      "count": 1838
+     },
+     "geo": {
+      "latitude": 40.743824,
+      "longitude": -73.9813
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/9a/89/eb/the-hotel-new-york-city.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Travel Inn Hotel New York",
+     "key": "g60763-d93622",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d93622-Reviews-Travel_Inn_Hotel_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.7,
+      "count": 2010
+     },
+     "geo": {
+      "latitude": 40.760277,
+      "longitude": -73.99592
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/e2/3f/ef/travel-inn-hotel-new.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "New York Marriott East Side",
+     "key": "g60763-d93475",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d93475-Reviews-New_York_Marriott_East_Side-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.8,
+      "count": 2594
+     },
+     "geo": {
+      "latitude": 40.75553,
+      "longitude": -73.97304
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/da/e7/3f/hotel-entrada.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "AKA United Nations",
+     "key": "g60763-d502407",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d502407-Reviews-AKA_United_Nations-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.9,
+      "count": 67
+     },
+     "geo": {
+      "latitude": 40.75258,
+      "longitude": -73.971375
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/ec/bd/2d/sophisticated-fully-furnished.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Square Hotel at Times Square",
+     "key": "g60763-d80075",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d80075-Reviews-Square_Hotel_at_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.5,
+      "count": 4257
+     },
+     "geo": {
+      "latitude": 40.761723,
+      "longitude": -73.98525
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/25/5c/dc/0b/deluxe-king-hotel-room.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Seafarers International House",
+     "key": "g60763-d609602",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d609602-Reviews-Seafarers_International_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.8,
+      "count": 325
+     },
+     "geo": {
+      "latitude": 40.73457,
+      "longitude": -73.988205
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/ca/cf/9b/seafarers-international.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Sutton Court Hotel Residences",
+     "key": "g60763-d1733337",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1733337-Reviews-Sutton_Court_Hotel_Residences-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.6,
+      "count": 78
+     },
+     "geo": {
+      "latitude": 40.7585,
+      "longitude": -73.962
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/a0/5e/92/sutton-court-hotel-residences.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Jazz on Columbus Circle",
+     "key": "g60763-d8482500",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d8482500-Reviews-Jazz_on_Columbus_Circle-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.7,
+      "count": 244
+     },
+     "geo": {
+      "latitude": 40.765713,
+      "longitude": -73.98342
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/27/78/eb/4b/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Gramercy Townhouse by Sudha",
+     "key": "g60763-d13131999",
+     "accommodation_type": "Villa",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d13131999-Reviews-Gramercy_Townhouse_by_Sudha-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.9,
+      "count": 40
+     },
+     "geo": {
+      "latitude": 40.73659,
+      "longitude": -73.98415
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/72/b2/21/living-room.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "West 119th B&B",
+     "key": "g60763-d5971904",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d5971904-Reviews-West_119th_B_B-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.6,
+      "count": 61
+     },
+     "geo": {
+      "latitude": 40.80443,
+      "longitude": -73.94918
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/b6/35/83/west-119th-b-b.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Lafayette House",
+     "key": "g60763-d655870",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d655870-Reviews-Lafayette_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.4,
+      "count": 48
+     },
+     "geo": {
+      "latitude": 40.72725,
+      "longitude": -73.99212
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/04/09/ed/9e/lafayette-house.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Bowery House by OYO",
+     "key": "g60763-d2218992",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d2218992-Reviews-The_Bowery_House_by_OYO-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.3,
+      "count": 663
+     },
+     "geo": {
+      "latitude": 40.722004,
+      "longitude": -73.99368
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/95/db/6b/street--v2633340.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Central Park Apartments",
+     "key": "g60763-d122019",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d122019-Reviews-Central_Park_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.4,
+      "count": 162
+     },
+     "geo": {
+      "latitude": 40.796227,
+      "longitude": -73.96162
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/0c/12/b6/central-park-inn.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Envoy Club Suites",
+     "key": "g60763-d256738",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d256738-Reviews-Envoy_Club_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.5,
+      "count": 130
+     },
+     "geo": {
+      "latitude": 40.74319,
+      "longitude": -73.97414
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/cf/13/5b/envoy-club-suites.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Pearl",
+     "key": "g60763-d16745941",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d16745941-Reviews-The_Pearl-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.76377,
+      "longitude": -73.95852
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/25/a5/eb/34/the-pearl.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Imperial Court Hotel",
+     "key": "g60763-d582832",
+     "accommodation_type": "Specialty Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d582832-Reviews-Imperial_Court_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3,
+      "count": 501
+     },
+     "geo": {
+      "latitude": 40.784664,
+      "longitude": -73.98181
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/a7/b6/62/imperial-court-hotel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hotel Liberty Inn & Suites",
+     "key": "g60763-d26591793",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d26591793-Reviews-Hotel_Liberty_Inn_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.69279,
+      "longitude": -73.808044
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/71/d5/45/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Midtown Lodging",
+     "key": "g60763-d10149907",
+     "accommodation_type": "Lodge",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d10149907-Reviews-Midtown_Lodging-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.8,
+      "count": 16
+     },
+     "geo": {
+      "latitude": 40.75495,
+      "longitude": -73.96895
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/ed/ff/fe/photo1jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Wellington Hotel",
+     "key": "g60763-d25321991",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d25321991-Reviews-Wellington_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.7643,
+      "longitude": -73.9806
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Global Luxury Suites at The Marc",
+     "key": "g60763-d26492846",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d26492846-Reviews-Global_Luxury_Suites_at_The_Marc-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.764503,
+      "longitude": -73.98405
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/1a/12/b5/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Global Luxury Suites at Sky",
+     "key": "g60763-d21268476",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21268476-Reviews-Global_Luxury_Suites_at_Sky-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.76153,
+      "longitude": -73.99878
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/27/84/1e/10/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Chelsea Pods",
+     "key": "g60763-d9981282",
+     "accommodation_type": "Specialty Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d9981282-Reviews-Chelsea_Pods-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.3,
+      "count": 37
+     },
+     "geo": {
+      "latitude": 40.74871,
+      "longitude": -73.99578
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/20/1e/a3/photo0jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Residences at 51st Street and 7th Avenue",
+     "key": "g60763-d6482500",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6482500-Reviews-Residences_at_51st_Street_and_7th_Avenue-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.76144,
+      "longitude": -73.98239
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/ad/41/58/photo3jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Rostel",
+     "key": "g60763-d15292101",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15292101-Reviews-Rostel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.79829,
+      "longitude": -73.94124
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/7d/47/af/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Pleasant Place",
+     "key": "g60763-d17950262",
+     "accommodation_type": "Motel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d17950262-Reviews-Pleasant_Place-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.66228,
+      "longitude": -73.76652
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hudson Yard 408",
+     "key": "g60763-d27972366",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d27972366-Reviews-Hudson_Yard_408-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.75499,
+      "longitude": -73.99603
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hotel 837",
+     "key": "g60763-d15805036",
+     "accommodation_type": "Lodge",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15805036-Reviews-Hotel_837-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3,
+      "count": 8
+     },
+     "geo": {
+      "latitude": 40.75196,
+      "longitude": -73.97077
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/a2/79/20/photo0jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Court - A St Giles Hotel",
+     "key": "g60763-d15236224",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15236224-Reviews-The_Court_A_St_Giles_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.74956,
+      "longitude": -73.97773
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Grant Hotel",
+     "key": "g60763-d616735",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d616735-Reviews-The_Grant_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.8,
+      "count": 42
+     },
+     "geo": {
+      "latitude": 40.79413,
+      "longitude": -73.97483
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/01/d9/bd/d3/the-grant-hotel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Kore Properties 73",
+     "key": "g60763-d1488823",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1488823-Reviews-Kore_Properties_73-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.3,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.78005,
+      "longitude": -73.98328
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-s/01/52/6c/58/evidence-of-beg-bugs.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342044655
+ }
+}

@@ -1,0 +1,532 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 990,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=990&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:54:09.057917+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 990,
+   "list": [
+    {
+     "name": "New York Inn",
+     "key": "g60763-d23981652",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23981652-Reviews-New_York_Inn-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.76,
+      "longitude": -73.988
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hotel New York Times Square Manhattan",
+     "key": "g60763-d27467519",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d27467519-Reviews-Hotel_New_York_Times_Square_Manhattan-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.757927,
+      "longitude": -73.99079
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Pinky Pinky 2 Bedroom",
+     "key": "g60763-d34391591",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34391591-Reviews-Pinky_Pinky_2_Bedroom-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.718052,
+      "longitude": -73.9906
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Fasano Fifth Avenue",
+     "key": "g60763-d28176362",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d28176362-Reviews-Fasano_Fifth_Avenue-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.76643,
+      "longitude": -73.97106
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/partner/bookingcom/photo-o/2e/11/63/fc/fasano-fifth-avenue-i.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Voco Times Square By IHG",
+     "key": "g60763-d33304458",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33304458-Reviews-Voco_Times_Square_By_IHG-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.75959,
+      "longitude": -73.98382
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Waldorf Astoria Residences New York",
+     "key": "g60763-d22953586",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d22953586-Reviews-Waldorf_Astoria_Residences_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.7571,
+      "longitude": -73.97389
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Best Location of Bayside House",
+     "key": "g60763-d23372572",
+     "accommodation_type": "Specialty Inn",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23372572-Reviews-The_Best_Location_of_Bayside_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.77337,
+      "longitude": -73.77693
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/partner/bookingcom/photo-o/35/02/b9/92/bedroom.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "City Rooms NYC - Soho",
+     "key": "g60763-d33995726",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33995726-Reviews-City_Rooms_NYC_Soho-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 13.081,
+      "longitude": 80.274
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Midtown West Suites At 48th Street And Times Square",
+     "key": "g60763-d16665842",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d16665842-Reviews-Midtown_West_Suites_At_48th_Street_And_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.76079,
+      "longitude": -73.98606
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/partner/bookingcom/photo-o/16/b6/91/9c/diningarea.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Nomad Design House",
+     "key": "g60763-d20170032",
+     "accommodation_type": "Specialty Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d20170032-Reviews-Nomad_Design_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.745293,
+      "longitude": -73.98873
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Bronx NYC - Stadium Area",
+     "key": "g60763-d34011631",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34011631-Reviews-Bronx_NYC_Stadium_Area-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.81814,
+      "longitude": -73.9304
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Nice Rooms Woodside",
+     "key": "g60763-d33452406",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33452406-Reviews-Nice_Rooms_Woodside-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.74389,
+      "longitude": -73.89151
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/partner/bookingcom/photo-o/32/7f/84/71/nice-rooms-woodside.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Best Western Bowery Hanbee Hotel",
+     "key": "g60763-d23615027",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23615027-Reviews-Best_Western_Bowery_Hanbee_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.71847,
+      "longitude": -73.99517
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "National At 888 Sixth Avenue - Furnished Apartments",
+     "key": "g60763-d33466083",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33466083-Reviews-National_At_888_Sixth_Avenue_Furnished_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.74815,
+      "longitude": -73.98869
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/partner/bookingcom/photo-o/34/e2/ec/cd/bed.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Carlton Hotel, Autograph Collection",
+     "key": "g60763-d21179446",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21179446-Reviews-Carlton_Hotel_Autograph_Collection-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.74455,
+      "longitude": -73.98558
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hello Broadway",
+     "key": "g60763-d15636426",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15636426-Reviews-Hello_Broadway-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.749214,
+      "longitude": -73.992676
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Soho Garden Hotel",
+     "key": "g60763-d24147804",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d24147804-Reviews-Soho_Garden_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.7192,
+      "longitude": -74.0016
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hotel BPM - Brooklyn New York",
+     "key": "g60763-d34016389",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34016389-Reviews-Hotel_BPM_Brooklyn_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.65659,
+      "longitude": -74.0034
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Marrakech Hotel",
+     "key": "g60763-d25232306",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d25232306-Reviews-Marrakech_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.7988,
+      "longitude": -73.9684
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Royal Park Hotel",
+     "key": "g60763-d32967717",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d32967717-Reviews-Royal_Park_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.79561,
+      "longitude": -73.97227
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Quiet Inn on Central Park",
+     "key": "g60763-d8669230",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d8669230-Reviews-The_Quiet_Inn_on_Central_Park-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.77757,
+      "longitude": -73.97498
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/partner/bookingcom/photo-o/2f/e8/01/f7/photo-of-the-whole-ro.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "DoubleTree Suites by Hilton Hotel New York City - Times Square",
+     "key": "g60763-d20943199",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d20943199-Reviews-DoubleTree_Suites_by_Hilton_Hotel_New_York_City_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.758846,
+      "longitude": -73.98432
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Outsite New York - Chelsea",
+     "key": "g60763-d26578759",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d26578759-Reviews-Outsite_New_York_Chelsea-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.744907,
+      "longitude": -73.99997
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/partner/bookingcom/photo-o/34/1c/36/bf/property-building.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "BOND Townhouse",
+     "key": "g60763-d34183721",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34183721-Reviews-BOND_Townhouse-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.68539,
+      "longitude": -73.98715
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "St. Regis Residence Club New York",
+     "key": "g60763-d33420814",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33420814-Reviews-St_Regis_Residence_Club_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.76025,
+      "longitude": -73.97595
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Studios Midtown Manhattan",
+     "key": "g60763-d21143957",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21143957-Reviews-Studios_Midtown_Manhattan-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.7471,
+      "longitude": -73.98771
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Bluebird Suites in Midtown West",
+     "key": "g60763-d15688551",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15688551-Reviews-Bluebird_Suites_in_Midtown_West-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.76583,
+      "longitude": -73.9826
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Latisha House",
+     "key": "g60763-d27466591",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d27466591-Reviews-Latisha_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.658573,
+      "longitude": -73.894264
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/partner/bookingcom/photo-o/2e/03/0b/74/latisha-house.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Sun Bright Hotel",
+     "key": "g60763-d22945296",
+     "accommodation_type": "Specialty Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d22945296-Reviews-Sun_Bright_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.71732,
+      "longitude": -73.9958
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Elegant Harlem Suites",
+     "key": "g60763-d33327288",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33327288-Reviews-Elegant_Harlem_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.79899,
+      "longitude": -73.94133
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342048046
+ }
+}

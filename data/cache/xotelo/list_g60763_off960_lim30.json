@@ -1,0 +1,536 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 960,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=960&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:54:07.469174+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 960,
+   "list": [
+    {
+     "name": "Executive Class At Mts Hotel",
+     "key": "g60763-d13800117",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d13800117-Reviews-Executive_Class_At_Mts_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3,
+      "count": 25
+     },
+     "geo": {
+      "latitude": 40.76194,
+      "longitude": -73.98266
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/be/73/eb/img-20200129-120703-largejpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Green Holidays Apartments",
+     "key": "g60763-d15607187",
+     "accommodation_type": "Specialty Inn",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15607187-Reviews-Green_Holidays_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3,
+      "count": 5
+     },
+     "geo": {
+      "latitude": 40.74723,
+      "longitude": -73.9877
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/1d/aa/e9/green-holidays-apartments.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Room in Manhattan",
+     "key": "g60763-d21266819",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21266819-Reviews-Room_in_Manhattan-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.8,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.806446,
+      "longitude": -73.93894
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Melva Inn",
+     "key": "g60763-d7906966",
+     "accommodation_type": "Specialty Inn",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d7906966-Reviews-The_Melva_Inn-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.9,
+      "count": 29
+     },
+     "geo": {
+      "latitude": 40.804012,
+      "longitude": -73.94703
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/df/54/a6/hot-room-charming-intimate.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Studio Plus",
+     "key": "g60763-d15697497",
+     "accommodation_type": "Specialty Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15697497-Reviews-Studio_Plus-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.747215,
+      "longitude": -73.98779
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Casamia 36 Hotel",
+     "key": "g60763-d1217376",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1217376-Reviews-Casamia_36_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.8,
+      "count": 32
+     },
+     "geo": {
+      "latitude": 40.75569,
+      "longitude": -73.99767
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/61/48/3a/deluxe-double.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Watson Hotel",
+     "key": "g60763-d24962570",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d24962570-Reviews-The_Watson_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.768394,
+      "longitude": -73.9873
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Five Spot Loft",
+     "key": "g60763-d5483129",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d5483129-Reviews-Five_Spot_Loft-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.4,
+      "count": 15
+     },
+     "geo": {
+      "latitude": 40.69343,
+      "longitude": -73.96715
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/05/d1/74/five-spot-loft.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Blue Bird Inn",
+     "key": "g60763-d23530237",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23530237-Reviews-Blue_Bird_Inn-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.5,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.69779,
+      "longitude": -73.80998
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Chelsea Art Suites",
+     "key": "g60763-d12224088",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d12224088-Reviews-Chelsea_Art_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.73939,
+      "longitude": -74.00122
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/1f/df/82/chelsea-art-suites.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "United Nations Apartment Hotel",
+     "key": "g60763-d6410944",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6410944-Reviews-United_Nations_Apartment_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.2,
+      "count": 27
+     },
+     "geo": {
+      "latitude": 40.75149,
+      "longitude": -73.97045
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/ac/3b/78/photo1jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Gracie Inn",
+     "key": "g60763-d122016",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d122016-Reviews-The_Gracie_Inn-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.8,
+      "count": 184
+     },
+     "geo": {
+      "latitude": 40.77245,
+      "longitude": -73.94911
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/67/5c/5a/the-gracie-inn.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Cozy Townhouse in Manhattan",
+     "key": "g60763-d34372678",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34372678-Reviews-Cozy_Townhouse_in_Manhattan-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.81233,
+      "longitude": -73.94285
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/v2/photo-o/35/39/12/41/image.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Morningside Inn",
+     "key": "g60763-d249710",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d249710-Reviews-Morningside_Inn-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.7,
+      "count": 942
+     },
+     "geo": {
+      "latitude": 40.801926,
+      "longitude": -73.9668
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/9c/28/fb/filename-morningside.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "NYC Manhattan Bedroom",
+     "key": "g60763-d21269325",
+     "accommodation_type": "Inn",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21269325-Reviews-NYC_Manhattan_Bedroom-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.81318,
+      "longitude": -73.95175
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "5th Avenue Suites - New York",
+     "key": "g60763-d6420112",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6420112-Reviews-5th_Avenue_Suites_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 16
+     },
+     "geo": {
+      "latitude": 40.76222,
+      "longitude": -73.97596
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/29/2c/46/5th-avenue-suites-new.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Hub Times Square North",
+     "key": "g60763-d23708429",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23708429-Reviews-The_Hub_Times_Square_North-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.3,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.75655,
+      "longitude": -73.98058
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/21/6b/2d/12/hotel-room-was-nasty.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Lex View Inn at JFK Airport",
+     "key": "g60763-d23978888",
+     "accommodation_type": "Specialty Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23978888-Reviews-Lex_View_Inn_at_JFK_Airport-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.8,
+      "count": 267
+     },
+     "geo": {
+      "latitude": 40.702717,
+      "longitude": -73.81529
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/99/16/b2/two-queen-beds.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "The Nomad Suites",
+     "key": "g60763-d20044212",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d20044212-Reviews-The_Nomad_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.7471,
+      "longitude": -73.98771
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Windsor Hotel",
+     "key": "g60763-d267182",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d267182-Reviews-Windsor_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.6,
+      "count": 299
+     },
+     "geo": {
+      "latitude": 40.718758,
+      "longitude": -73.99282
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/94/ba/e3/windsor-hotel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Mount Royal Hotel & Hostel",
+     "key": "g60763-d557499",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d557499-Reviews-Mount_Royal_Hotel_Hostel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.9,
+      "count": 65
+     },
+     "geo": {
+      "latitude": 40.79447,
+      "longitude": -73.97516
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-s/00/1d/15/97/picture-of-the-room.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "GWB Hotel",
+     "key": "g60763-d17512560",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d17512560-Reviews-GWB_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 5
+     },
+     "geo": {
+      "latitude": 40.850002,
+      "longitude": -73.89921
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/84/cb/88/photo2jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Midtown Convention Center Hotel",
+     "key": "g60763-d25002177",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d25002177-Reviews-Midtown_Convention_Center_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 20
+     },
+     "geo": {
+      "latitude": 40.757465,
+      "longitude": -73.9986
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/6b/dc/d1/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Madison Avenue Luxury Apartments Next To Times Square",
+     "key": "g60763-d20978995",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d20978995-Reviews-Madison_Avenue_Luxury_Apartments_Next_To_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 5
+     },
+     "geo": {
+      "latitude": 40.745678,
+      "longitude": -73.98348
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "World Hotel",
+     "key": "g60763-d267183",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d267183-Reviews-World_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.6,
+      "count": 433
+     },
+     "geo": {
+      "latitude": 40.717518,
+      "longitude": -73.9951
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/88/2e/dd/the-hotel--v2578862.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Brooklyn Riviera",
+     "key": "g60763-d34018840",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34018840-Reviews-The_Brooklyn_Riviera-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.67457,
+      "longitude": -73.95069
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/partner/bookingcom/photo-o/34/03/3f/f8/property-building.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "JGSTAY - Koreatown",
+     "key": "g60763-d28608956",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d28608956-Reviews-JGSTAY_Koreatown-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.74722,
+      "longitude": -73.98779
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/33/bd/a4/room.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Moon Lotus Abode",
+     "key": "g60763-d28046244",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d28046244-Reviews-Moon_Lotus_Abode-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.717846,
+      "longitude": -73.99428
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "JFK Rockaways Inn",
+     "key": "g60763-d26103355",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d26103355-Reviews-JFK_Rockaways_Inn-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.60307,
+      "longitude": -73.754265
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Vintage Luxe Ny - Designer Lofts & Apartments Nyc",
+     "key": "g60763-d33499781",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d33499781-Reviews-Vintage_Luxe_Ny_Designer_Lofts_Apartments_Nyc-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.82631,
+      "longitude": -73.94373
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/partner/bookingcom/photo-o/35/17/ba/95/bed.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342046343
+ }
+}

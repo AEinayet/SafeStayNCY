@@ -1,0 +1,529 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 600,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=600&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:53:47.045892+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 600,
+   "list": [
+    {
+     "name": "Thomas Family B&B",
+     "key": "g60763-d1880282",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1880282-Reviews-Thomas_Family_B_B-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3,
+      "count": 28
+     },
+     "geo": {
+      "latitude": 40.813957,
+      "longitude": -73.938065
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/01/e6/22/f9/vue-de-la-rue-1-3.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Times Square Beds",
+     "key": "g60763-d645836",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d645836-Reviews-Times_Square_Beds-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.5,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.75629,
+      "longitude": -73.9937
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Jazz on the City Hostel",
+     "key": "g60763-d650532",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d650532-Reviews-Jazz_on_the_City_Hostel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.2,
+      "count": 38
+     },
+     "geo": {
+      "latitude": 40.79354,
+      "longitude": -73.97098
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/58/d6/b9/jazz-on-the-city-hostel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "NY Oyado",
+     "key": "g60763-d1497821",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1497821-Reviews-NY_Oyado-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.1,
+      "count": 31
+     },
+     "geo": {
+      "latitude": 40.74648,
+      "longitude": -73.99053
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/31/65/e7/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Soho Bed and Breakfast",
+     "key": "g60763-d1947936",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1947936-Reviews-Soho_Bed_and_Breakfast-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.5,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.72589,
+      "longitude": -73.99514
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "On the Hudson House",
+     "key": "g60763-d1544848",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1544848-Reviews-On_the_Hudson_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.83605,
+      "longitude": -73.94579
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Avenue Suites",
+     "key": "g60763-d1479898",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1479898-Reviews-Avenue_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.74457,
+      "longitude": -73.989296
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Midtown Stay",
+     "key": "g60763-d1723387",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1723387-Reviews-Midtown_Stay-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.764214,
+      "longitude": -73.98446
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Javind Suites",
+     "key": "g60763-d6541449",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6541449-Reviews-Javind_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.5,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.75614,
+      "longitude": -73.96762
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Eden House Apartment",
+     "key": "g60763-d653810",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d653810-Reviews-Eden_House_Apartment-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.3,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.76562,
+      "longitude": -73.98404
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "West 57 Apt Corporation",
+     "key": "g60763-d1913539",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1913539-Reviews-West_57_Apt_Corporation-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.5,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.76565,
+      "longitude": -73.9675
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-s/01/b0/9b/f8/kakerlake-in-den-apartements.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Pied-A-Terre on Washington Heights",
+     "key": "g60763-d1776438",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1776438-Reviews-Pied_A_Terre_on_Washington_Heights-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.84356,
+      "longitude": -73.93665
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Fairfield Inn & Suites",
+     "key": "g60763-d15789204",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15789204-Reviews-Fairfield_Inn_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.8,
+      "count": 5
+     },
+     "geo": {
+      "latitude": 40.708065,
+      "longitude": -74.0138
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/30/82/d0/not-sleeping-with-this.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Bridgestreet The Sheffield",
+     "key": "g60763-d589506",
+     "accommodation_type": "Villa",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d589506-Reviews-Bridgestreet_The_Sheffield-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.76695,
+      "longitude": -73.98382
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Signature Properties",
+     "key": "g60763-d1547031",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1547031-Reviews-Signature_Properties-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.72848,
+      "longitude": -73.99999
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Dorset",
+     "key": "g60763-d93572",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d93572-Reviews-The_Dorset-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.7618,
+      "longitude": -73.97752
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Sakuratei",
+     "key": "g60763-d1699664",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1699664-Reviews-Sakuratei-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.3,
+      "count": 4
+     },
+     "geo": null,
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Wall Street Residences by East Coast",
+     "key": "g60763-d2421798",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d2421798-Reviews-Wall_Street_Residences_by_East_Coast-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.70685,
+      "longitude": -74.0071
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Splendid Apartment by Times SQ",
+     "key": "g60763-d15307647",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15307647-Reviews-Splendid_Apartment_by_Times_SQ-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.6534,
+      "longitude": -74.01532
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Wall Street District Hotel",
+     "key": "g60763-d1177257",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1177257-Reviews-Wall_Street_District_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.3,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.70797,
+      "longitude": -74.00714
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/21/87/57/40/this-is-haya.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Residence Suites",
+     "key": "g60763-d6420206",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6420206-Reviews-Residence_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.762455,
+      "longitude": -73.97712
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Serene Homes E25",
+     "key": "g60763-d6581329",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6581329-Reviews-Serene_Homes_E25-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.74078,
+      "longitude": -73.98353
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/df/3f/30/serene-homes-e25.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Village Apartments",
+     "key": "g60763-d2194552",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d2194552-Reviews-Village_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.7,
+      "count": 9
+     },
+     "geo": {
+      "latitude": 40.73014,
+      "longitude": -73.99416
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Woogo - Central Park",
+     "key": "g60763-d307945",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d307945-Reviews-Woogo_Central_Park-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.9,
+      "count": 263
+     },
+     "geo": {
+      "latitude": 40.7798,
+      "longitude": -73.98257
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/15/4e/bd/woogo-central-park.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Wyndham Garden Rego Park",
+     "key": "g60763-d17392901",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d17392901-Reviews-Wyndham_Garden_Rego_Park-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.5,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.789894,
+      "longitude": -73.82901
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/20/00/a6/6a/king-bedroom.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Upper West Side Townhouse",
+     "key": "g60763-d1145602",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1145602-Reviews-Upper_West_Side_Townhouse-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.78227,
+      "longitude": -73.98453
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "NYC Guesthouse",
+     "key": "g60763-d1201800",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1201800-Reviews-NYC_Guesthouse-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.8,
+      "count": 8
+     },
+     "geo": {
+      "latitude": 40.82331,
+      "longitude": -73.93876
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Uchino Domitory",
+     "key": "g60763-d2049257",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d2049257-Reviews-Uchino_Domitory-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.7,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.79887,
+      "longitude": -73.9426
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-s/01/ee/be/0c/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Chelsea Waterside Apartments 30 Day Stays",
+     "key": "g60763-d22844213",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d22844213-Reviews-Chelsea_Waterside_Apartments_30_Day_Stays-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.746758,
+      "longitude": -74.00237
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/21/58/d1/41/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Pacific Loft Guesthouse",
+     "key": "g60763-d3849364",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d3849364-Reviews-Pacific_Loft_Guesthouse-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.7,
+      "count": 11
+     },
+     "geo": {
+      "latitude": 40.67857,
+      "longitude": -73.95691
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342025485
+ }
+}

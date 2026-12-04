@@ -1,0 +1,28 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d142114",
+  "chk_in": "2027-03-15",
+  "chk_out": "2027-03-18",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d142114&chk_in=2027-03-15&chk_out=2027-03-18&adults=2",
+ "retrieved_utc": "2026-12-03T23:59:00.131681+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2027-03-15",
+   "chk_out": "2027-03-18",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "BookingCom",
+     "name": "Booking.com",
+     "rate": 202,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796342337335
+ }
+}

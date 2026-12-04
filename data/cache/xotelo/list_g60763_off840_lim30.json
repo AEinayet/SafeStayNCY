@@ -1,0 +1,539 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 840,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=840&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:54:00.550161+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 840,
+   "list": [
+    {
+     "name": "Cambria Hotel New York - Chelsea",
+     "key": "g60763-d7130807",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d7130807-Reviews-Cambria_Hotel_New_York_Chelsea-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.5,
+      "count": 2148
+     },
+     "geo": {
+      "latitude": 40.74671,
+      "longitude": -73.99159
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/df/bb/8a/lobby.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Homewood Suites By Hilton New York/Midtown Manhattan Times Square-South, NY",
+     "key": "g60763-d5040757",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d5040757-Reviews-Homewood_Suites_By_Hilton_New_York_Midtown_Manhattan_Times_Square_South_NY-New_York_Cit.html",
+     "review_summary": {
+      "rating": 4.5,
+      "count": 5875
+     },
+     "geo": {
+      "latitude": 40.754353,
+      "longitude": -73.99312
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/82/d4/f7/homewood-suites-by-hilton.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Crowne Plaza Manhattan Times Square by IHG",
+     "key": "g60763-d93545",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d93545-Reviews-Crowne_Plaza_Manhattan_Times_Square_by_IHG-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.6,
+      "count": 14032
+     },
+     "geo": {
+      "latitude": 40.762115,
+      "longitude": -73.98277
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/fb/2e/2a/we-are-ready-to-welcome.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Home2 Suites By Hilton New York Times Square",
+     "key": "g60763-d25364280",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d25364280-Reviews-Home2_Suites_By_Hilton_New_York_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.9,
+      "count": 289
+     },
+     "geo": {
+      "latitude": 40.75945,
+      "longitude": -73.983574
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/35/5a/39/86/exterior.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Hilton Garden Inn New York Times Square North",
+     "key": "g60763-d23753245",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23753245-Reviews-Hilton_Garden_Inn_New_York_Times_Square_North-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.4,
+      "count": 1558
+     },
+     "geo": {
+      "latitude": 40.75643,
+      "longitude": -73.98067
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/b8/75/28/exterior.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "La Quinta Inn & Suites by Wyndham New York City Central Park",
+     "key": "g60763-d99447",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d99447-Reviews-La_Quinta_Inn_Suites_by_Wyndham_New_York_City_Central_Park-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.2,
+      "count": 1033
+     },
+     "geo": {
+      "latitude": 40.77618,
+      "longitude": -73.977684
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/b2/26/bc/exterior.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "La Quinta Inn & Suites by Wyndham Times Square South",
+     "key": "g60763-d17765111",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d17765111-Reviews-La_Quinta_Inn_Suites_by_Wyndham_Times_Square_South-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.4,
+      "count": 343
+     },
+     "geo": {
+      "latitude": 40.755566,
+      "longitude": -73.993034
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/71/87/32/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "HGU New York",
+     "key": "g60763-d122015",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d122015-Reviews-HGU_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 617
+     },
+     "geo": {
+      "latitude": 40.746017,
+      "longitude": -73.983315
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/56/7b/a0/entry.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Hilton Club The Central at 5th New York",
+     "key": "g60763-d23383444",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23383444-Reviews-Hilton_Club_The_Central_at_5th_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.5,
+      "count": 134
+     },
+     "geo": {
+      "latitude": 40.75662,
+      "longitude": -73.97696
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/ef/53/8a/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Bernic Hotel New York City, Tapestry Collection by Hilton",
+     "key": "g60763-d8776490",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d8776490-Reviews-The_Bernic_Hotel_New_York_City_Tapestry_Collection_by_Hilton-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.4,
+      "count": 1017
+     },
+     "geo": {
+      "latitude": 40.754417,
+      "longitude": -73.97266
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/c4/2c/d2/studio-suite-king-bedroom.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "New York Spirit Retreats",
+     "key": "g60763-d26686375",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d26686375-Reviews-New_York_Spirit_Retreats-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.9,
+      "count": 241
+     },
+     "geo": {
+      "latitude": 40.748726,
+      "longitude": -73.9958
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/72/93/79/cozy-pod-room-with-lockable.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Doxie Hotel",
+     "key": "g60763-d122007",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d122007-Reviews-Doxie_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.3,
+      "count": 40
+     },
+     "geo": {
+      "latitude": 40.754623,
+      "longitude": -73.99115
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/ed/7f/21/doxie-hotel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "St. Marks Hotel",
+     "key": "g60763-d290987",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d290987-Reviews-St_Marks_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.4,
+      "count": 536
+     },
+     "geo": {
+      "latitude": 40.72932,
+      "longitude": -73.98965
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/2e/5d/78/vistas-desde-la-habitacion.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Da Vinci Hotel",
+     "key": "g60763-d99365",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d99365-Reviews-Da_Vinci_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.6,
+      "count": 676
+     },
+     "geo": {
+      "latitude": 40.76578,
+      "longitude": -73.982956
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/4f/0f/54/double-bedroom--v7647987.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The 414 Hotel",
+     "key": "g60763-d26500201",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d26500201-Reviews-The_414_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.7,
+      "count": 14
+     },
+     "geo": {
+      "latitude": 40.7613,
+      "longitude": -73.99174
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/34/9a/da/81/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Nolita Express",
+     "key": "g60763-d27913555",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d27913555-Reviews-The_Nolita_Express-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.2,
+      "count": 15
+     },
+     "geo": {
+      "latitude": 40.722,
+      "longitude": -73.99379
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/63/f0/1b/the-bowery-house.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Grand Central Suites",
+     "key": "g60763-d23012057",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23012057-Reviews-Grand_Central_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.7485,
+      "longitude": -73.97641
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Times Square Suites - NYC",
+     "key": "g60763-d34589476",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34589476-Reviews-Times_Square_Suites_NYC-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": null,
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Times Square Highline Two Bedroom",
+     "key": "g60763-d19609435",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d19609435-Reviews-Times_Square_Highline_Two_Bedroom-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.74149,
+      "longitude": -74.00846
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Harlem Guest House",
+     "key": "g60763-d2367217",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d2367217-Reviews-Harlem_Guest_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.80815,
+      "longitude": -73.9401
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Wyndham Garden LIC Manhattan View",
+     "key": "g60763-d34609884",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34609884-Reviews-Wyndham_Garden_LIC_Manhattan_View-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.74965,
+      "longitude": -73.951775
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Francesco Times Square Apartment",
+     "key": "g60763-d16650393",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d16650393-Reviews-Francesco_Times_Square_Apartment-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.75484,
+      "longitude": -73.99602
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Yorkville East Side Apartments 30 Day Rentals",
+     "key": "g60763-d21408838",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21408838-Reviews-Yorkville_East_Side_Apartments_30_Day_Rentals-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.77395,
+      "longitude": -73.94892
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Signature Suites The Sullivan Suites",
+     "key": "g60763-d646442",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d646442-Reviews-Signature_Suites_The_Sullivan_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.72825,
+      "longitude": -74.00075
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Sha107 Inn",
+     "key": "g60763-d1653963",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1653963-Reviews-Sha107_Inn-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.80878,
+      "longitude": -73.94553
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Abcstay",
+     "key": "g60763-d27664661",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d27664661-Reviews-Abcstay-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.732613,
+      "longitude": -73.9949
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Sunny Private Bedroom In Uptown Manhattan",
+     "key": "g60763-d20106203",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d20106203-Reviews-Sunny_Private_Bedroom_In_Uptown_Manhattan-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.85677,
+      "longitude": -73.93279
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Budget Stay In Williamsburg",
+     "key": "g60763-d17563336",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d17563336-Reviews-Budget_Stay_In_Williamsburg-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.71579,
+      "longitude": -73.95364
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "One Morton Square",
+     "key": "g60763-d34340652",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34340652-Reviews-One_Morton_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.731014,
+      "longitude": -74.010025
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Archstone East 39th",
+     "key": "g60763-d1161761",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1161761-Reviews-Archstone_East_39th-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.7476,
+      "longitude": -73.97324
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342039162
+ }
+}

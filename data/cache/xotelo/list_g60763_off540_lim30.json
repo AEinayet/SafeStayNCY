@@ -1,0 +1,536 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 540,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=540&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:53:43.008396+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 540,
+   "list": [
+    {
+     "name": "Bed and Breakfast NYC",
+     "key": "g60763-d1207530",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1207530-Reviews-Bed_and_Breakfast_NYC-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.76562,
+      "longitude": -73.98404
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/1e/1e/af/photo7jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Irving Manor",
+     "key": "g60763-d17706927",
+     "accommodation_type": "Specialty Inn",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d17706927-Reviews-Irving_Manor-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.83058,
+      "longitude": -73.94686
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Oxbridge Midtown East Apartments",
+     "key": "g60763-d1199530",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1199530-Reviews-Oxbridge_Midtown_East_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.5,
+      "count": 11
+     },
+     "geo": {
+      "latitude": 40.75357,
+      "longitude": -73.97157
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-s/01/52/7d/cc/studio-7a.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Riverside Terrace New York",
+     "key": "g60763-d6922883",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6922883-Reviews-Riverside_Terrace_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.3,
+      "count": 12
+     },
+     "geo": {
+      "latitude": 40.79092,
+      "longitude": -73.9789
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/2f/0e/12/riverside-terrace-new.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Harlem Pearl",
+     "key": "g60763-d15631979",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15631979-Reviews-The_Harlem_Pearl-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.80898,
+      "longitude": -73.94206
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "180 Water",
+     "key": "g60763-d17711364",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d17711364-Reviews-180_Water-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.70682,
+      "longitude": -74.00536
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/38/c7/f8/photo1jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "East River by Central Park Suites",
+     "key": "g60763-d2410178",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d2410178-Reviews-East_River_by_Central_Park_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.3,
+      "count": 23
+     },
+     "geo": {
+      "latitude": 40.77204,
+      "longitude": -73.94711
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/04/72/81/01/ingresso-esterno.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Doubletree",
+     "key": "g60763-d27120741",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d27120741-Reviews-Doubletree-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.75864,
+      "longitude": -73.975235
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Harlem Lodge",
+     "key": "g60763-d15632228",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15632228-Reviews-Harlem_Lodge-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.3,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.80355,
+      "longitude": -73.94698
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/26/84/ee/8c/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Furnished Dwellings",
+     "key": "g60763-d1947235",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1947235-Reviews-Furnished_Dwellings-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.75275,
+      "longitude": -73.98756
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "New York Apartments Hotel - Extended Stay",
+     "key": "g60763-d2290038",
+     "accommodation_type": "Specialty Inn",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d2290038-Reviews-New_York_Apartments_Hotel_Extended_Stay-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.79813,
+      "longitude": -73.93278
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/28/5a/62/the-two-beds-in-the-second.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "House of the Redeemer",
+     "key": "g60763-d1427297",
+     "accommodation_type": "Specialty Inn",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1427297-Reviews-House_of_the_Redeemer-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.7,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.78693,
+      "longitude": -73.95531
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/25/1b/43/lobby.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "La Maison d'Art",
+     "key": "g60763-d11724858",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d11724858-Reviews-La_Maison_d_Art-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.81424,
+      "longitude": -73.94685
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/b3/8d/ad/la-maison-d-art.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Worldwide Plaza",
+     "key": "g60763-d1161773",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1161773-Reviews-Worldwide_Plaza-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.8,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.76295,
+      "longitude": -73.98792
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/0e/18/b7/photo2jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Midtown Deluxe Apartments",
+     "key": "g60763-d2084239",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d2084239-Reviews-Midtown_Deluxe_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.3,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.75301,
+      "longitude": -73.99582
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/f6/16/f1/photo0jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Rivieria New York",
+     "key": "g60763-d5483188",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d5483188-Reviews-The_Rivieria_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.70683,
+      "longitude": -74.00371
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Olcott",
+     "key": "g60763-d1175436",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1175436-Reviews-The_Olcott-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.77704,
+      "longitude": -73.97749
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Royal Suites Manhattan",
+     "key": "g60763-d3241819",
+     "accommodation_type": "Lodge",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d3241819-Reviews-Royal_Suites_Manhattan-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.5,
+      "count": 8
+     },
+     "geo": {
+      "latitude": 40.79829,
+      "longitude": -73.94124
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/79/b1/26/closet-tv.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "My City House",
+     "key": "g60763-d9809501",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d9809501-Reviews-My_City_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.76128,
+      "longitude": -73.98997
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/94/01/6d/hotel-top-je-recommande.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "WaterView Apartment - New York",
+     "key": "g60763-d6610496",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6610496-Reviews-WaterView_Apartment_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.74738,
+      "longitude": -73.97259
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "15 Park Row",
+     "key": "g60763-d658359",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d658359-Reviews-15_Park_Row-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.5,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.71134,
+      "longitude": -74.0079
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Orchard Guesthouse",
+     "key": "g60763-d1783732",
+     "accommodation_type": "Specialty Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1783732-Reviews-Orchard_Guesthouse-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.71576,
+      "longitude": -73.99156
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/01/87/88/e9/double-room.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Mulberry Suites NYC",
+     "key": "g60763-d5958296",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d5958296-Reviews-Mulberry_Suites_NYC-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.71894,
+      "longitude": -73.99759
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Modern @ Rockefeller",
+     "key": "g60763-d15637691",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15637691-Reviews-The_Modern_Rockefeller-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.75754,
+      "longitude": -73.97932
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "I Love Dormitory",
+     "key": "g60763-d1237944",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1237944-Reviews-I_Love_Dormitory-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.2,
+      "count": 18
+     },
+     "geo": {
+      "latitude": 40.80965,
+      "longitude": -73.942406
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/03/55/1a/1a/getlstd-property-photo.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Times Square Towers",
+     "key": "g60763-d6728350",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d6728350-Reviews-Times_Square_Towers-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.2,
+      "count": 13
+     },
+     "geo": {
+      "latitude": 40.756016,
+      "longitude": -73.98256
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/88/09/bf/salle-a-manger.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "YourStay MidTown Apartments",
+     "key": "g60763-d320562",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d320562-Reviews-YourStay_MidTown_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.2,
+      "count": 52
+     },
+     "geo": {
+      "latitude": 40.749416,
+      "longitude": -73.98701
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/00/0f/75/86/yourstay-midtown-apartments.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Oxbridge Apartments Carnegie Hill",
+     "key": "g60763-d99758",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d99758-Reviews-Oxbridge_Apartments_Carnegie_Hill-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.1,
+      "count": 37
+     },
+     "geo": {
+      "latitude": 40.78849,
+      "longitude": -73.9536
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-s/01/24/38/6f/la-chambre-desoler-pour.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Macy's Apartments",
+     "key": "g60763-d1719750",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1719750-Reviews-Macy_s_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.3,
+      "count": 17
+     },
+     "geo": {
+      "latitude": 40.75255,
+      "longitude": -73.98972
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/0a/39/8a/photo1jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Elk Hotel",
+     "key": "g60763-d1990870",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1990870-Reviews-Elk_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.8,
+      "count": 5
+     },
+     "geo": {
+      "latitude": 40.75809,
+      "longitude": -73.99196
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/ab/6f/72/elk-hotel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342021978
+ }
+}

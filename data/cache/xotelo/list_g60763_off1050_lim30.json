@@ -1,0 +1,39 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 1050,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=1050&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:54:12.048158+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 1050,
+   "list": [
+    {
+     "name": "Sunset Park Brooklyn Hotel, BW Signature Collection",
+     "key": "g60763-d34808702",
+     "accommodation_type": "Specialty Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34808702-Reviews-Sunset_Park_Brooklyn_Hotel_BW_Signature_Collection-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 0,
+      "count": 0
+     },
+     "geo": {
+      "latitude": 40.649197,
+      "longitude": -74.01641
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342051363
+ }
+}

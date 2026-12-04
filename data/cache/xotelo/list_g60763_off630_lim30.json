@@ -1,0 +1,532 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 630,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=630&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:53:48.819290+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 630,
+   "list": [
+    {
+     "name": "Private Room in Time Square",
+     "key": "g60763-d15688605",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15688605-Reviews-Private_Room_in_Time_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.75901,
+      "longitude": -73.99019
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Macy Empire Apartments",
+     "key": "g60763-d16831265",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d16831265-Reviews-Macy_Empire_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.8,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.747223,
+      "longitude": -73.98779
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "116 John Street Apartments",
+     "key": "g60763-d17018172",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d17018172-Reviews-116_John_Street_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.8,
+      "count": 5
+     },
+     "geo": {
+      "latitude": 40.70746,
+      "longitude": -74.00567
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Studio Plus",
+     "key": "g60763-d11798431",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d11798431-Reviews-Studio_Plus-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.7,
+      "count": 33
+     },
+     "geo": {
+      "latitude": 40.74717,
+      "longitude": -73.98718
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/18/18/c2/img-20190902-wa0004-largejpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "SoBe New York Lux Midtown Hotel",
+     "key": "g60763-d23915292",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23915292-Reviews-SoBe_New_York_Lux_Midtown_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.76424,
+      "longitude": -73.98075
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Jazz on the Town Hostel",
+     "key": "g60763-d501626",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d501626-Reviews-Jazz_on_the_Town_Hostel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.5,
+      "count": 37
+     },
+     "geo": {
+      "latitude": 40.73229,
+      "longitude": -73.98442
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-s/01/1c/bd/74/vue-du-toit-le-matin.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "South Midtown Manhattan Rentals",
+     "key": "g60763-d21409731",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21409731-Reviews-South_Midtown_Manhattan_Rentals-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.740906,
+      "longitude": -73.97608
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "SoBe NY Midtown Hotel",
+     "key": "g60763-d23915254",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23915254-Reviews-SoBe_NY_Midtown_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.76339,
+      "longitude": -73.97975
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Corporate Suites On Upper East Side",
+     "key": "g60763-d21409354",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21409354-Reviews-Corporate_Suites_On_Upper_East_Side-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.77466,
+      "longitude": -73.9541
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Yorkville Apartments -Upper East Side",
+     "key": "g60763-d21405122",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21405122-Reviews-Yorkville_Apartments_Upper_East_Side-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.781357,
+      "longitude": -73.95212
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Manhattan Hostel",
+     "key": "g60763-d7098279",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d7098279-Reviews-Manhattan_Hostel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.6,
+      "count": 31
+     },
+     "geo": {
+      "latitude": 40.79434,
+      "longitude": -73.94242
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/29/b0/73/one-of-the-rooms.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Gramercy Park Studios",
+     "key": "g60763-d25321127",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d25321127-Reviews-The_Gramercy_Park_Studios-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.743637,
+      "longitude": -73.98642
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/38/e4/b9/all-photos-in-the-listing.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Chelsea Inn - 11th Avenue",
+     "key": "g60763-d540545",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d540545-Reviews-Chelsea_Inn_11th_Avenue-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.3,
+      "count": 19
+     },
+     "geo": {
+      "latitude": 40.74895,
+      "longitude": -74.00674
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/03/46/2e/25/chelsea-inn-11th-avenue.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Gramercy Superior Apartments",
+     "key": "g60763-d21266876",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21266876-Reviews-Gramercy_Superior_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.740345,
+      "longitude": -73.98095
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Loft 109 NY",
+     "key": "g60763-d17695081",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d17695081-Reviews-Loft_109_NY-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.5,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.80341,
+      "longitude": -73.96621
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Upper East Side Apartments",
+     "key": "g60763-d7930077",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d7930077-Reviews-Upper_East_Side_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.3,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.77577,
+      "longitude": -73.9535
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/5a/08/79/c-which-did-not-work.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Central Park Studios at Lexington Ave. Co.",
+     "key": "g60763-d1058246",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1058246-Reviews-Central_Park_Studios_at_Lexington_Ave_Co-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.7,
+      "count": 45
+     },
+     "geo": {
+      "latitude": 40.791317,
+      "longitude": -73.946556
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/04/9a/f5/e2/central-park-studios.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Seaman Apartment",
+     "key": "g60763-d15631974",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15631974-Reviews-Seaman_Apartment-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.86904,
+      "longitude": -73.92246
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Harrington House Hotel",
+     "key": "g60763-d23673682",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d23673682-Reviews-Harrington_House_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.75514,
+      "longitude": -73.98103
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/05/83/d4/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Dexter House Hostel",
+     "key": "g60763-d549761",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d549761-Reviews-Dexter_House_Hostel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.6,
+      "count": 98
+     },
+     "geo": {
+      "latitude": 40.78977,
+      "longitude": -73.97955
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/00/0f/58/45/front-of-hostel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Mildred at the Park",
+     "key": "g60763-d13390725",
+     "accommodation_type": "Specialty Inn",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d13390725-Reviews-Mildred_at_the_Park-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.80357,
+      "longitude": -73.94704
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Shared Room in Times Square",
+     "key": "g60763-d21266748",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21266748-Reviews-Shared_Room_in_Times_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.76447,
+      "longitude": -73.98845
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Tribeca Lofts",
+     "key": "g60763-d15638538",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15638538-Reviews-Tribeca_Lofts-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.8,
+      "count": 5
+     },
+     "geo": {
+      "latitude": 40.71921,
+      "longitude": -74.00437
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/6e/36/dc/photo2jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Fit Hotel",
+     "key": "g60763-d1737422",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1737422-Reviews-Fit_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.6,
+      "count": 151
+     },
+     "geo": {
+      "latitude": 40.78858,
+      "longitude": -73.97481
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/0d/ac/9b/fit-hotel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "The Pina - A Private Residence Hotel",
+     "key": "g60763-d12257376",
+     "accommodation_type": "Small Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d12257376-Reviews-The_Pina_A_Private_Residence_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.70531,
+      "longitude": -74.00905
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/ac/8f/fa/photo0jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Sugar Hill Suites",
+     "key": "g60763-d3952879",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d3952879-Reviews-Sugar_Hill_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.4,
+      "count": 27
+     },
+     "geo": {
+      "latitude": 40.82229,
+      "longitude": -73.94878
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/04/2c/8a/46/sugar-hill-suites.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "West 46th Street Apartment",
+     "key": "g60763-d1540349",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1540349-Reviews-West_46th_Street_Apartment-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 2.4,
+      "count": 53
+     },
+     "geo": {
+      "latitude": 40.76025,
+      "longitude": -73.98931
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/27/0f/b0/db/mccarthy-s-pub-is-indeed.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "La Semana Hotel",
+     "key": "g60763-d290982",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d290982-Reviews-La_Semana_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1.5,
+      "count": 32
+     },
+     "geo": {
+      "latitude": 40.74311,
+      "longitude": -73.99064
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/90/04/12/entrance--v1734041-34.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Upper West Side Apartments 30 Day Rentals",
+     "key": "g60763-d21406282",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21406282-Reviews-Upper_West_Side_Apartments_30_Day_Rentals-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.79563,
+      "longitude": -73.97042
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Chelsea South 30 Day Stays",
+     "key": "g60763-d21393524",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d21393524-Reviews-Chelsea_South_30_Day_Stays-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 1,
+      "count": 6
+     },
+     "geo": {
+      "latitude": 40.740883,
+      "longitude": -74.001884
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342027666
+ }
+}

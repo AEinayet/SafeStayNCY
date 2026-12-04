@@ -1,0 +1,533 @@
+{
+ "endpoint": "list",
+ "params": {
+  "location_key": "g60763",
+  "offset": 510,
+  "limit": 30,
+  "sort": "best_value"
+ },
+ "url": "https://data.xotelo.com/api/list?location_key=g60763&offset=510&limit=30&sort=best_value",
+ "retrieved_utc": "2026-12-03T23:53:41.339688+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "total_count": 1051,
+   "limit": 30,
+   "offset": 510,
+   "list": [
+    {
+     "name": "Comfort Inn Sunset Park / Park Slope",
+     "key": "g60763-d7196011",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d7196011-Reviews-Comfort_Inn_Sunset_Park_Park_Slope-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.8,
+      "count": 36
+     },
+     "geo": {
+      "latitude": 40.65377,
+      "longitude": -74.00625
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/43/97/9f/non-smoking-queen-room--v12063049.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Apt 168",
+     "key": "g60763-d1605446",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1605446-Reviews-Apt_168-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 20
+     },
+     "geo": {
+      "latitude": 40.75533,
+      "longitude": -73.99527
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/58/46/03/apt-168.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Springhills Suites by Marriott",
+     "key": "g60763-d13356101",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d13356101-Reviews-Springhills_Suites_by_Marriott-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.9,
+      "count": 13
+     },
+     "geo": {
+      "latitude": 40.75109,
+      "longitude": -73.98467
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/92/c5/b5/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "Harlem Bed and Breakfast",
+     "key": "g60763-d1567653",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1567653-Reviews-Harlem_Bed_and_Breakfast-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.7,
+      "count": 77
+     },
+     "geo": {
+      "latitude": 40.80392,
+      "longitude": -73.94656
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-s/01/c6/73/05/room-12.jpg",
+     "mentions": [],
+     "merchandising_labels": [
+      "Breakfast included"
+     ]
+    },
+    {
+     "name": "The Gallery House",
+     "key": "g60763-d15734445",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15734445-Reviews-The_Gallery_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.81903,
+      "longitude": -73.94471
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/24/e5/16/c0/the-gallery-house-is.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "1600 Broadway on the Square",
+     "key": "g60763-d668187",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d668187-Reviews-1600_Broadway_on_the_Square-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 19
+     },
+     "geo": {
+      "latitude": 40.760235,
+      "longitude": -73.986496
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/ef/5c/74/1600-broadway-on-the.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "New York Hostel 99",
+     "key": "g60763-d1625940",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1625940-Reviews-New_York_Hostel_99-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.1,
+      "count": 20
+     },
+     "geo": {
+      "latitude": 40.8082,
+      "longitude": -73.93921
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-s/01/78/50/27/living-room.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Chelsmore Apartments",
+     "key": "g60763-d1144054",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1144054-Reviews-Chelsmore_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.8,
+      "count": 26
+     },
+     "geo": {
+      "latitude": 40.739677,
+      "longitude": -73.999794
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-s/01/8f/82/2f/amplio-ambiente-con-aire.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Inter-Continental Central Park South New York",
+     "key": "g60763-d1161789",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1161789-Reviews-Inter_Continental_Central_Park_South_New_York-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 8
+     },
+     "geo": {
+      "latitude": 40.76571,
+      "longitude": -73.97707
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/55/de/a2/vue-de-la-chambre.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "59th Street Bridge Suites",
+     "key": "g60763-d8857286",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d8857286-Reviews-59th_Street_Bridge_Suites-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.3,
+      "count": 6
+     },
+     "geo": {
+      "latitude": 40.76043,
+      "longitude": -73.96173
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/78/74/12/for-more-than-150-years.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Jumel Terrace Bed and Breakfast",
+     "key": "g60763-d1092222",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1092222-Reviews-Jumel_Terrace_Bed_and_Breakfast-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.9,
+      "count": 8
+     },
+     "geo": {
+      "latitude": 40.83413,
+      "longitude": -73.93943
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/15/72/a4/front-steps.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Shepherd Guest House",
+     "key": "g60763-d11737011",
+     "accommodation_type": "Lodge",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d11737011-Reviews-Shepherd_Guest_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 3
+     },
+     "geo": {
+      "latitude": 40.6713,
+      "longitude": -73.87993
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Design Dream",
+     "key": "g60763-d2109422",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d2109422-Reviews-Design_Dream-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.4,
+      "count": 25
+     },
+     "geo": {
+      "latitude": 40.65991,
+      "longitude": -74.00163
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/82/b4/88/photo0jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Time Square Apartments",
+     "key": "g60763-d1155336",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1155336-Reviews-Time_Square_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.4,
+      "count": 33
+     },
+     "geo": {
+      "latitude": 40.760292,
+      "longitude": -73.99327
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/41/e7/1c/el-corazon-de-ny-espectacular.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Fairmount Hotel",
+     "key": "g60763-d34796244",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d34796244-Reviews-Fairmount_Hotel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": {
+      "latitude": 40.641224,
+      "longitude": -74.01562
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "RH Guesthouse",
+     "key": "g60763-d24977776",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d24977776-Reviews-RH_Guesthouse-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.5,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.739502,
+      "longitude": -74.00714
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/26/07/8f/b2/rh-guesthouse-new-york.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Trip and the City",
+     "key": "g60763-d1367373",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1367373-Reviews-Trip_and_the_City-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.4,
+      "count": 5
+     },
+     "geo": {
+      "latitude": 40.751457,
+      "longitude": -73.98656
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/01/22/b4/0e/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "W55NY",
+     "key": "g60763-d1947693",
+     "accommodation_type": "Specialty B&B",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1947693-Reviews-W55NY-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.5,
+      "count": 22
+     },
+     "geo": {
+      "latitude": 40.76204,
+      "longitude": -73.97614
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/ee/bf/1e/w55ny.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Harlem 144 Guest House",
+     "key": "g60763-d1082216",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1082216-Reviews-Harlem_144_Guest_House-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.6,
+      "count": 24
+     },
+     "geo": {
+      "latitude": 40.80519,
+      "longitude": -73.94953
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/da/b8/69/harlem-144-guest-house.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Saint Marks Place Studio Apartments",
+     "key": "g60763-d1970381",
+     "accommodation_type": "Condominium",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1970381-Reviews-Saint_Marks_Place_Studio_Apartments-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.9,
+      "count": 13
+     },
+     "geo": {
+      "latitude": 40.72897,
+      "longitude": -73.98923
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/01/e3/95/6f/saint-marks-place-studio.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Liberty Inn",
+     "key": "g60763-d1644524",
+     "accommodation_type": "Specialty Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1644524-Reviews-Liberty_Inn-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.2,
+      "count": 5
+     },
+     "geo": {
+      "latitude": 40.74192,
+      "longitude": -74.0086
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/dd/97/d5/march-2019.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Harlem Lofts",
+     "key": "g60763-d15632326",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d15632326-Reviews-Harlem_Lofts-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.80899,
+      "longitude": -73.9421
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Times Square Dream Hostel",
+     "key": "g60763-d674463",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d674463-Reviews-Times_Square_Dream_Hostel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.1,
+      "count": 47
+     },
+     "geo": {
+      "latitude": 40.75803,
+      "longitude": -73.99271
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/03/0d/bf/eb/times-square-dream-hostel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Econolodge",
+     "key": "g60763-d14191627",
+     "accommodation_type": "Hotel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d14191627-Reviews-Econolodge-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.7,
+      "count": 6
+     },
+     "geo": {
+      "latitude": 40.76048,
+      "longitude": -73.98796
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/ec/8a/02/photo0jpg.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Lincoln Road Bed & Breakfast",
+     "key": "g60763-d1811422",
+     "accommodation_type": "Lodge",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1811422-Reviews-Lincoln_Road_Bed_Breakfast-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 4
+     },
+     "geo": {
+      "latitude": 40.66105,
+      "longitude": -73.95668
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "House Zaza",
+     "key": "g60763-d19917464",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d19917464-Reviews-House_Zaza-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 5,
+      "count": 1
+     },
+     "geo": null,
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/27/7e/c3/6c/caption.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Chelsea Center Hostel",
+     "key": "g60763-d298606",
+     "accommodation_type": "Hostel",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d298606-Reviews-Chelsea_Center_Hostel-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.5,
+      "count": 38
+     },
+     "geo": {
+      "latitude": 40.74953,
+      "longitude": -73.99649
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/70/c9/a0/chelsea-center-hostel.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "NY Finest Luxury Apartment",
+     "key": "g60763-d19271048",
+     "accommodation_type": "Limited Service Property",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d19271048-Reviews-NY_Finest_Luxury_Apartment-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.5,
+      "count": 8
+     },
+     "geo": {
+      "latitude": 40.75896,
+      "longitude": -73.99536
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "Landmark Guest Rooms",
+     "key": "g60763-d2689635",
+     "accommodation_type": "Guest house",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d2689635-Reviews-Landmark_Guest_Rooms-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 3.5,
+      "count": 11
+     },
+     "geo": {
+      "latitude": 40.811085,
+      "longitude": -73.962006
+     },
+     "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/2a/59/0a/landmark-guest-rooms.jpg",
+     "mentions": [],
+     "merchandising_labels": []
+    },
+    {
+     "name": "A accomodation B&B",
+     "key": "g60763-d1567886",
+     "accommodation_type": "Bed and Breakfast",
+     "url": "https://www.tripadvisor.com/Hotel_Review-g60763-d1567886-Reviews-A_accomodation_B_B-New_York_City_New_York.html",
+     "review_summary": {
+      "rating": 4.5,
+      "count": 2
+     },
+     "geo": {
+      "latitude": 40.76473,
+      "longitude": -73.99139
+     },
+     "image": "",
+     "mentions": [],
+     "merchandising_labels": []
+    }
+   ]
+  },
+  "timestamp": 1796342020238
+ }
+}

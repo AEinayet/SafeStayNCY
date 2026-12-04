@@ -1,0 +1,34 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d23753245",
+  "chk_in": "2027-03-15",
+  "chk_out": "2027-03-18",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d23753245&chk_in=2027-03-15&chk_out=2027-03-18&adults=2",
+ "retrieved_utc": "2026-12-04T01:08:26.033983+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2027-03-15",
+   "chk_out": "2027-03-18",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "HiltonImages",
+     "name": "Hilton Garden Inn",
+     "rate": 512,
+     "tax": null
+    },
+    {
+     "code": "Agoda",
+     "name": "Agoda.com",
+     "rate": 512,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796346503299
+ }
+}
