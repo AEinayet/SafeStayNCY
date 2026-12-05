@@ -1,0 +1,42 @@
+SafeStay - Group 47 - Task 1 - New York
+Generated UTC: 2026-12-04T21:12:49.556365+00:00
+Source: https://data.cityofnewyork.us/resource/qgea-i56i.json
+Download completed UTC: 2026-12-04T21:11:23.565408+00:00
+Boundary source: y76i-bdw7; retrieved UTC: 2026-12-04T21:00:36.931184+00:00
+API pages: 40; empty terminal page verified; source rows: 1,658,982
+Selected columns exclude all demographic fields. Raw Parquet and response payloads are local only.
+
+Sequential cleaning counts:
+downloaded: before=None; removed=0; after=1,658,982
+duplicates_removed: before=1658982; removed=1; after=1,658,981
+missing_or_invalid_dates_removed: before=1658981; removed=0; after=1,658,981
+outside_date_range_removed: before=1658981; removed=0; after=1,658,981
+missing_or_invalid_precincts_removed: before=1658981; removed=94; after=1,658,887
+unknown_precinct_codes_removed: before=1658887; removed=0; after=1,658,887
+missing_or_invalid_coordinates_removed: before=1658887; removed=29; after=1,658,858
+outside_nyc_boundaries_removed: before=1658858; removed=176; after=1,658,682
+
+Clean records: 1,658,682
+Date range: 2022-01-01 through 2024-12-31
+Precincts with incidents: 78; boundary precincts: 78
+Summary rows: 2808
+Coordinate/reported precinct mismatches retained: 72,980
+
+Method and limitations:
+Duplicate key is complaint number; absent numbers use an exact selected-field SHA-256 fingerprint. Keep the lowest source row ID deterministically, not an assumed newest version.
+Dates were filtered by the API before ingestion. Invalid/missing date counts refer only to the retrieved scope, not the entire historic dataset.
+Coordinates must be globally valid, nonzero, and inside the union of current precinct polygons. Ray casting handles MultiPolygons, holes, and boundary points.
+Use the report's precinct for aggregation. Coordinate discrepancies are counted, not silently reassigned; current boundaries may differ from 2022-2024 boundaries.
+Offence mapping is a documented team rule, not an official NYPD legal taxonomy. Robbery is persons because it involves force/threat; harassment and sexual offences are persons. Theft, damage, fraud and trespass are property. All remaining descriptions, including unknowns, are other.
+The complete observed offence-to-category mapping and retained counts are in t1_offence_mapping.csv.
+Top offences sort by count descending, then name ascending. Missing ranks are null with count zero.
+Calendar includes all 36 months per current precinct. Zero means no retained reports in this extract, not proof that a precinct existed or reported consistently in that month. Precinct creation/boundary changes affect comparisons.
+Reported incident counts are not per-capita rates or estimates of a visitor's personal risk.
+Validation passed: source IDs unique, download equals source count, source timestamp stable, summary keys unique, category sums and grand total reconcile.
+
+Category totals:
+{
+  "crimes against persons": 598998,
+  "other": 276305,
+  "crimes against property": 783379
+}

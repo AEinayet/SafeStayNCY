@@ -1,0 +1,83 @@
+GROUP 47 - MEMBER 1 - UNDERSTANDING TASK 1
+
+Your data source is NYPD Complaint Data Historic, qgea-i56i. Your areas are police precincts.
+This task creates the shared table required by your teammates' tasks.
+
+RUN COMMANDS (in the SafeStay PowerShell folder)
+1. .\run.cmd -u -m scripts.download_boundaries
+2. .\run.cmd -u -m scripts.download_incidents
+3. .\run.cmd -u -m src.incidents
+
+The incident downloader uses 50,000-row pages with $limit and $offset. Requests are
+split into 36 monthly windows because sorting the whole three-year extract timed out.
+Every month continues until an empty response. A final source-count reconciliation
+checks the whole 2022-2024 period. Cached responses are reused on repeat runs.
+At most three monthly requests run in flight, with all API starts spaced at least
+1.1 seconds apart. Add --workers 1 to use strictly sequential downloading.
+Do not start a second copy while one is already downloading or processing.
+
+WHAT EACH FILE DOES
+src/data_api.py: sends requests, waits at least one second between calls, caches response
+payloads/timestamps without keys, and retries transient errors.
+scripts/download_incidents.py: fetches only the needed non-demographic fields and writes
+raw Parquet parts under data/raw/nyc_2022_2024/. The manifest records completeness.
+scripts/download_boundaries.py: fetches NYC Police Precincts geometry (y76i-bdw7).
+src/precinct_geometry.py: hand-written ray casting with Polygon/MultiPolygon/hole support.
+It uses a latitude index to avoid scanning every polygon edge for every incident.
+src/incidents.py: performs the actual cleaning, classification, counting, and ranking IN SPARK.
+
+CLEANING ORDER TO EXPLAIN IN YOUR DEMO
+1. Confirm all downloaded source row IDs are unique and reconcile the source count.
+2. Deduplicate complaint numbers. For missing numbers, compare selected record fields.
+   Keep the lowest source row ID for a deterministic choice; this is not a newest-record claim.
+3. Remove missing/unparseable dates and records outside 2022-2024.
+4. Remove missing/invalid precinct values and codes absent from the selected boundary set.
+5. Remove missing/invalid coordinates, including zero/zero placeholders.
+6. Remove coordinates outside the union of NYC precinct polygons.
+7. Classify the offence description with Spark when() into persons, property, or other.
+8. Spark groupBy precinct/year/month produces totals and category counts. A window ranking
+   identifies the three most common offence descriptions with alphabetical tie-breaking.
+9. Join a complete precinct/year/month calendar and write zero counts for missing combinations.
+10. Check every category sum and reconcile the final table's total with clean incident count.
+
+THE OUTPUTS
+outputs/neighbourhood_month.parquet: required Spark output; it is a DIRECTORY containing
+part files and metadata. Send the entire directory, not just its name.
+outputs/t1_summary.txt: required cleaning counts, dates, precinct count, methodology/limits.
+outputs/neighbourhood_month.csv: convenient optional copy of the small aggregate table.
+outputs/t1_offence_mapping.csv: each observed offence, chosen category, and retained count.
+outputs/t1_audit.json: structured counts and download provenance.
+
+CLASSIFICATION IS A TEAM RULE
+Robbery goes under persons due to force/threat. Assault, harassment, sexual offences,
+homicide, kidnapping and specified endangerment/abandonment descriptions are persons.
+Theft, damage, fraud, forgery, trespass, burglary tools and jostling are property.
+Unlisted/mixed/public-order/drug/weapon descriptions and unknown values are other.
+Review the mapping CSV with your teammates and explain these choices in the report.
+The mapping is not presented as an official legal classification.
+
+LIMITATIONS YOU NEED TO UNDERSTAND
+- The API date filter excludes records without a qualifying date before download; the
+  cleaning log's missing-date count applies to the downloaded scope only.
+- Boundaries are a current snapshot, not historical precinct boundaries for every month.
+  We keep the reported precinct for analysis, and count coordinate/precinct disagreements.
+- A zero month means no retained records, not necessarily an active precinct with no incidents.
+  Newly created precincts and boundary changes can distort historical comparisons.
+- Reported incidents are not visitor risk, population-adjusted rates, or a safety guarantee.
+
+HANDOFF TO MEMBERS 2 AND 3
+Send the entire required Parquet folder, t1_summary.txt, the CSV/schema, and mapping CSV.
+Member 2 also needs data/boundaries/nyc_precincts.geojson and the precinct ID convention.
+Use area_id as a string (for example "1") and display label "Precinct 1". Months are 1-12.
+Tell Member 2 this geometry helper is available; avoid maintaining conflicting polygon logic.
+Member 3 should use this table for Task 3 true monthly averages and your future Task 2/6 functions.
+
+LOCAL DATA AND SUBMISSION
+Keep raw Parquet and its API payloads locally under data/raw/. Do not include full raw
+incident data or actual .env in the submission ZIP. Include the required aggregate outputs.
+Save the complete AI chat transcript and disclose which code you reviewed/changed.
+
+VERIFICATION COMMANDS
+.\run.cmd -m unittest discover -s tests -p test_precinct_geometry.py
+.\run.cmd -m unittest discover -s tests -p test_incident_pipeline.py
+Synthetic pipeline outputs stay in work/task1_test/, never in assignment outputs/.

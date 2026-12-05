@@ -1,0 +1,89 @@
+GROUP 47 / NEW YORK — MEMBER 1 HANDOFF
+Scope: Tasks 1, 2, and 6. This package is not the team's final submission.
+
+MEMBER 2: USE THESE NOW
+1. Merge the src/ helper modules, outputs/ files, data/boundaries/, and required dependencies.
+   Preserve your own work. Reconcile config.py if your project already has one.
+2. Get monthly incident context without any LLM call:
+
+   from src.outlook import get_outlook
+   outlook = get_outlook(7, include_summary=False)
+   incident_rows = outlook["rows"]
+   excluded_precinct_ids = outlook["top_five_total_area_ids"]
+
+3. Join on area_id as a STRING: "1", "14", "75", etc. Display neighbourhood is "Precinct 75".
+   For Task 4's exclusion use top_five_total_area_ids, never the seasonal/fewest lists.
+4. Each row includes avg_incidents, avg_persons_incidents, avg_property_incidents,
+   avg_other_incidents, city_share_pct, baseline_avg_incidents, seasonal_ratio, month,
+   years_with_incidents, months_with_incidents, and known_precinct_change.
+5. Use data/boundaries/nyc_precincts.geojson (y76i-bdw7). src/precinct_geometry.py provides
+   our own ray-casting helper if you want one shared implementation; do not replace your
+   haversine work or silently use different precinct boundaries.
+6. Precinct 116 has a historical-comparability warning. Show it when using counts in
+   hotel/attraction/area rankings. Low recorded counts do not establish safety.
+
+MEMBER 3: CONNECT THESE FUNCTIONS
+   from src.outlook import get_outlook
+   from src.best_months import get_best_months
+
+   outlook = get_outlook(7, allow_api=False)
+   months = get_best_months()
+
+get_outlook(month, include_summary=True, allow_api=True) returns a JSON-serializable dict:
+  status: "ok" for computed data
+  city, month, month_name
+  rows: ALL precinct statistics (full precision)
+  lists: most_incidents, largest_seasonal_increase, fewest_incidents; each has five rows
+  top_five_total_area_ids: string IDs for Task 4
+  evidence: the 15 rounded rows sent to Groq, preserving list membership/rank
+  summary: verified prose, or None
+  summary_status: verified, table_only, or not_requested
+  number_check: pass/fail details
+  llm: model, API-call count, and cached-attempt provenance
+  sources, data_sha256, data_quality_warnings
+
+Display the summary ONLY when summary_status == "verified". On table_only, show the
+tables and the error/status explanation. Never substitute an unverified model answer.
+Always display sources and data_quality_warnings. The helper caches responses using the
+complete request hash; changed evidence produces a different cache key.
+
+get_best_months() returns a JSON-serializable dict:
+  rows: 12 rows in ascending score order, with rank and recommended flag
+  top_three: first three rows
+  scoring_rule, justification, sources, audit, incident_data_sha256
+Each row includes month/month_name, avg_temperature_f, temperature_days, avg_incidents,
+distance_from_70_f, temperature_penalty, incident_penalty, combined_score, rank, recommended.
+Lower score is better. Default weights are 0.5 temperature and 0.5 reported incidents.
+
+For a fast data-only integration, load outputs/t2_result_<month>.json and
+outputs/t6_result.json directly. All 12 months are generated for the TA's chosen-month
+demo. Month filenames use two digits: 01 through 12. Confirm verification_status.json
+shows the final checks passing before using the package.
+
+No Java or new incident download is needed for Tasks 2/6: they read the small Task 1
+Parquet aggregate using pandas/pyarrow. Java/PySpark are needed only to rerun Task 1.
+Use requirements-member1.txt for analysis helpers or requirements-lock.txt for the full
+existing environment. The direct Groq helper uses requests, not an agent framework.
+
+NUMBER CHECK AND PROMPTS
+Member 1 uses member1_number_check.py and member1_llm.py so Member 3's own modules are
+not overwritten. Task 2 checks global numeric membership, then binds each paragraph to
+its precinct and verifies the structured average/share/ratio. Member 3 may reuse these
+helpers, but still needs Task 5 extraction/validation, routing, and its own final-answer check.
+The complete Task 2 system prompt is SYSTEM_PROMPT in src/outlook.py. Actual requests,
+responses, timestamps and retries are under cache/member1_llm/. No keys are included.
+
+REQUIRED FILES PROVIDED
+Task 1: neighbourhood_month.parquet/ (copy the ENTIRE DIRECTORY), t1_summary.txt.
+Task 2: t2_outlook_<month>.csv and t2_summary_<month>.md, including required July/December.
+Task 6: t6_best_months.csv.
+Extra: full JSON results/evidence, Task 1 audit/mapping, weight sensitivity, validation,
+report contribution text, and demo explanation notes.
+
+REPORT AND FINAL SUBMISSION
+Merge docs/Member1_Report_Contribution.txt into the team's 10–15-page PDF. It is a text
+contribution, not the final report PDF. The team still supplies Tasks 3/4/5/7/8, report
+assembly, full AI transcript PDFs, and the 10-minute live demo.
+Review docs/Member1_AI_Disclosure.txt, fill in your actual name, and add the full unedited
+chat transcript PDF to ai_transcripts/ using the required naming convention.
+Do not submit this handoff as Group47-NewYork-GP2.zip: it contains only Member 1's work.

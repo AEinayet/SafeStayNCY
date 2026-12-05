@@ -1,0 +1,28 @@
+MEMBER 1 — AI DISCLOSURE DRAFT (REVIEW AND ADD YOUR NAME)
+
+Tool: OpenAI ChatGPT/Codex.
+Member: [replace with your actual name].
+Use: project interpretation and three-person work allocation; local Python/Spark setup;
+API setup guidance; drafting and debugging Task 1 ingestion/geometry/Spark processing;
+Task 2 rankings, Groq prompts, caching and validation; Task 6 scoring; tests, walkthroughs,
+report contribution and integration packaging.
+Files: src/incidents.py, src/precinct_geometry.py, src/data_api.py, src/spark_session.py,
+src/outlook.py, src/best_months.py, src/member1_data.py, src/member1_llm.py,
+src/member1_number_check.py, scripts/ and tests/ for these tasks, docs/Member1* and README.
+
+Automated checks performed: source count and download reconciliation; complete monthly
+calendar and unique keys; category and total reconciliation; polygon/hole tests;
+synthetic Spark cleaning/ranking test; independently calculated analysis tests; LLM
+numeric/row binding checks; offline cache replay; handoff integration and secret exclusion.
+
+What YOU reviewed/changed: [complete honestly after reviewing the code, outputs, scoring
+choice, limitations, and your teammates' integration. Do not claim to have performed
+checks or written code yourself if you did not.]
+
+Required attachment: export this ENTIRE conversation, first message through final,
+without deleting content, as <YourName>-ChatGPT-01.pdf in ai_transcripts/. Check that long
+code blocks and tool-assisted work are represented as required by the course instructions.
+If you used other AI chats/tools, disclose and attach each separately.
+
+The Groq model invoked inside SafeStay is part of the system design; its saved API
+responses under cache/member1_llm/ do not replace your development-chat transcripts.

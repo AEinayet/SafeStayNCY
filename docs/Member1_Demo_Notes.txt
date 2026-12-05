@@ -1,0 +1,46 @@
+MEMBER 1 — WHAT TO UNDERSTAND BEFORE THE 10-MINUTE TEAM DEMO
+
+YOUR SHORT EXPLANATION
+"I built the incident-data foundation in Spark. We downloaded every selected record
+dated 2022–2024, removed duplicates and unusable locations, and grouped the retained
+records by police precinct, year, and month. My monthly outlook compares each precinct's
+chosen-month average with its own baseline. My best-month score combines temperature
+comfort with the city's reported-incident count. The assistant uses these computed
+results; the language model writes wording but does not invent the statistics."
+
+NUMBERS TO KNOW
+Downloaded: 1,658,982 records. Clean: 1,658,682. Removed: 300.
+Removal breakdown: 1 duplicate, 94 missing/invalid precincts, 29 invalid coordinates,
+176 points outside the current NYC precinct polygons. Dates cover 2022-01-01–2024-12-31.
+The table has 78 precincts × 3 years × 12 months = 2,808 rows.
+
+FORMULAS TO EXPLAIN
+Selected-month average = sum of that month's counts in 2022, 2023, 2024 divided by 3.
+City share = precinct selected-month average divided by city selected-month total × 100.
+Baseline = precinct total over the whole period divided by 36 months.
+Seasonal ratio = selected-month average / baseline. Above 1 means above its own usual month.
+Task 6 temperature average uses daily records from 2020–2024, not just the incident years.
+Comfort penalty is distance from 70 F, scaled across the 12 months to 0–1.
+Incident penalty is the monthly city average, also scaled to 0–1.
+Score = 0.5 × comfort penalty + 0.5 × incident penalty. Lower is better.
+
+THE NON-OBVIOUS QUESTIONS
+Why does February rank third? It has the fewest average incidents in the supplied
+period. With equal weights, this compensates for cold weather. It is only narrowly
+ahead of April, so the rank is preference-sensitive. Raw monthly counts also depend
+on month length; this is not an incident-per-day or population-adjusted risk model.
+Why not call Precinct 116 safest? It opened in December 2024, so its historic reporting
+is not comparable to a precinct operating throughout the period. Counts alone never
+establish visitor safety. We retain the requested numerical ranking and flag the issue.
+Why are there zero months? The complete calendar prevents accidentally dividing only
+by months with records. Zero does not establish an active precinct with no incidents.
+What does the number check prove? Numbers match supplied evidence, and Task 2 binds
+paragraphs to their precinct rows. It does not prove all qualitative wording or causality.
+Why is robbery under persons? It involves force/threat; the mapping is our explicit
+project rule and is documented, not claimed to be an official NYPD legal classification.
+
+REHEARSE YOUR PART WITH THE TEAM
+Keep the brief architecture/data overview and Task 2 demonstration concise. Show the
+TA's chosen month, all three lists, and the checked summary. Later show Task 6's top
+three and explain the formula. Leave time for the other members and individual questions.
+Read their code too: the assignment requires everyone to explain the complete system.

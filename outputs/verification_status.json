@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "verified_at": "2026-12-05T06:57:40.119246+00:00",
+  "tasks": [
+    1,
+    2,
+    6
+  ],
+  "task2_months": [
+    {
+      "month": 1,
+      "precincts": 78,
+      "summary_check_passed": true,
+      "offline_api_calls": 0
+    },
+    {
+      "month": 2,
+      "precincts": 78,
+      "summary_check_passed": true,
+      "offline_api_calls": 0
+    },
+    {
+      "month": 3,
+      "precincts": 78,
+      "summary_check_passed": true,
+      "offline_api_calls": 0
+    },
+    {
+      "month": 4,
+      "precincts": 78,
+      "summary_check_passed": true,
+      "offline_api_calls": 0
+    },
+    {
+      "month": 5,
+      "precincts": 78,
+      "summary_check_passed": true,
+      "offline_api_calls": 0
+    },
+    {
+      "month": 6,
+      "precincts": 78,
+      "summary_check_passed": true,
+      "offline_api_calls": 0
+    },
+    {
+      "month": 7,
+      "precincts": 78,
+      "summary_check_passed": true,
+      "offline_api_calls": 0
+    },
+    {
+      "month": 8,
+      "precincts": 78,
+      "summary_check_passed": true,
+      "offline_api_calls": 0
+    },
+    {
+      "month": 9,
+      "precincts": 78,
+      "summary_check_passed": true,
+      "offline_api_calls": 0
+    },
+    {
+      "month": 10,
+      "precincts": 78,
+      "summary_check_passed": true,
+      "offline_api_calls": 0
+    },
+    {
+      "month": 11,
+      "precincts": 78,
+      "summary_check_passed": true,
+      "offline_api_calls": 0
+    },
+    {
+      "month": 12,
+      "precincts": 78,
+      "summary_check_passed": true,
+      "offline_api_calls": 0
+    }
+  ],
+  "task6_temperature_days": 1827,
+  "task6_top_three": [
+    "September",
+    "June",
+    "February"
+  ],
+  "note": "These are Member 1 checks, not the required full-system Task 7 evaluation."
+}

@@ -1,0 +1,374 @@
+{
+  "group": 47,
+  "city": "New York",
+  "generated_at": "2026-12-04T21:12:49.556365+00:00",
+  "source": "https://data.cityofnewyork.us/resource/qgea-i56i.json",
+  "download": {
+    "source": "https://data.cityofnewyork.us/resource/qgea-i56i.json",
+    "where": "cmplnt_fr_dt between '2022-01-01T00:00:00' and '2024-12-31T23:59:59'",
+    "selected_fields": [
+      "source_row_id",
+      "cmplnt_num",
+      "cmplnt_fr_dt",
+      "addr_pct_cd",
+      "ofns_desc",
+      "ky_cd",
+      "pd_desc",
+      "latitude",
+      "longitude",
+      "boro_nm"
+    ],
+    "source_expected_rows": 1658982,
+    "downloaded_rows": 1658982,
+    "pages": [
+      {
+        "file": "part-2022-01-000.parquet",
+        "rows": 38755,
+        "offset": 0,
+        "month": "2022-01"
+      },
+      {
+        "file": "part-2022-02-000.parquet",
+        "rows": 37760,
+        "offset": 0,
+        "month": "2022-02"
+      },
+      {
+        "file": "part-2022-03-000.parquet",
+        "rows": 43857,
+        "offset": 0,
+        "month": "2022-03"
+      },
+      {
+        "file": "part-2022-04-000.parquet",
+        "rows": 42864,
+        "offset": 0,
+        "month": "2022-04"
+      },
+      {
+        "file": "part-2022-05-000.parquet",
+        "rows": 46274,
+        "offset": 0,
+        "month": "2022-05"
+      },
+      {
+        "file": "part-2022-06-000.parquet",
+        "rows": 47433,
+        "offset": 0,
+        "month": "2022-06"
+      },
+      {
+        "file": "part-2022-07-000.parquet",
+        "rows": 47816,
+        "offset": 0,
+        "month": "2022-07"
+      },
+      {
+        "file": "part-2022-08-000.parquet",
+        "rows": 47088,
+        "offset": 0,
+        "month": "2022-08"
+      },
+      {
+        "file": "part-2022-09-000.parquet",
+        "rows": 45641,
+        "offset": 0,
+        "month": "2022-09"
+      },
+      {
+        "file": "part-2022-10-000.parquet",
+        "rows": 46798,
+        "offset": 0,
+        "month": "2022-10"
+      },
+      {
+        "file": "part-2022-11-000.parquet",
+        "rows": 44674,
+        "offset": 0,
+        "month": "2022-11"
+      },
+      {
+        "file": "part-2022-12-000.parquet",
+        "rows": 42362,
+        "offset": 0,
+        "month": "2022-12"
+      },
+      {
+        "file": "part-2023-01-000.parquet",
+        "rows": 45166,
+        "offset": 0,
+        "month": "2023-01"
+      },
+      {
+        "file": "part-2023-02-000.parquet",
+        "rows": 39876,
+        "offset": 0,
+        "month": "2023-02"
+      },
+      {
+        "file": "part-2023-03-000.parquet",
+        "rows": 45209,
+        "offset": 0,
+        "month": "2023-03"
+      },
+      {
+        "file": "part-2023-04-000.parquet",
+        "rows": 44314,
+        "offset": 0,
+        "month": "2023-04"
+      },
+      {
+        "file": "part-2023-05-000.parquet",
+        "rows": 48795,
+        "offset": 0,
+        "month": "2023-05"
+      },
+      {
+        "file": "part-2023-06-000.parquet",
+        "rows": 47752,
+        "offset": 0,
+        "month": "2023-06"
+      },
+      {
+        "file": "part-2023-07-000.parquet",
+        "rows": 48862,
+        "offset": 0,
+        "month": "2023-07"
+      },
+      {
+        "file": "part-2023-08-000.parquet",
+        "rows": 48449,
+        "offset": 0,
+        "month": "2023-08"
+      },
+      {
+        "file": "part-2023-09-000.parquet",
+        "rows": 45534,
+        "offset": 0,
+        "month": "2023-09"
+      },
+      {
+        "file": "part-2023-10-000.parquet",
+        "rows": 48771,
+        "offset": 0,
+        "month": "2023-10"
+      },
+      {
+        "file": "part-2023-11-000.parquet",
+        "rows": 45279,
+        "offset": 0,
+        "month": "2023-11"
+      },
+      {
+        "file": "part-2023-12-000.parquet",
+        "rows": 45461,
+        "offset": 0,
+        "month": "2023-12"
+      },
+      {
+        "file": "part-2024-01-000.parquet",
+        "rows": 46494,
+        "offset": 0,
+        "month": "2024-01"
+      },
+      {
+        "file": "part-2024-02-000.parquet",
+        "rows": 43659,
+        "offset": 0,
+        "month": "2024-02"
+      },
+      {
+        "file": "part-2024-03-000.parquet",
+        "rows": 46552,
+        "offset": 0,
+        "month": "2024-03"
+      },
+      {
+        "file": "part-2024-04-000.parquet",
+        "rows": 45562,
+        "offset": 0,
+        "month": "2024-04"
+      },
+      {
+        "file": "part-2024-05-000.parquet",
+        "rows": 50000,
+        "offset": 0,
+        "month": "2024-05"
+      },
+      {
+        "file": "part-2024-05-001.parquet",
+        "rows": 110,
+        "offset": 50000,
+        "month": "2024-05"
+      },
+      {
+        "file": "part-2024-06-000.parquet",
+        "rows": 49797,
+        "offset": 0,
+        "month": "2024-06"
+      },
+      {
+        "file": "part-2024-07-000.parquet",
+        "rows": 50000,
+        "offset": 0,
+        "month": "2024-07"
+      },
+      {
+        "file": "part-2024-07-001.parquet",
+        "rows": 810,
+        "offset": 50000,
+        "month": "2024-07"
+      },
+      {
+        "file": "part-2024-08-000.parquet",
+        "rows": 50000,
+        "offset": 0,
+        "month": "2024-08"
+      },
+      {
+        "file": "part-2024-08-001.parquet",
+        "rows": 175,
+        "offset": 50000,
+        "month": "2024-08"
+      },
+      {
+        "file": "part-2024-09-000.parquet",
+        "rows": 48845,
+        "offset": 0,
+        "month": "2024-09"
+      },
+      {
+        "file": "part-2024-10-000.parquet",
+        "rows": 50000,
+        "offset": 0,
+        "month": "2024-10"
+      },
+      {
+        "file": "part-2024-10-001.parquet",
+        "rows": 591,
+        "offset": 50000,
+        "month": "2024-10"
+      },
+      {
+        "file": "part-2024-11-000.parquet",
+        "rows": 47205,
+        "offset": 0,
+        "month": "2024-11"
+      },
+      {
+        "file": "part-2024-12-000.parquet",
+        "rows": 44392,
+        "offset": 0,
+        "month": "2024-12"
+      }
+    ],
+    "empty_terminal_page": true,
+    "verified_months": [
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12"
+    ],
+    "source_rows_updated_at_before": 1777392609,
+    "source_rows_updated_at_after": 1777392609,
+    "source_stable": true,
+    "complete": true,
+    "finished_at": "2026-12-04T21:11:23.565408+00:00"
+  },
+  "boundary_source": "https://data.cityofnewyork.us/resource/y76i-bdw7.geojson",
+  "boundary_retrieved_at": "2026-12-04T21:00:36.931184+00:00",
+  "cleaning": [
+    {
+      "stage": "downloaded",
+      "before": null,
+      "after": 1658982,
+      "removed": 0
+    },
+    {
+      "stage": "duplicates_removed",
+      "before": 1658982,
+      "after": 1658981,
+      "removed": 1
+    },
+    {
+      "stage": "missing_or_invalid_dates_removed",
+      "before": 1658981,
+      "after": 1658981,
+      "removed": 0
+    },
+    {
+      "stage": "outside_date_range_removed",
+      "before": 1658981,
+      "after": 1658981,
+      "removed": 0
+    },
+    {
+      "stage": "missing_or_invalid_precincts_removed",
+      "before": 1658981,
+      "after": 1658887,
+      "removed": 94
+    },
+    {
+      "stage": "unknown_precinct_codes_removed",
+      "before": 1658887,
+      "after": 1658887,
+      "removed": 0
+    },
+    {
+      "stage": "missing_or_invalid_coordinates_removed",
+      "before": 1658887,
+      "after": 1658858,
+      "removed": 29
+    },
+    {
+      "stage": "outside_nyc_boundaries_removed",
+      "before": 1658858,
+      "after": 1658682,
+      "removed": 176
+    }
+  ],
+  "clean_rows": 1658682,
+  "precincts_in_boundaries": 78,
+  "precincts_with_clean_incidents": 78,
+  "date_min": "2022-01-01",
+  "date_max": "2024-12-31",
+  "summary_rows": 2808,
+  "coordinate_precinct_disagrees_with_reported": 72980,
+  "category_totals": {
+    "crimes against persons": 598998,
+    "other": 276305,
+    "crimes against property": 783379
+  }
+}

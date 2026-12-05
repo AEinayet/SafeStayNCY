@@ -24,3 +24,17 @@ env/
 
 # Final submission archive (built at the end, not versioned)
 Group47-NewYork-GP2.zip
+
+# ---- Member 1 (Tasks 1, 2, 6) ----
+.runtime/
+work/
+spark-warehouse/
+derby.log
+metastore_db/
+*.crc
+# Raw incident download (Task 1 rerun only). Member 2's data/raw/ stays tracked.
+/data/raw/nyc_2022_2024/
+# Keep cache/member1_llm/*.json (offline summaries) and cache/task1/ (provenance).
+cache/**/*.error.json
+cache/**/*.network*.json
+cache/credential_checks/

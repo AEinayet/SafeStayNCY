@@ -6,6 +6,7 @@ Never print or return a key.
 """
 
 import os
+from pathlib import Path
 
 GROUP = 47
 CITY = "New York"
@@ -17,7 +18,7 @@ INCIDENT_YEARS = (2022, 2024)          # Task 1 period, inclusive
 TEMPERATURE_YEARS = (2020, 2024)       # Task 6 temperature period, inclusive
 ZIP_NAME = "Group47-NewYork-GP2.zip"
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = Path(__file__).resolve().parents[1]
 DATA = os.path.join(ROOT, "data")
 CACHE_ROOT = os.path.join(DATA, "cache")
 OUTPUTS = os.path.join(ROOT, "outputs")
@@ -64,3 +65,12 @@ OLLAMA_MODEL = env("OLLAMA_MODEL", "llama3.1:8b")
 # so the backup is a free model; any use of it is disclosed as fallback_used.
 OPENROUTER_MODEL = env("OPENROUTER_MODEL", "nvidia/nemotron-3-ultra-550b-a55b:free")
 TEMPERATURE = 0
+
+# Member 1 (Tasks 1, 2, 6) settings
+INCIDENT_URL = "https://data.cityofnewyork.us/resource/qgea-i56i.json"
+INCIDENT_DATE_FIELD = "cmplnt_fr_dt"
+AREA_FIELD = "addr_pct_cd"
+BOUNDARY_DATASET = "y76i-bdw7"
+XOTELO_LOCATION_KEY = "g60763"
+MAIN_MODEL = GROQ_MODEL
+load_env()
