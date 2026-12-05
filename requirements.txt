@@ -1,0 +1,9 @@
+# SafeStay, Group 47 New York. Python 3.10+.
+# HTTP calls use the standard library (urllib); no agent/retrieval frameworks.
+streamlit>=1.36
+pandas>=2.0
+pyarrow>=14.0          # read outputs/neighbourhood_month.parquet
+pyspark>=3.5           # Task 1 (Member 1); needs Java 17 installed
+pydeck>=0.8            # map tab (ships with streamlit)
+certifi                # CA certificates for HTTPS on some Python builds
+pytest>=8.0

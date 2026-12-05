@@ -1,0 +1,10 @@
+Task 3: LLM ratings vs reported incident data (Member 3)
+Created 2026-12-05 02:15 UTC
+Target: average monthly reported incidents per precinct, 2022-2024 (Task 1 total_incidents summed over 36 months / 36).
+Precincts asked: 78 (NYC Police Precincts y76i-bdw7).
+
+[gemini_no_data] gemini gemini-3.5-flash temperature=0: first attempt 78/78 valid, after 0 retries 78/78
+[groq_no_data] groq openai/gpt-oss-120b temperature=0: first attempt 64/78 valid, after 1 retries 78/78
+    first attempt skipped: 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 120, 121, 122, 123
+
+METRICS PENDING: outputs/neighbourhood_month.parquet (Task 1) is not available yet, so the with_data condition and all metrics have not run.
