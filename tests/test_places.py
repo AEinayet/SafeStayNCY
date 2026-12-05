@@ -156,3 +156,167 @@ def test_rank_by_hotels_breaks_ties_with_wiki_tag():
         dict(_row("node/3", "Busy Corner", 40.7, -73.9), hotels_within_1km=9, affordable_within_1km=0),
     ]
     assert [r["name"] for r in P.rank_by_hotels(rows)] == ["Busy Corner", "The Met", "Playground"]
+
+
+def _ctx(osm_id, name, hotels, nightly, wiki=False, area="14"):
+    return dict(_row(osm_id, name, 40.75, -73.98, wiki=wiki, area=area),
+                hotels_within_1km=hotels, cheapest_hotel_nightly=nightly)
+
+
+def test_score_parts_are_scaled_and_averaged():
+    rows = P.score_attractions([
+        _ctx("node/1", "Big Museum", 200, 100.0, wiki=True),   # most hotels, cheapest
+        _ctx("node/2", "Mid Spot", 100, 300.0),                 # half the hotels, priciest
+        _ctx("node/3", "Quiet Park", 0, ""),                    # no hotel nearby
+    ])
+    a, b, c = rows
+    assert (a["score_wiki"], a["score_hotels"], a["score_price"], a["score"]) == (1.0, 1.0, 1.0, 1.0)
+    assert (b["score_hotels"], b["score_price"]) == (0.5, 0.0)
+    assert b["score"] == round(0.5 / 3, 4)
+    assert (c["score_hotels"], c["score_price"], c["score"]) == (0.0, 0.0, 0.0)  # no hotel -> 0
+
+
+def test_rank_attractions_tie_order():
+    rows = P.score_attractions([
+        _ctx("node/5", "B Gallery", 50, 200.0),
+        _ctx("node/4", "A Gallery", 50, 200.0),
+        _ctx("node/6", "Top", 100, 100.0, wiki=True),
+    ])
+    assert [r["name"] for r in P.rank_attractions(rows)] == ["Top", "A Gallery", "B Gallery"]
+
+
+def test_add_incidents_and_precinct_116_warning():
+    rows = [_row("node/1", "X", 40.7, -73.9, area="14"), _row("node/2", "Y", 40.6, -73.8, area="116")]
+    out = P.add_incidents(rows, {"14": 812.666, "116": 3.0}, ["Precinct 116 opened on 2024-12-18."])
+    assert out[0]["area_avg_incidents"] == 812.7 and out[0]["incident_warning"] == ""
+    assert "116" in out[1]["incident_warning"]
+
+
+def test_area_table_counts_median_and_no_budget_note():
+    atts = [_row("node/1", "A", 0, 0, area="1"), _row("node/2", "B", 0, 0, wiki=True, area="1"),
+            _row("node/3", "C", 0, 0, area="2")]
+    hotels = [dict(_hotel("h1", 0, 0, 100.0), area_id="1"),
+              dict(_hotel("h2", 0, 0, 200.0), area_id="1"),
+              dict(_hotel("h3", 0, 0, 300.0), area_id="1"),     # over budget
+              dict(_hotel("h4", 0, 0, None), area_id="2"),      # no price
+              dict(_hotel("h5", 0, 0, 150.0), area_id="3")]
+    rows = {r["area_id"]: r for r in P.area_table(atts, hotels, {"1": 500.0, "2": 100.0, "3": 300.0}, 250)}
+    assert (rows["1"]["n_attractions"], rows["1"]["n_attractions_with_wiki"]) == (2, 1)
+    assert rows["1"]["hotels_within_budget"] == 2 and rows["1"]["median_nightly_within_budget"] == 150.0
+    assert rows["2"]["hotels_within_budget"] == 0 and rows["2"]["median_nightly_within_budget"] == ""
+    assert rows["2"]["note"] == P.NO_BUDGET_NOTE
+    # precinct 1: 0.4*1 + 0.3*1 + 0.3*0 = 0.7 ; precinct 2: 0.4*0.5 + 0 + 0.3*1 = 0.5
+    assert rows["1"]["score"] == 0.7 and rows["2"]["score"] == 0.5
+
+
+def test_rank_areas_ties_fewer_incidents_then_number():
+    rows = P.area_table([], [], {"9": 300.0, "3": 300.0, "5": 100.0, "7": 500.0}, 250)
+    ranked = P.rank_areas(rows, top=4)
+    assert [r["area_id"] for r in ranked] == ["5", "3", "9", "7"]
+    assert "_inc" not in ranked[0]
+
+
+def test_get_places_shape_with_fake_data(monkeypatch):
+    P._HOTEL_CTX.clear()
+    atts = [dict(_row(f"node/{i}", f"Place {i}", 40.75 + i * 0.001, -73.98, wiki=i % 2 == 0,
+                      area=str(1 + i % 6)), category="museum") for i in range(15)]
+    monkeypatch.setattr(P, "load_attractions", lambda allow_live=False: (
+        atts, {"kept": 15}, {"retrieved_utc": "2026-12-04T04:51:11+00:00"}))
+    hotels = [dict(_hotel(f"h{i}", 40.752 + i * 0.002, -73.981, 100.0 + 40 * i), area_id=str(1 + i % 6))
+              for i in range(8)]
+    monkeypatch.setattr(P, "task4_hotels", lambda *a, **k: (hotels, {"oldest_cache_age": "1 d 2 h"}))
+    monkeypatch.setattr(P, "month_incidents", lambda m: (
+        {str(a): 100.0 * a for a in range(1, 8)}, ["7", "6", "5", "4", "3"], []))
+    res = P.get_places(3, "2027-03-15", 3, 2, 250)
+    assert len(res["top_attractions"]) == 10 and len(res["top_neighbourhoods"]) == 5
+    assert [r["rank"] for r in res["top_attractions"]] == list(range(1, 11))
+    assert all({"lat", "lon"} <= set(p) for p in res["map_points"]["attractions"])
+    assert all(h["nightly_price"] <= 250 for h in res["map_points"]["hotels"])
+    assert res["data_status"]["oldest_cache_age"] == "1 d 2 h"
+    assert res["summary_evidence"]["hotels_within_budget"] == 4   # 100,140,180,220
+    assert res["sources"] and "top_attractions" in res
+    full = P.build_places(3, "2027-03-15", 3, 2, 250)
+    assert len(full["all_attractions"]) == 15 and len(full["all_neighbourhoods"]) == 7
+
+
+def test_get_places_rejects_bad_input():
+    import pytest
+    with pytest.raises(ValueError):
+        P.get_places(13, "2027-03-15", 3, 2, 250)
+
+
+def _fake_result():
+    return {"top_attractions": [{"rank": 1, "name": "Bryant Park", "category": "park", "area_id": "14",
+                                 "has_wiki": True, "hotels_within_1km": 270, "affordable_within_1km": 31,
+                                 "cheapest_hotel_name": "Americana Inn", "cheapest_hotel_nightly": 139.0,
+                                 "area_avg_incidents": 1177.0, "incident_warning": ""}],
+            "top_neighbourhoods": [{"rank": 1, "area_id": "5", "n_attractions": 75, "avg_incidents": 394.7,
+                                    "hotels_within_budget": 22, "median_nightly_within_budget": 186.0,
+                                    "note": "", "incident_warning": ""}],
+            "summary_evidence": {"month": 3, "check_in": "2027-03-15", "nights": 3, "guests": 2,
+                                 "budget_per_night": 250.0, "currency": "USD"}}
+
+
+def _llm(texts):
+    calls = []
+    def fake(system, user):
+        calls.append(user)
+        return {"text": texts[min(len(calls), len(texts)) - 1], "model": "fake", "source": "cache"}
+    return fake, calls
+
+
+GOOD = ("Bryant Park has 270 hotels within 1 km, the cheapest being Americana Inn at $139. "
+        "Precinct 5 has 75 attractions and 22 hotels within budget at a median of $186. "
+        "Reported incident counts do not measure personal risk.")
+
+
+def test_summary_verified_when_numbers_match():
+    fake, calls = _llm([GOOD])
+    out = P.summarize_places(_fake_result(), llm=fake)
+    assert out["summary_status"] == "verified" and out["summary"] == GOOD and out["attempts"] == 1
+
+
+def test_summary_made_up_number_is_retried_then_table_only():
+    fake, calls = _llm([GOOD.replace("270", "300")])
+    out = P.summarize_places(_fake_result(), llm=fake)
+    assert out["summary"] is None and out["summary_status"] == "table_only"
+    assert out["attempts"] == 3 and "number check" in calls[1]
+
+
+def test_summary_rejects_safe_wording_then_accepts_fix():
+    fake, calls = _llm([GOOD + " Precinct 5 is very safe.", GOOD])
+    out = P.summarize_places(_fake_result(), llm=fake)
+    assert out["checks"][0]["banned_words"] == ["safe"]
+    assert out["summary_status"] == "verified" and out["attempts"] == 2
+
+
+def test_run_t8_writes_four_files_and_marks_top(monkeypatch, tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run_t8", os.path.join(ROOT, "scripts", "run_t8.py"))
+    run_t8 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(run_t8)
+    P._HOTEL_CTX.clear()
+    atts = [dict(_row(f"node/{i}", f"Place {i}", 40.75 + i * 0.001, -73.98, wiki=i % 2 == 0,
+                      area=str(1 + i % 6)), category="museum") for i in range(15)]
+    monkeypatch.setattr(P, "load_attractions", lambda allow_live=False: (
+        atts, {"kept": 15}, {"retrieved_utc": "2026-12-04T04:51:11+00:00"}))
+    hotels = [dict(_hotel(f"h{i}", 40.752 + i * 0.002, -73.981, 100.0 + 40 * i), area_id=str(1 + i % 6))
+              for i in range(8)]
+    monkeypatch.setattr(P, "task4_hotels", lambda *a, **k: (hotels, {"oldest_cache_age": "1 d"}))
+    monkeypatch.setattr(P, "month_incidents", lambda m: ({str(a): 100.0 * a for a in range(1, 8)}, [], []))
+    monkeypatch.setattr(P, "summarize_places", lambda res: {
+        "summary": None, "summary_status": "table_only", "reason": "numbers not in the data: 999",
+        "attempts": 3})
+    full = P.build_places(7, "2027-03-15", 3, 2, 250)
+    top = P.get_places(7, "2027-03-15", 3, 2, 250, include_summary=True)
+    paths = run_t8.write_month(full, top, folder=str(tmp_path))
+    assert [os.path.basename(p) for p in paths] == [
+        "t8_attractions_07.csv", "t8_neighbourhoods_07.csv", "t8_summary_07.md", "t8_llm_07.json"]
+    import csv
+    attrs = list(csv.DictReader(open(paths[0])))
+    areas = list(csv.DictReader(open(paths[1])))
+    assert len(attrs) == 15 and sum(r["top10"] == "True" for r in attrs) == 10
+    assert len(areas) == 7 and sum(r["top5"] == "True" for r in areas) == 5
+    md = open(paths[2]).read()
+    assert "failed the number check" in md and "999" in md
+    assert "saved prices for check-in 2027-03-15" in md and "OpenStreetMap" in md

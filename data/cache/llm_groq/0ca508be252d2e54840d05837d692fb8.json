@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You write a short traveler-friendly summary of New York places to visit and precincts to stay in, using ONLY the JSON evidence you are given.\nRules:\n- About 150 words of plain prose. No tables, no markdown headings.\n- Every number must be copied exactly from the evidence, written in digits, and placed right after the attraction or precinct it belongs to. Never compute, round differently, add or compare numbers.\n- Name areas as 'Precinct <area_id>'.\n- Mention a few top attractions and the top precincts with their hotels within budget and median nightly price in USD.\n- Say 'reported incidents'. Never call an area or place safe, unsafe, dangerous or crime-ridden, and do not judge the people who live there.\n- If a row has an incident_warning, mention it briefly.\n- End with one sentence WITHOUT numbers saying that reported incident counts do not measure personal risk."
+    },
+    {
+     "role": "user",
+     "content": "Evidence (JSON):\n{\n \"request\": {\n  \"month\": 3,\n  \"check_in\": \"2027-03-15\",\n  \"nights\": 3,\n  \"guests\": 2,\n  \"budget_per_night\": 250.0,\n  \"currency\": \"USD\"\n },\n \"top_10_attractions\": [\n  {\n   \"rank\": 1,\n   \"name\": \"Le Carrousel\",\n   \"category\": \"attraction\",\n   \"area_id\": \"14\",\n   \"has_wiki\": true,\n   \"hotels_within_1km\": 276,\n   \"affordable_within_1km\": 33,\n   \"cheapest_hotel_name\": \"Americana Inn\",\n   \"cheapest_hotel_nightly\": 139.0,\n   \"area_avg_incidents\": 1177.0,\n   \"incident_warning\": \"\"\n  },\n  {\n   \"rank\": 2,\n   \"name\": \"Diamond District\",\n   \"category\": \"attraction\",\n   \"area_id\": \"18\",\n   \"has_wiki\": true,\n   \"hotels_within_1km\": 273,\n   \"affordable_within_1km\": 27,\n   \"cheapest_hotel_name\": \"Americana Inn\",\n   \"cheapest_hotel_nightly\": 139.0,\n   \"area_avg_incidents\": 717.3,\n   \"incident_warning\": \"\"\n  },\n  {\n   \"rank\": 3,\n   \"name\": \"Stephen A. Schwarzman Building\",\n   \"category\": \"attraction\",\n   \"area_id\": \"14\",\n   \"has_wiki\": true,\n   \"hotels_within_1km\": 272,\n   \"affordable_within_1km\": 27,\n   \"cheapest_hotel_name\": \"Americana Inn\",\n   \"cheapest_hotel_nightly\": 139.0,\n   \"area_avg_incidents\": 1177.0,\n   \"incident_warning\": \"\"\n  },\n  {\n   \"rank\": 4,\n   \"name\": \"Bryant Park\",\n   \"category\": \"attraction\",\n   \"area_id\": \"14\",\n   \"has_wiki\": true,\n   \"hotels_within_1km\": 270,\n   \"affordable_within_1km\": 31,\n   \"cheapest_hotel_name\": \"Americana Inn\",\n   \"cheapest_hotel_nightly\": 139.0,\n   \"area_avg_incidents\": 1177.0,\n   \"incident_warning\": \"\"\n  },\n  {\n   \"rank\": 5,\n   \"name\": \"Times Square\",\n   \"category\": \"attraction\",\n   \"area_id\": \"14\",\n   \"has_wiki\": true,\n   \"hotels_within_1km\": 265,\n   \"affordable_within_1km\": 32,\n   \"cheapest_hotel_name\": \"Americana Inn\",\n   \"cheapest_hotel_nightly\": 139.0,\n   \"area_avg_incidents\": 1177.0,\n   \"incident_warning\": \"\"\n  },\n  {\n   \"rank\": 6,\n   \"name\": \"Times Square Ball\",\n   \"category\": \"attraction\",\n   \"area_id\": \"14\",\n   \"has_wiki\": true,\n   \"hotels_within_1km\": 260,\n   \"affordable_within_1km\": 30,\n   \"cheapest_hotel_name\": \"Americana Inn\",\n   \"cheapest_hotel_nightly\": 139.0,\n   \"area_avg_incidents\": 1177.0,\n   \"incident_warning\": \"\"\n  },\n  {\n   \"rank\": 7,\n   \"name\": \"Herald Square\",\n   \"category\": \"park\",\n   \"area_id\": \"14\",\n   \"has_wiki\": true,\n   \"hotels_within_1km\": 251,\n   \"affordable_within_1km\": 32,\n   \"cheapest_hotel_name\": \"Lamartine Chelsea\",\n   \"cheapest_hotel_nightly\": 123.0,\n   \"area_avg_incidents\": 1177.0,\n   \"incident_warning\": \"\"\n  },\n  {\n   \"rank\": 8,\n   \"name\": \"Madame Tussauds New York\",\n   \"category\": \"museum\",\n   \"area_id\": \"14\",\n   \"has_wiki\": true,\n   \"hotels_within_1km\": 243,\n   \"affordable_within_1km\": 30,\n   \"cheapest_hotel_name\": \"Americana Inn\",\n   \"cheapest_hotel_nightly\": 139.0,\n   \"area_avg_incidents\": 1177.0,\n   \"incident_warning\": \"\"\n  },\n  {\n   \"rank\": 9,\n   \"name\": \"Channel Gardens\",\n   \"category\": \"park\",\n   \"area_id\": \"18\",\n   \"has_wiki\": true,\n   \"hotels_within_1km\": 242,\n   \"affordable_within_1km\": 21,\n   \"cheapest_hotel_name\": \"Americana Inn\",\n   \"cheapest_hotel_nightly\": 139.0,\n   \"area_avg_incidents\": 717.3,\n   \"incident_warning\": \"\"\n  },\n  {\n   \"rank\": 10,\n   \"name\": \"Top of the Rock\",\n   \"category\": \"viewpoint\",\n   \"area_id\": \"18\",\n   \"has_wiki\": true,\n   \"hotels_within_1km\": 240,\n   \"affordable_within_1km\": 21,\n   \"cheapest_hotel_name\": \"Americana Inn\",\n   \"cheapest_hotel_nightly\": 139.0,\n   \"area_avg_incidents\": 717.3,\n   \"incident_warning\": \"\"\n  }\n ],\n \"top_5_precincts\": [\n  {\n   \"rank\": 1,\n   \"area_id\": \"5\",\n   \"n_attractions\": 75,\n   \"avg_incidents\": 394.7,\n   \"hotels_within_budget\": 22,\n   \"median_nightly_within_budget\": 186.0,\n   \"note\": \"\",\n   \"incident_warning\": \"\",\n   \"name\": \"Precinct 5\"\n  },\n  {\n   \"rank\": 2,\n   \"area_id\": \"1\",\n   \"n_attractions\": 128,\n   \"avg_incidents\": 704.7,\n   \"hotels_within_budget\": 12,\n   \"median_nightly_within_budget\": 227.0,\n   \"note\": \"\",\n   \"incident_warning\": \"\",\n   \"name\": \"Precinct 1\"\n  },\n  {\n   \"rank\": 3,\n   \"area_id\": \"10\",\n   \"n_attractions\": 125,\n   \"avg_incidents\": 352.3,\n   \"hotels_within_budget\": 5,\n   \"median_nightly_within_budget\": 204.0,\n   \"note\": \"\",\n   \"incident_warning\": \"\",\n   \"name\": \"Precinct 10\"\n  },\n  {\n   \"rank\": 4,\n   \"area_id\": \"18\",\n   \"n_attractions\": 38,\n   \"avg_incidents\": 717.3,\n   \"hotels_within_budget\": 18,\n   \"median_nightly_within_budget\": 214.0,\n   \"note\": \"\",\n   \"incident_warning\": \"\",\n   \"name\": \"Precinct 18\"\n  },\n  {\n   \"rank\": 5,\n   \"area_id\": \"7\",\n   \"n_attractions\": 45,\n   \"avg_incidents\": 492.3,\n   \"hotels_within_budget\": 7,\n   \"median_nightly_within_budget\": 207.0,\n   \"note\": \"\",\n   \"incident_warning\": \"\",\n   \"name\": \"Precinct 7\"\n  }\n ]\n}\nWrite the summary now."
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T23:04:38.531444+00:00",
+ "response": {
+  "id": "chatcmpl-af08ba72-f132-4ac8-94af-7efc65eb949b",
+  "object": "chat.completion",
+  "created": 1796511878,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Explore New York’s highlights with a short stay in March. Must‑see attractions include Le Carrousel 14, Diamond District 18, Stephen A. Schwarzman Building 14, Bryant Park 14, Times Square 14, Times Square Ball 14, Herald Square 14, Madame Tussauds New York 14, Channel Gardens 18 and Top of the Rock 18. The cheapest nearby hotel for most of these sites is Americana Inn at $139.0 per night, while Herald Square offers Lamartine Chelsea at $123.0. Reported incidents average 1177.0 in the 14 area and 717.3 in the 18 area.  \n\nTop precincts for budget‑friendly lodging are Precinct 5 (22 hotels, median $186.0), Precinct 1 (12 hotels, median $227.0), Precinct 10 (5 hotels, median $204.0), Precinct 18 (18 hotels, median $214.0) and Precinct 7 (7 hotels, median $207.0). These precincts host 75, 128, 125, 38 and 45 attractions respectively, with reported incidents averaging 394.7, 704.7, 352.3, 717.3 and 492.3.  \n\nRemember that reported incident counts do not measure personal risk.",
+     "reasoning": "We need to write about 150 words plain prose, no tables, no markdown headings. Use only the JSON evidence. Must mention a few top attractions and top precincts with their hotels within budget and median nightly price in USD. Must copy numbers exactly as in evidence, placed right after the attraction or precinct it belongs to. Every number must be digits, not spelled out. Must not compute or round. Must mention \"reported incidents\". Must not call area safe/unsafe. If a row has incident_warning, mention briefly, but all incident_warning fields are empty strings, so none.\n\nWe need to include top attractions: maybe Le Carrousel, Diamond District, Times Square, Top of the Rock, etc. For each attraction, after its name we need to place the number (maybe the area_id? Or the number? The rule: \"Every number must be copied exactly from the evidence, written in digits, and placed right after the attraction or precinct it belongs to.\" So after each attraction name we need to place numbers that belong to that attraction. Which numbers? Could be area_id, hotels_within_1km, affordable_within_1km, cheapest_hotel_nightly, area_avg_incidents. Probably we need to include at least one number after each attraction. But we must not compute. So we can include area_id after name, then maybe mention cheapest hotel nightly price. Must ensure numbers are placed right after the attraction or precinct it belongs to. So after \"Le Carrousel\" we can write \"14\" (area_id) and maybe also \"139.0\". But the rule says every number must be placed right after the attraction or precinct it belongs to. So if we include multiple numbers, each must be placed right after? Could be ambiguous. Safer: after each attraction name, include the area_id number only. Then later we can mention cheapest hotel nightly price as separate clause but still after the attraction? Might be okay to include after the name: \"Le Carrousel14\". That looks odd. Maybe we can write \"Le Carrousel (area 14)\". That includes number after name. That satisfies. Then we can mention cheapest hotel nightly price later, but that number belongs to the attraction, so must be placed right after the attraction it belongs to. Could be after the mention of cheapest hotel. Might be okay.\n\nSimilarly for precincts: after \"Precinct 5\" we need to place numbers like hotels_within_budget 22 and median nightly 186.0. Must place them right after the precinct name. Could write \"Precinct 5 (22 hotels, median $186.0)\". That places numbers after.\n\nWe need about 150 words. Let's craft ~150 words.\n\nInclude mention of reported incidents: e.g., \"Precinct 5 reported incidents average 394.7\". Must include phrase \"reported incidents\". Use numbers exactly.\n\nWe must not call area safe/unsafe.\n\nLet's draft.\n\nWord count approx 150.\n\nProceed.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.23089108,
+   "prompt_tokens": 1932,
+   "prompt_time": 0.086068878,
+   "completion_tokens": 917,
+   "completion_time": 1.9225580340000001,
+   "total_tokens": 2849,
+   "total_time": 2.008626912,
+   "completion_tokens_details": {
+    "reasoning_tokens": 610
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_4a7bb72c24",
+  "x_groq": {
+   "id": "req_01m9477h5aejftq3k7wxyqa211",
+   "seed": 1224605176
+  },
+  "service_tier": "on_demand"
+ }
+}
