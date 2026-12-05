@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Which neighbourhoods saw incidents rise the most in December?\nREQUEST DETAILS: {\"city\": null, \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": 12, \"preferences\": [\"most incidents rise\"]}\nNOTES: [\"Counts are reported incidents (NYPD complaints 2022-2024), not a measure of personal risk or a guarantee of safety.\"]\nEVIDENCE: [{\"area_id\": \"116\", \"neighbourhood\": \"Precinct 116\", \"avg_incidents\": 81.666666666667, \"avg_persons_incidents\": 31.333333333333, \"avg_property_incidents\": 25.0, \"avg_other_incidents\": 25.333333333333, \"baseline_avg_incidents\": 9.0, \"city_share_pct\": 0.185358915386, \"seasonal_ratio\": 9.074074074074, \"month\": 12, \"higher_than_usual\": true, \"years_with_incidents\": 2, \"months_with_incidents\": 23, \"known_precinct_change\": true, \"list_key\": \"largest_seasonal_increase\", \"rank\": 1}, {\"area_id\": \"18\", \"neighbourhood\": \"Precinct 18\", \"avg_incidents\": 879.666666666667, \"avg_persons_incidents\": 187.666666666667, \"avg_property_incidents\": 620.333333333333, \"avg_other_incidents\": 71.666666666667, \"baseline_avg_incidents\": 795.888888888889, \"city_share_pct\": 1.996580317153, \"seasonal_ratio\": 1.105263157895, \"month\": 12, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"largest_seasonal_increase\", \"rank\": 2}, {\"area_id\": \"14\", \"neighbourhood\": \"Precinct 14\", \"avg_incidents\": 1262.666666666667, \"avg_persons_incidents\": 310.0, \"avg_property_incidents\": 780.666666666667, \"avg_other_incidents\": 172.0, \"baseline_avg_incidents\": 1198.861111111111, \"city_share_pct\": 2.865875801961, \"seasonal_ratio\": 1.053221807734, \"month\": 12, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"largest_seasonal_increase\", \"rank\": 3}, {\"area_id\": \"123\", \"neighbourhood\": \"Precinct 123\", \"avg_incidents\": 249.333333333333, \"avg_persons_incidents\": 77.666666666667, \"avg_property_incidents\": 115.0, \"avg_other_incidents\": 56.666666666667, \"baseline_avg_incidents\": 237.722222222222, \"city_share_pct\": 0.565912117177, \"seasonal_ratio\": 1.048843187661, \"month\": 12, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"largest_seasonal_increase\", \"rank\": 4}, {\"area_id\": \"40\", \"neighbourhood\": \"Precinct 40\", \"avg_incidents\": 1189.333333333333, \"avg_persons_incidents\": 434.333333333333, \"avg_property_incidents\": 486.0, \"avg_other_incidents\": 269.0, \"baseline_avg_incidents\": 1139.888888888889, \"city_share_pct\": 2.699431061615, \"seasonal_ratio\": 1.043376547422, \"month\": 12, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"largest_seasonal_increase\", \"rank\": 5}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T22:16:52.252329+00:00",
+ "response": {
+  "id": "chatcmpl-f8359317-36d4-4245-aac8-df5a45d30c89",
+  "object": "chat.completion",
+  "created": 1796509012,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**Neighbourhoods with the biggest rise in reported incidents for December**\n\n- Precinct 116 – seasonal ratio 9.074074074074 (avg incidents 81.666666666667)  \n- Precinct 18 – seasonal ratio 1.105263157895 (avg incidents 879.666666666667)  \n- Precinct 14 – seasonal ratio 1.053221807734 (avg incidents 1262.666666666667)  \n- Precinct 123 – seasonal ratio 1.048843187661 (avg incidents 249.333333333333)  \n- Precinct 40 – seasonal ratio 1.043376547422 (avg incidents 1189.333333333333)  ",
+     "reasoning": "We need to answer: \"Which neighbourhoods saw incidents rise the most in December?\" Use evidence. Provide short answer, at most 120 words, plain text or short list, no tables. Include numbers exactly as in evidence. Should mention neighbourhood and maybe the seasonal_ratio or avg_incidents? The question: which neighbourhoods saw incidents rise the most. The evidence includes list_key \"largest_seasonal_increase\" with rank. So we can list top few with their seasonal_ratio. Provide numbers as digits. Use \"reported incidents\". Probably list top 5 with seasonal_ratio. Provide numbers exactly as appear: e.g., seasonal_ratio 9.074074074074 for Precinct 116, etc.\n\nWe must not calculate new numbers. Just copy.\n\nAnswer: Precinct 116 (seasonal_ratio 9.074074074074), Precinct 18 (1.105263157895), Precinct 14 (1.053221807734), Precinct 123 (1.048843187661), Precinct 40 (1.043376547422). Also mention avg_incidents maybe. But keep short.\n\nMake sure under 120 words. Provide bullet list.\n\nLet's craft."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.076608481,
+   "prompt_tokens": 1193,
+   "prompt_time": 0.049283479,
+   "completion_tokens": 420,
+   "completion_time": 0.87582924,
+   "total_tokens": 1613,
+   "total_time": 0.925112719,
+   "completion_tokens_details": {
+    "reasoning_tokens": 245
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_19b184c447",
+  "x_groq": {
+   "id": "req_01m944g38qepfvbyr6pj5w92d5",
+   "seed": 484667995
+  },
+  "service_tier": "on_demand"
+ }
+}

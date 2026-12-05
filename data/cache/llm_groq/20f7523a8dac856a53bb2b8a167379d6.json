@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: I'm visiting New York in July. Which areas had the most reported incidents that month?\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": 7, \"preferences\": [\"most reported incidents\"]}\nNOTES: [\"Counts are reported incidents (NYPD complaints 2022-2024), not a measure of personal risk or a guarantee of safety.\"]\nEVIDENCE: [{\"area_id\": \"75\", \"neighbourhood\": \"Precinct 75\", \"avg_incidents\": 1565.0, \"avg_persons_incidents\": 647.0, \"avg_property_incidents\": 624.0, \"avg_other_incidents\": 294.0, \"baseline_avg_incidents\": 1439.666666666667, \"city_share_pct\": 3.183806326925, \"seasonal_ratio\": 1.087057189164, \"month\": 7, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"most_incidents\", \"rank\": 1}, {\"area_id\": \"14\", \"neighbourhood\": \"Precinct 14\", \"avg_incidents\": 1289.666666666667, \"avg_persons_incidents\": 339.666666666667, \"avg_property_incidents\": 766.666666666667, \"avg_other_incidents\": 183.333333333333, \"baseline_avg_incidents\": 1198.861111111111, \"city_share_pct\": 2.62367341403, \"seasonal_ratio\": 1.075743182187, \"month\": 7, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"most_incidents\", \"rank\": 2}, {\"area_id\": \"44\", \"neighbourhood\": \"Precinct 44\", \"avg_incidents\": 1215.333333333333, \"avg_persons_incidents\": 532.0, \"avg_property_incidents\": 471.666666666667, \"avg_other_incidents\": 211.666666666667, \"baseline_avg_incidents\": 1127.527777777778, \"city_share_pct\": 2.472451090089, \"seasonal_ratio\": 1.077874405656, \"month\": 7, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"most_incidents\", \"rank\": 3}, {\"area_id\": \"40\", \"neighbourhood\": \"Precinct 40\", \"avg_incidents\": 1158.666666666667, \"avg_persons_incidents\": 487.0, \"avg_property_incidents\": 449.666666666667, \"avg_other_incidents\": 222.0, \"baseline_avg_incidents\": 1139.888888888889, \"city_share_pct\": 2.357169497847, \"seasonal_ratio\": 1.016473340482, \"month\": 7, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"most_incidents\", \"rank\": 4}, {\"area_id\": \"43\", \"neighbourhood\": \"Precinct 43\", \"avg_incidents\": 1112.0, \"avg_persons_incidents\": 461.666666666667, \"avg_property_incidents\": 477.333333333333, \"avg_other_incidents\": 173.0, \"baseline_avg_incidents\": 1057.805555555556, \"city_share_pct\": 2.262231716, \"seasonal_ratio\": 1.051232898296, \"month\": 7, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"most_incidents\", \"rank\": 5}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T22:16:06.915314+00:00",
+ "response": {
+  "id": "chatcmpl-c411976c-95b0-45bd-a09a-a1280e17a40e",
+  "object": "chat.completion",
+  "created": 1796508966,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "- Precinct 75: 1565.0 reported incidents (July)  \n- Precinct 14: 1289.666666666667 reported incidents (July)  \n- Precinct 44: 1215.333333333333 reported incidents (July)  \n- Precinct 40: 1158.666666666667 reported incidents (July)  \n- Precinct 43: 1112.0 reported incidents (July)",
+     "reasoning": "We need to answer: \"Which areas had the most reported incidents that month?\" Provide short helpful answer, at most 120 words, using only evidence JSON. Must copy numbers exactly. Provide list of areas with incident counts. Probably list top 5 with avg_incidents. Use \"reported incidents\". Provide maybe rank and avg_incidents. No tables. Plain text or short list.\n\nWe must not calculate new numbers. Just copy avg_incidents values.\n\nLet's craft: \"Precinct 75 – 1565.0 reported incidents (July); Precinct 14 – 1289.666666666667; Precinct 44 – 1215.333333333333; Precinct 40 – 1158.666666666667; Precinct 43 – 1112.0.\"\n\nMake sure within 120 words. That's fine.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.19817647,
+   "prompt_tokens": 1185,
+   "prompt_time": 0.055052561,
+   "completion_tokens": 276,
+   "completion_time": 0.578394125,
+   "total_tokens": 1461,
+   "total_time": 0.633446686,
+   "completion_tokens_details": {
+    "reasoning_tokens": 174
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_420c059a6a",
+  "x_groq": {
+   "id": "req_01m944eq52eyq8ezb652q39b5h",
+   "seed": 1601532023
+  },
+  "service_tier": "on_demand"
+ }
+}

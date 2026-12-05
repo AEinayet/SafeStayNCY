@@ -1,5 +1,5 @@
 {
- "created_utc": "2026-12-05T02:15:00.886569+00:00",
+ "created_utc": "2026-12-05T22:15:35.675290+00:00",
  "target": "average monthly reported incidents per precinct, 2022-2024 (sum of Task 1 total_incidents / 36)",
  "areas": [
   "1",
@@ -93,6 +93,7 @@
      "attempt": 1,
      "asked_for": 78,
      "json_mode": true,
+     "max_tokens": null,
      "model": "openai/gpt-oss-120b",
      "source": "cache",
      "retrieved_utc": "2026-12-05T02:13:41.297238+00:00",
@@ -128,8 +129,9 @@
      "attempt": 2,
      "asked_for": 14,
      "json_mode": true,
+     "max_tokens": null,
      "model": "openai/gpt-oss-120b",
-     "source": "live",
+     "source": "cache",
      "retrieved_utc": "2026-12-05T02:15:00.872808+00:00",
      "prompt": "For each New York City police precinct below, give:\n- rating: 1 to 5, where 5 means among the MOST reported crime incidents (NYPD complaints) and 1 among the fewest, relative to the other precincts listed;\n- estimated_monthly_incidents: your estimate of the AVERAGE NUMBER OF REPORTED INCIDENTS PER MONTH in that precinct over 2022-2024.\nPrecincts (14): 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 120, 121, 122, 123\n\n(Your previous reply had problems: missing precincts: 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 120, 121, 122, 123. Answer for exactly these precincts.)",
      "raw_response": "{\"ratings\":[{\"area_id\":\"107\",\"rating\":5,\"estimated_monthly_incidents\":3500},{\"area_id\":\"108\",\"rating\":5,\"estimated_monthly_incidents\":3400},{\"area_id\":\"109\",\"rating\":5,\"estimated_monthly_incidents\":3600},{\"area_id\":\"110\",\"rating\":5,\"estimated_monthly_incidents\":3300},{\"area_id\":\"111\",\"rating\":5,\"estimated_monthly_incidents\":3200},{\"area_id\":\"112\",\"rating\":4,\"estimated_monthly_incidents\":2500},{\"area_id\":\"113\",\"rating\":4,\"estimated_monthly_incidents\":2400},{\"area_id\":\"114\",\"rating\":3,\"estimated_monthly_incidents\":2000},{\"area_id\":\"115\",\"rating\":3,\"estimated_monthly_incidents\":1900},{\"area_id\":\"116\",\"rating\":2,\"estimated_monthly_incidents\":1500},{\"area_id\":\"120\",\"rating\":2,\"estimated_monthly_incidents\":1400},{\"area_id\":\"121\",\"rating\":1,\"estimated_monthly_incidents\":1200},{\"area_id\":\"122\",\"rating\":1,\"estimated_monthly_incidents\":1100},{\"area_id\":\"123\",\"rating\":1,\"estimated_monthly_incidents\":1000}]}",
@@ -147,6 +149,7 @@
    ],
    "retries": 1,
    "first_attempt_answers": 64,
+   "first_attempt_error": null,
    "first_attempt_report": {
     "valid_json": true,
     "missing": [
@@ -486,7 +489,34 @@
      "estimated_monthly_incidents": 1000.0
     }
    },
-   "condition": "no_data"
+   "condition": "no_data",
+   "metrics": {
+    "spearman_rating_vs_true": 0.125,
+    "top5_overlap": 0,
+    "model_top5": [
+     "109",
+     "107",
+     "108",
+     "110",
+     "111"
+    ],
+    "true_top5": [
+     "75",
+     "14",
+     "40",
+     "44",
+     "43"
+    ],
+    "median_pct_error": 102.0,
+    "precincts_scored": 78,
+    "true_zero_excluded": 0,
+    "skipped": 0,
+    "invented": 0,
+    "duplicates": 0,
+    "first_attempt_answers": 64,
+    "retries": 1,
+    "final_reply_valid": true
+   }
   },
   "gemini_no_data": {
    "provider": "gemini",
@@ -499,6 +529,7 @@
      "attempt": 1,
      "asked_for": 78,
      "json_mode": true,
+     "max_tokens": null,
      "model": "gemini-3.5-flash",
      "source": "cache",
      "retrieved_utc": "2026-12-05T02:14:11.516144+00:00",
@@ -518,6 +549,7 @@
    ],
    "retries": 0,
    "first_attempt_answers": 78,
+   "first_attempt_error": null,
    "first_attempt_report": {
     "valid_json": true,
     "missing": [],
@@ -842,7 +874,811 @@
      "estimated_monthly_incidents": 210.0
     }
    },
-   "condition": "no_data"
+   "condition": "no_data",
+   "metrics": {
+    "spearman_rating_vs_true": 0.92,
+    "top5_overlap": 4,
+    "model_top5": [
+     "75",
+     "14",
+     "44",
+     "43",
+     "109"
+    ],
+    "true_top5": [
+     "75",
+     "14",
+     "40",
+     "44",
+     "43"
+    ],
+    "median_pct_error": 16.6,
+    "precincts_scored": 78,
+    "true_zero_excluded": 0,
+    "skipped": 0,
+    "invented": 0,
+    "duplicates": 0,
+    "first_attempt_answers": 78,
+    "retries": 0,
+    "final_reply_valid": true
+   }
+  },
+  "groq_with_data": {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "temperature": 0,
+   "system_prompt": "You are helping evaluate knowledge of New York City police data.\nReply with ONLY one JSON object of this form:\n{\"ratings\": [{\"area_id\": \"<precinct number as given>\", \"rating\": <integer 1-5>, \"estimated_monthly_incidents\": <number>}, ...]}\nInclude every precinct in the list exactly once and no others.",
+   "user_prompt": "For each New York City police precinct below, give:\n- rating: 1 to 5, where 5 means among the MOST reported crime incidents (NYPD complaints) and 1 among the fewest, relative to the other precincts listed;\n- estimated_monthly_incidents: your estimate of the AVERAGE NUMBER OF REPORTED INCIDENTS PER MONTH in that precinct over 2022-2024.\nPrecincts (78): 1, 5, 6, 7, 9, 10, 13, 14, 17, 18, 19, 20, 22, 23, 24, 25, 26, 28, 30, 32, 33, 34, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 60, 61, 62, 63, 66, 67, 68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 79, 81, 83, 84, 88, 90, 94, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 120, 121, 122, 123\nHere are the actual averages from NYPD complaint data (average reported incidents per month, 2022-2024), as CSV:\narea_id,avg_monthly_incidents\n1,733.97\n5,415.28\n6,528.47\n7,467.28\n9,499.28\n10,371.22\n13,633.31\n14,1198.86\n17,308.44\n18,795.89\n19,734.08\n20,345.19\n22,26.94\n23,547.92\n24,406.42\n25,643.03\n26,263.94\n28,444.33\n30,376.86\n32,560.47\n33,399.89\n34,575.22\n40,1139.89\n41,596.53\n42,827.31\n43,1057.81\n44,1127.53\n45,573.72\n46,893.69\n47,954.14\n48,763.31\n49,635.61\n50,477.28\n52,863.03\n60,563.56\n61,517.17\n62,575.75\n63,453.64\n66,409.31\n67,866.31\n68,436.17\n69,376.25\n70,611.64\n71,526.44\n72,498.69\n73,870.28\n75,1439.67\n76,226.06\n77,510.08\n78,380.25\n79,667.44\n81,429.58\n83,617.17\n84,536.81\n88,348.67\n90,542.31\n94,367.47\n100,234.75\n101,384.78\n102,567.0\n103,919.47\n104,564.58\n105,736.67\n106,579.94\n107,563.28\n108,598.28\n109,929.17\n110,880.81\n111,314.92\n112,390.44\n113,690.67\n114,941.28\n115,819.17\n116,9.0\n120,751.44\n121,562.19\n122,442.11\n123,237.72\nUse these numbers.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "asked_for": 78,
+     "json_mode": true,
+     "max_tokens": null,
+     "error": "HTTP 400 from api.groq.com: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
+    },
+    {
+     "attempt": 2,
+     "asked_for": 78,
+     "json_mode": false,
+     "max_tokens": null,
+     "error": "groq returned an empty answer."
+    },
+    {
+     "attempt": 3,
+     "asked_for": 78,
+     "json_mode": false,
+     "max_tokens": 16384,
+     "model": "openai/gpt-oss-120b",
+     "source": "cache",
+     "retrieved_utc": "2026-12-05T22:15:12.848444+00:00",
+     "prompt": "For each New York City police precinct below, give:\n- rating: 1 to 5, where 5 means among the MOST reported crime incidents (NYPD complaints) and 1 among the fewest, relative to the other precincts listed;\n- estimated_monthly_incidents: your estimate of the AVERAGE NUMBER OF REPORTED INCIDENTS PER MONTH in that precinct over 2022-2024.\nPrecincts (78): 1, 5, 6, 7, 9, 10, 13, 14, 17, 18, 19, 20, 22, 23, 24, 25, 26, 28, 30, 32, 33, 34, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 60, 61, 62, 63, 66, 67, 68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 79, 81, 83, 84, 88, 90, 94, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 120, 121, 122, 123\nHere are the actual averages from NYPD complaint data (average reported incidents per month, 2022-2024), as CSV:\narea_id,avg_monthly_incidents\n1,733.97\n5,415.28\n6,528.47\n7,467.28\n9,499.28\n10,371.22\n13,633.31\n14,1198.86\n17,308.44\n18,795.89\n19,734.08\n20,345.19\n22,26.94\n23,547.92\n24,406.42\n25,643.03\n26,263.94\n28,444.33\n30,376.86\n32,560.47\n33,399.89\n34,575.22\n40,1139.89\n41,596.53\n42,827.31\n43,1057.81\n44,1127.53\n45,573.72\n46,893.69\n47,954.14\n48,763.31\n49,635.61\n50,477.28\n52,863.03\n60,563.56\n61,517.17\n62,575.75\n63,453.64\n66,409.31\n67,866.31\n68,436.17\n69,376.25\n70,611.64\n71,526.44\n72,498.69\n73,870.28\n75,1439.67\n76,226.06\n77,510.08\n78,380.25\n79,667.44\n81,429.58\n83,617.17\n84,536.81\n88,348.67\n90,542.31\n94,367.47\n100,234.75\n101,384.78\n102,567.0\n103,919.47\n104,564.58\n105,736.67\n106,579.94\n107,563.28\n108,598.28\n109,929.17\n110,880.81\n111,314.92\n112,390.44\n113,690.67\n114,941.28\n115,819.17\n116,9.0\n120,751.44\n121,562.19\n122,442.11\n123,237.72\nUse these numbers.\n\n(Your previous reply had problems: the reply could not be produced as valid JSON. Answer for exactly these precincts.)",
+     "raw_response": "{\n  \"ratings\": [\n    {\"area_id\": \"1\", \"rating\": 5, \"estimated_monthly_incidents\": 733.97},\n    {\"area_id\": \"5\", \"rating\": 3, \"estimated_monthly_incidents\": 415.28},\n    {\"area_id\": \"6\", \"rating\": 3, \"estimated_monthly_incidents\": 528.47},\n    {\"area_id\": \"7\", \"rating\": 3, \"estimated_monthly_incidents\": 467.28},\n    {\"area_id\": \"9\", \"rating\": 3, \"estimated_monthly_incidents\": 499.28},\n    {\"area_id\": \"10\", \"rating\": 2, \"estimated_monthly_incidents\": 371.22},\n    {\"area_id\": \"13\", \"rating\": 4, \"estimated_monthly_incidents\": 633.31},\n    {\"area_id\": \"14\", \"rating\": 5, \"estimated_monthly_incidents\": 1198.86},\n    {\"area_id\": \"17\", \"rating\": 2, \"estimated_monthly_incidents\": 308.44},\n    {\"area_id\": \"18\", \"rating\": 5, \"estimated_monthly_incidents\": 795.89},\n    {\"area_id\": \"19\", \"rating\": 5, \"estimated_monthly_incidents\": 734.08},\n    {\"area_id\": \"20\", \"rating\": 2, \"estimated_monthly_incidents\": 345.19},\n    {\"area_id\": \"22\", \"rating\": 1, \"estimated_monthly_incidents\": 26.94},\n    {\"area_id\": \"23\", \"rating\": 3, \"estimated_monthly_incidents\": 547.92},\n    {\"area_id\": \"24\", \"rating\": 3, \"estimated_monthly_incidents\": 406.42},\n    {\"area_id\": \"25\", \"rating\": 4, \"estimated_monthly_incidents\": 643.03},\n    {\"area_id\": \"26\", \"rating\": 2, \"estimated_monthly_incidents\": 263.94},\n    {\"area_id\": \"28\", \"rating\": 3, \"estimated_monthly_incidents\": 444.33},\n    {\"area_id\": \"30\", \"rating\": 2, \"estimated_monthly_incidents\": 376.86},\n    {\"area_id\": \"32\", \"rating\": 3, \"estimated_monthly_incidents\": 560.47},\n    {\"area_id\": \"33\", \"rating\": 2, \"estimated_monthly_incidents\": 399.89},\n    {\"area_id\": \"34\", \"rating\": 3, \"estimated_monthly_incidents\": 575.22},\n    {\"area_id\": \"40\", \"rating\": 5, \"estimated_monthly_incidents\": 1139.89},\n    {\"area_id\": \"41\", \"rating\": 3, \"estimated_monthly_incidents\": 596.53},\n    {\"area_id\": \"42\", \"rating\": 5, \"estimated_monthly_incidents\": 827.31},\n    {\"area_id\": \"43\", \"rating\": 5, \"estimated_monthly_incidents\": 1057.81},\n    {\"area_id\": \"44\", \"rating\": 5, \"estimated_monthly_incidents\": 1127.53},\n    {\"area_id\": \"45\", \"rating\": 3, \"estimated_monthly_incidents\": 573.72},\n    {\"area_id\": \"46\", \"rating\": 5, \"estimated_monthly_incidents\": 893.69},\n    {\"area_id\": \"47\", \"rating\": 5, \"estimated_monthly_incidents\": 954.14},\n    {\"area_id\": \"48\", \"rating\": 5, \"estimated_monthly_incidents\": 763.31},\n    {\"area_id\": \"49\", \"rating\": 4, \"estimated_monthly_incidents\": 635.61},\n    {\"area_id\": \"50\", \"rating\": 3, \"estimated_monthly_incidents\": 477.28},\n    {\"area_id\": \"52\", \"rating\": 5, \"estimated_monthly_incidents\": 863.03},\n    {\"area_id\": \"60\", \"rating\": 3, \"estimated_monthly_incidents\": 563.56},\n    {\"area_id\": \"61\", \"rating\": 3, \"estimated_monthly_incidents\": 517.17},\n    {\"area_id\": \"62\", \"rating\": 3, \"estimated_monthly_incidents\": 575.75},\n    {\"area_id\": \"63\", \"rating\": 3, \"estimated_monthly_incidents\": 453.64},\n    {\"area_id\": \"66\", \"rating\": 3, \"estimated_monthly_incidents\": 409.31},\n    {\"area_id\": \"67\", \"rating\": 5, \"estimated_monthly_incidents\": 866.31},\n    {\"area_id\": \"68\", \"rating\": 3, \"estimated_monthly_incidents\": 436.17},\n    {\"area_id\": \"69\", \"rating\": 2, \"estimated_monthly_incidents\": 376.25},\n    {\"area_id\": \"70\", \"rating\": 4, \"estimated_monthly_incidents\": 611.64},\n    {\"area_id\": \"71\", \"rating\": 3, \"estimated_monthly_incidents\": 526.44},\n    {\"area_id\": \"72\", \"rating\": 3, \"estimated_monthly_incidents\": 498.69},\n    {\"area_id\": \"73\", \"rating\": 5, \"estimated_monthly_incidents\": 870.28},\n    {\"area_id\": \"75\", \"rating\": 5, \"estimated_monthly_incidents\": 1439.67},\n    {\"area_id\": \"76\", \"rating\": 2, \"estimated_monthly_incidents\": 226.06},\n    {\"area_id\": \"77\", \"rating\": 3, \"estimated_monthly_incidents\": 510.08},\n    {\"area_id\": \"78\", \"rating\": 2, \"estimated_monthly_incidents\": 380.25},\n    {\"area_id\": \"79\", \"rating\": 4, \"estimated_monthly_incidents\": 667.44},\n    {\"area_id\": \"81\", \"rating\": 3, \"estimated_monthly_incidents\": 429.58},\n    {\"area_id\": \"83\", \"rating\": 4, \"estimated_monthly_incidents\": 617.17},\n    {\"area_id\": \"84\", \"rating\": 3, \"estimated_monthly_incidents\": 536.81},\n    {\"area_id\": \"88\", \"rating\": 2, \"estimated_monthly_incidents\": 348.67},\n    {\"area_id\": \"90\", \"rating\": 3, \"estimated_monthly_incidents\": 542.31},\n    {\"area_id\": \"94\", \"rating\": 2, \"estimated_monthly_incidents\": 367.47},\n    {\"area_id\": \"100\", \"rating\": 2, \"estimated_monthly_incidents\": 234.75},\n    {\"area_id\": \"101\", \"rating\": 2, \"estimated_monthly_incidents\": 384.78},\n    {\"area_id\": \"102\", \"rating\": 3, \"estimated_monthly_incidents\": 567.0},\n    {\"area_id\": \"103\", \"rating\": 5, \"estimated_monthly_incidents\": 919.47},\n    {\"area_id\": \"104\", \"rating\": 3, \"estimated_monthly_incidents\": 564.58},\n    {\"area_id\": \"105\", \"rating\": 5, \"estimated_monthly_incidents\": 736.67},\n    {\"area_id\": \"106\", \"rating\": 3, \"estimated_monthly_incidents\": 579.94},\n    {\"area_id\": \"107\", \"rating\": 3, \"estimated_monthly_incidents\": 563.28},\n    {\"area_id\": \"108\", \"rating\": 3, \"estimated_monthly_incidents\": 598.28},\n    {\"area_id\": \"109\", \"rating\": 5, \"estimated_monthly_incidents\": 929.17},\n    {\"area_id\": \"110\", \"rating\": 5, \"estimated_monthly_incidents\": 880.81},\n    {\"area_id\": \"111\", \"rating\": 2, \"estimated_monthly_incidents\": 314.92},\n    {\"area_id\": \"112\", \"rating\": 2, \"estimated_monthly_incidents\": 390.44},\n    {\"area_id\": \"113\", \"rating\": 4, \"estimated_monthly_incidents\": 690.67},\n    {\"area_id\": \"114\", \"rating\": 5, \"estimated_monthly_incidents\": 941.28},\n    {\"area_id\": \"115\", \"rating\": 5, \"estimated_monthly_incidents\": 819.17},\n    {\"area_id\": \"116\", \"rating\": 1, \"estimated_monthly_incidents\": 9.0},\n    {\"area_id\": \"120\", \"rating\": 5, \"estimated_monthly_incidents\": 751.44},\n    {\"area_id\": \"121\", \"rating\": 3, \"estimated_monthly_incidents\": 562.19},\n    {\"area_id\": \"122\", \"rating\": 3, \"estimated_monthly_incidents\": 442.11},\n    {\"area_id\": \"123\", \"rating\": 2, \"estimated_monthly_incidents\": 237.72}\n  ]\n}",
+     "validation": {
+      "valid_json": true,
+      "missing": [],
+      "invented": [],
+      "duplicates": [],
+      "bad_rating": [],
+      "bad_estimate": []
+     },
+     "valid_answers": 78,
+     "ok": true
+    }
+   ],
+   "retries": 2,
+   "first_attempt_answers": 0,
+   "first_attempt_error": "HTTP 400 from api.groq.com: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n",
+   "first_attempt_report": null,
+   "final_ok": true,
+   "still_missing": [],
+   "answers": {
+    "1": {
+     "rating": 5,
+     "estimated_monthly_incidents": 733.97
+    },
+    "5": {
+     "rating": 3,
+     "estimated_monthly_incidents": 415.28
+    },
+    "6": {
+     "rating": 3,
+     "estimated_monthly_incidents": 528.47
+    },
+    "7": {
+     "rating": 3,
+     "estimated_monthly_incidents": 467.28
+    },
+    "9": {
+     "rating": 3,
+     "estimated_monthly_incidents": 499.28
+    },
+    "10": {
+     "rating": 2,
+     "estimated_monthly_incidents": 371.22
+    },
+    "13": {
+     "rating": 4,
+     "estimated_monthly_incidents": 633.31
+    },
+    "14": {
+     "rating": 5,
+     "estimated_monthly_incidents": 1198.86
+    },
+    "17": {
+     "rating": 2,
+     "estimated_monthly_incidents": 308.44
+    },
+    "18": {
+     "rating": 5,
+     "estimated_monthly_incidents": 795.89
+    },
+    "19": {
+     "rating": 5,
+     "estimated_monthly_incidents": 734.08
+    },
+    "20": {
+     "rating": 2,
+     "estimated_monthly_incidents": 345.19
+    },
+    "22": {
+     "rating": 1,
+     "estimated_monthly_incidents": 26.94
+    },
+    "23": {
+     "rating": 3,
+     "estimated_monthly_incidents": 547.92
+    },
+    "24": {
+     "rating": 3,
+     "estimated_monthly_incidents": 406.42
+    },
+    "25": {
+     "rating": 4,
+     "estimated_monthly_incidents": 643.03
+    },
+    "26": {
+     "rating": 2,
+     "estimated_monthly_incidents": 263.94
+    },
+    "28": {
+     "rating": 3,
+     "estimated_monthly_incidents": 444.33
+    },
+    "30": {
+     "rating": 2,
+     "estimated_monthly_incidents": 376.86
+    },
+    "32": {
+     "rating": 3,
+     "estimated_monthly_incidents": 560.47
+    },
+    "33": {
+     "rating": 2,
+     "estimated_monthly_incidents": 399.89
+    },
+    "34": {
+     "rating": 3,
+     "estimated_monthly_incidents": 575.22
+    },
+    "40": {
+     "rating": 5,
+     "estimated_monthly_incidents": 1139.89
+    },
+    "41": {
+     "rating": 3,
+     "estimated_monthly_incidents": 596.53
+    },
+    "42": {
+     "rating": 5,
+     "estimated_monthly_incidents": 827.31
+    },
+    "43": {
+     "rating": 5,
+     "estimated_monthly_incidents": 1057.81
+    },
+    "44": {
+     "rating": 5,
+     "estimated_monthly_incidents": 1127.53
+    },
+    "45": {
+     "rating": 3,
+     "estimated_monthly_incidents": 573.72
+    },
+    "46": {
+     "rating": 5,
+     "estimated_monthly_incidents": 893.69
+    },
+    "47": {
+     "rating": 5,
+     "estimated_monthly_incidents": 954.14
+    },
+    "48": {
+     "rating": 5,
+     "estimated_monthly_incidents": 763.31
+    },
+    "49": {
+     "rating": 4,
+     "estimated_monthly_incidents": 635.61
+    },
+    "50": {
+     "rating": 3,
+     "estimated_monthly_incidents": 477.28
+    },
+    "52": {
+     "rating": 5,
+     "estimated_monthly_incidents": 863.03
+    },
+    "60": {
+     "rating": 3,
+     "estimated_monthly_incidents": 563.56
+    },
+    "61": {
+     "rating": 3,
+     "estimated_monthly_incidents": 517.17
+    },
+    "62": {
+     "rating": 3,
+     "estimated_monthly_incidents": 575.75
+    },
+    "63": {
+     "rating": 3,
+     "estimated_monthly_incidents": 453.64
+    },
+    "66": {
+     "rating": 3,
+     "estimated_monthly_incidents": 409.31
+    },
+    "67": {
+     "rating": 5,
+     "estimated_monthly_incidents": 866.31
+    },
+    "68": {
+     "rating": 3,
+     "estimated_monthly_incidents": 436.17
+    },
+    "69": {
+     "rating": 2,
+     "estimated_monthly_incidents": 376.25
+    },
+    "70": {
+     "rating": 4,
+     "estimated_monthly_incidents": 611.64
+    },
+    "71": {
+     "rating": 3,
+     "estimated_monthly_incidents": 526.44
+    },
+    "72": {
+     "rating": 3,
+     "estimated_monthly_incidents": 498.69
+    },
+    "73": {
+     "rating": 5,
+     "estimated_monthly_incidents": 870.28
+    },
+    "75": {
+     "rating": 5,
+     "estimated_monthly_incidents": 1439.67
+    },
+    "76": {
+     "rating": 2,
+     "estimated_monthly_incidents": 226.06
+    },
+    "77": {
+     "rating": 3,
+     "estimated_monthly_incidents": 510.08
+    },
+    "78": {
+     "rating": 2,
+     "estimated_monthly_incidents": 380.25
+    },
+    "79": {
+     "rating": 4,
+     "estimated_monthly_incidents": 667.44
+    },
+    "81": {
+     "rating": 3,
+     "estimated_monthly_incidents": 429.58
+    },
+    "83": {
+     "rating": 4,
+     "estimated_monthly_incidents": 617.17
+    },
+    "84": {
+     "rating": 3,
+     "estimated_monthly_incidents": 536.81
+    },
+    "88": {
+     "rating": 2,
+     "estimated_monthly_incidents": 348.67
+    },
+    "90": {
+     "rating": 3,
+     "estimated_monthly_incidents": 542.31
+    },
+    "94": {
+     "rating": 2,
+     "estimated_monthly_incidents": 367.47
+    },
+    "100": {
+     "rating": 2,
+     "estimated_monthly_incidents": 234.75
+    },
+    "101": {
+     "rating": 2,
+     "estimated_monthly_incidents": 384.78
+    },
+    "102": {
+     "rating": 3,
+     "estimated_monthly_incidents": 567.0
+    },
+    "103": {
+     "rating": 5,
+     "estimated_monthly_incidents": 919.47
+    },
+    "104": {
+     "rating": 3,
+     "estimated_monthly_incidents": 564.58
+    },
+    "105": {
+     "rating": 5,
+     "estimated_monthly_incidents": 736.67
+    },
+    "106": {
+     "rating": 3,
+     "estimated_monthly_incidents": 579.94
+    },
+    "107": {
+     "rating": 3,
+     "estimated_monthly_incidents": 563.28
+    },
+    "108": {
+     "rating": 3,
+     "estimated_monthly_incidents": 598.28
+    },
+    "109": {
+     "rating": 5,
+     "estimated_monthly_incidents": 929.17
+    },
+    "110": {
+     "rating": 5,
+     "estimated_monthly_incidents": 880.81
+    },
+    "111": {
+     "rating": 2,
+     "estimated_monthly_incidents": 314.92
+    },
+    "112": {
+     "rating": 2,
+     "estimated_monthly_incidents": 390.44
+    },
+    "113": {
+     "rating": 4,
+     "estimated_monthly_incidents": 690.67
+    },
+    "114": {
+     "rating": 5,
+     "estimated_monthly_incidents": 941.28
+    },
+    "115": {
+     "rating": 5,
+     "estimated_monthly_incidents": 819.17
+    },
+    "116": {
+     "rating": 1,
+     "estimated_monthly_incidents": 9.0
+    },
+    "120": {
+     "rating": 5,
+     "estimated_monthly_incidents": 751.44
+    },
+    "121": {
+     "rating": 3,
+     "estimated_monthly_incidents": 562.19
+    },
+    "122": {
+     "rating": 3,
+     "estimated_monthly_incidents": 442.11
+    },
+    "123": {
+     "rating": 2,
+     "estimated_monthly_incidents": 237.72
+    }
+   },
+   "condition": "with_data",
+   "metrics": {
+    "spearman_rating_vs_true": 0.952,
+    "top5_overlap": 5,
+    "model_top5": [
+     "75",
+     "14",
+     "40",
+     "44",
+     "43"
+    ],
+    "true_top5": [
+     "75",
+     "14",
+     "40",
+     "44",
+     "43"
+    ],
+    "median_pct_error": 0.0,
+    "precincts_scored": 78,
+    "true_zero_excluded": 0,
+    "skipped": 0,
+    "invented": 0,
+    "duplicates": 0,
+    "first_attempt_answers": 0,
+    "retries": 2,
+    "final_reply_valid": true
+   }
+  },
+  "gemini_with_data": {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash",
+   "temperature": 0,
+   "system_prompt": "You are helping evaluate knowledge of New York City police data.\nReply with ONLY one JSON object of this form:\n{\"ratings\": [{\"area_id\": \"<precinct number as given>\", \"rating\": <integer 1-5>, \"estimated_monthly_incidents\": <number>}, ...]}\nInclude every precinct in the list exactly once and no others.",
+   "user_prompt": "For each New York City police precinct below, give:\n- rating: 1 to 5, where 5 means among the MOST reported crime incidents (NYPD complaints) and 1 among the fewest, relative to the other precincts listed;\n- estimated_monthly_incidents: your estimate of the AVERAGE NUMBER OF REPORTED INCIDENTS PER MONTH in that precinct over 2022-2024.\nPrecincts (78): 1, 5, 6, 7, 9, 10, 13, 14, 17, 18, 19, 20, 22, 23, 24, 25, 26, 28, 30, 32, 33, 34, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 60, 61, 62, 63, 66, 67, 68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 79, 81, 83, 84, 88, 90, 94, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 120, 121, 122, 123\nHere are the actual averages from NYPD complaint data (average reported incidents per month, 2022-2024), as CSV:\narea_id,avg_monthly_incidents\n1,733.97\n5,415.28\n6,528.47\n7,467.28\n9,499.28\n10,371.22\n13,633.31\n14,1198.86\n17,308.44\n18,795.89\n19,734.08\n20,345.19\n22,26.94\n23,547.92\n24,406.42\n25,643.03\n26,263.94\n28,444.33\n30,376.86\n32,560.47\n33,399.89\n34,575.22\n40,1139.89\n41,596.53\n42,827.31\n43,1057.81\n44,1127.53\n45,573.72\n46,893.69\n47,954.14\n48,763.31\n49,635.61\n50,477.28\n52,863.03\n60,563.56\n61,517.17\n62,575.75\n63,453.64\n66,409.31\n67,866.31\n68,436.17\n69,376.25\n70,611.64\n71,526.44\n72,498.69\n73,870.28\n75,1439.67\n76,226.06\n77,510.08\n78,380.25\n79,667.44\n81,429.58\n83,617.17\n84,536.81\n88,348.67\n90,542.31\n94,367.47\n100,234.75\n101,384.78\n102,567.0\n103,919.47\n104,564.58\n105,736.67\n106,579.94\n107,563.28\n108,598.28\n109,929.17\n110,880.81\n111,314.92\n112,390.44\n113,690.67\n114,941.28\n115,819.17\n116,9.0\n120,751.44\n121,562.19\n122,442.11\n123,237.72\nUse these numbers.",
+   "attempts": [
+    {
+     "attempt": 1,
+     "asked_for": 78,
+     "json_mode": true,
+     "max_tokens": null,
+     "model": "gemini-3.5-flash",
+     "source": "cache",
+     "retrieved_utc": "2026-12-05T22:13:55.632526+00:00",
+     "prompt": "For each New York City police precinct below, give:\n- rating: 1 to 5, where 5 means among the MOST reported crime incidents (NYPD complaints) and 1 among the fewest, relative to the other precincts listed;\n- estimated_monthly_incidents: your estimate of the AVERAGE NUMBER OF REPORTED INCIDENTS PER MONTH in that precinct over 2022-2024.\nPrecincts (78): 1, 5, 6, 7, 9, 10, 13, 14, 17, 18, 19, 20, 22, 23, 24, 25, 26, 28, 30, 32, 33, 34, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 60, 61, 62, 63, 66, 67, 68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 79, 81, 83, 84, 88, 90, 94, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 120, 121, 122, 123\nHere are the actual averages from NYPD complaint data (average reported incidents per month, 2022-2024), as CSV:\narea_id,avg_monthly_incidents\n1,733.97\n5,415.28\n6,528.47\n7,467.28\n9,499.28\n10,371.22\n13,633.31\n14,1198.86\n17,308.44\n18,795.89\n19,734.08\n20,345.19\n22,26.94\n23,547.92\n24,406.42\n25,643.03\n26,263.94\n28,444.33\n30,376.86\n32,560.47\n33,399.89\n34,575.22\n40,1139.89\n41,596.53\n42,827.31\n43,1057.81\n44,1127.53\n45,573.72\n46,893.69\n47,954.14\n48,763.31\n49,635.61\n50,477.28\n52,863.03\n60,563.56\n61,517.17\n62,575.75\n63,453.64\n66,409.31\n67,866.31\n68,436.17\n69,376.25\n70,611.64\n71,526.44\n72,498.69\n73,870.28\n75,1439.67\n76,226.06\n77,510.08\n78,380.25\n79,667.44\n81,429.58\n83,617.17\n84,536.81\n88,348.67\n90,542.31\n94,367.47\n100,234.75\n101,384.78\n102,567.0\n103,919.47\n104,564.58\n105,736.67\n106,579.94\n107,563.28\n108,598.28\n109,929.17\n110,880.81\n111,314.92\n112,390.44\n113,690.67\n114,941.28\n115,819.17\n116,9.0\n120,751.44\n121,562.19\n122,442.11\n123,237.72\nUse these numbers.",
+     "raw_response": "{\"ratings\": [{\"area_id\": \"1\", \"rating\": 4, \"estimated_monthly_incidents\": 733.97}, {\"area_id\": \"5\", \"rating\": 2, \"estimated_monthly_incidents\": 415.28}, {\"area_id\": \"6\", \"rating\": 3, \"estimated_monthly_incidents\": 528.47}, {\"area_id\": \"7\", \"rating\": 2, \"estimated_monthly_incidents\": 467.28}, {\"area_id\": \"9\", \"rating\": 2, \"estimated_monthly_incidents\": 499.28}, {\"area_id\": \"10\", \"rating\": 1, \"estimated_monthly_incidents\": 371.22}, {\"area_id\": \"13\", \"rating\": 4, \"estimated_monthly_incidents\": 633.31}, {\"area_id\": \"14\", \"rating\": 5, \"estimated_monthly_incidents\": 1198.86}, {\"area_id\": \"17\", \"rating\": 1, \"estimated_monthly_incidents\": 308.44}, {\"area_id\": \"18\", \"rating\": 4, \"estimated_monthly_incidents\": 795.89}, {\"area_id\": \"19\", \"rating\": 4, \"estimated_monthly_incidents\": 734.08}, {\"area_id\": \"20\", \"rating\": 1, \"estimated_monthly_incidents\": 345.19}, {\"area_id\": \"22\", \"rating\": 1, \"estimated_monthly_incidents\": 26.94}, {\"area_id\": \"23\", \"rating\": 3, \"estimated_monthly_incidents\": 547.92}, {\"area_id\": \"24\", \"rating\": 2, \"estimated_monthly_incidents\": 406.42}, {\"area_id\": \"25\", \"rating\": 4, \"estimated_monthly_incidents\": 643.03}, {\"area_id\": \"26\", \"rating\": 1, \"estimated_monthly_incidents\": 263.94}, {\"area_id\": \"28\", \"rating\": 2, \"estimated_monthly_incidents\": 444.33}, {\"area_id\": \"30\", \"rating\": 1, \"estimated_monthly_incidents\": 376.86}, {\"area_id\": \"32\", \"rating\": 3, \"estimated_monthly_incidents\": 560.47}, {\"area_id\": \"33\", \"rating\": 2, \"estimated_monthly_incidents\": 399.89}, {\"area_id\": \"34\", \"rating\": 3, \"estimated_monthly_incidents\": 575.22}, {\"area_id\": \"40\", \"rating\": 5, \"estimated_monthly_incidents\": 1139.89}, {\"area_id\": \"41\", \"rating\": 3, \"estimated_monthly_incidents\": 596.53}, {\"area_id\": \"42\", \"rating\": 4, \"estimated_monthly_incidents\": 827.31}, {\"area_id\": \"43\", \"rating\": 5, \"estimated_monthly_incidents\": 1057.81}, {\"area_id\": \"44\", \"rating\": 5, \"estimated_monthly_incidents\": 1127.53}, {\"area_id\": \"45\", \"rating\": 3, \"estimated_monthly_incidents\": 573.72}, {\"area_id\": \"46\", \"rating\": 5, \"estimated_monthly_incidents\": 893.69}, {\"area_id\": \"47\", \"rating\": 5, \"estimated_monthly_incidents\": 954.14}, {\"area_id\": \"48\", \"rating\": 4, \"estimated_monthly_incidents\": 763.31}, {\"area_id\": \"49\", \"rating\": 4, \"estimated_monthly_incidents\": 635.61}, {\"area_id\": \"50\", \"rating\": 2, \"estimated_monthly_incidents\": 477.28}, {\"area_id\": \"52\", \"rating\": 5, \"estimated_monthly_incidents\": 863.03}, {\"area_id\": \"60\", \"rating\": 3, \"estimated_monthly_incidents\": 563.56}, {\"area_id\": \"61\", \"rating\": 2, \"estimated_monthly_incidents\": 517.17}, {\"area_id\": \"62\", \"rating\": 3, \"estimated_monthly_incidents\": 575.75}, {\"area_id\": \"63\", \"rating\": 2, \"estimated_monthly_incidents\": 453.64}, {\"area_id\": \"66\", \"rating\": 2, \"estimated_monthly_incidents\": 409.31}, {\"area_id\": \"67\", \"rating\": 5, \"estimated_monthly_incidents\": 866.31}, {\"area_id\": \"68\", \"rating\": 2, \"estimated_monthly_incidents\": 436.17}, {\"area_id\": \"69\", \"rating\": 1, \"estimated_monthly_incidents\": 376.25}, {\"area_id\": \"70\", \"rating\": 3, \"estimated_monthly_incidents\": 611.64}, {\"area_id\": \"71\", \"rating\": 3, \"estimated_monthly_incidents\": 526.44}, {\"area_id\": \"72\", \"rating\": 2, \"estimated_monthly_incidents\": 498.69}, {\"area_id\": \"73\", \"rating\": 5, \"estimated_monthly_incidents\": 870.28}, {\"area_id\": \"75\", \"rating\": 5, \"estimated_monthly_incidents\": 1439.67}, {\"area_id\": \"76\", \"rating\": 1, \"estimated_monthly_incidents\": 226.06}, {\"area_id\": \"77\", \"rating\": 2, \"estimated_monthly_incidents\": 510.08}, {\"area_id\": \"78\", \"rating\": 2, \"estimated_monthly_incidents\": 380.25}, {\"area_id\": \"79\", \"rating\": 4, \"estimated_monthly_incidents\": 667.44}, {\"area_id\": \"81\", \"rating\": 2, \"estimated_monthly_incidents\": 429.58}, {\"area_id\": \"83\", \"rating\": 3, \"estimated_monthly_incidents\": 617.17}, {\"area_id\": \"84\", \"rating\": 3, \"estimated_monthly_incidents\": 536.81}, {\"area_id\": \"88\", \"rating\": 1, \"estimated_monthly_incidents\": 348.67}, {\"area_id\": \"90\", \"rating\": 3, \"estimated_monthly_incidents\": 542.31}, {\"area_id\": \"94\", \"rating\": 1, \"estimated_monthly_incidents\": 367.47}, {\"area_id\": \"100\", \"rating\": 1, \"estimated_monthly_incidents\": 234.75}, {\"area_id\": \"101\", \"rating\": 2, \"estimated_monthly_incidents\": 384.78}, {\"area_id\": \"102\", \"rating\": 3, \"estimated_monthly_incidents\": 567.0}, {\"area_id\": \"103\", \"rating\": 5, \"estimated_monthly_incidents\": 919.47}, {\"area_id\": \"104\", \"rating\": 3, \"estimated_monthly_incidents\": 564.58}, {\"area_id\": \"105\", \"rating\": 4, \"estimated_monthly_incidents\": 736.67}, {\"area_id\": \"106\", \"rating\": 3, \"estimated_monthly_incidents\": 579.94}, {\"area_id\": \"107\", \"rating\": 3, \"estimated_monthly_incidents\": 563.28}, {\"area_id\": \"108\", \"rating\": 3, \"estimated_monthly_incidents\": 598.28}, {\"area_id\": \"109\", \"rating\": 5, \"estimated_monthly_incidents\": 929.17}, {\"area_id\": \"110\", \"rating\": 5, \"estimated_monthly_incidents\": 880.81}, {\"area_id\": \"111\", \"rating\": 1, \"estimated_monthly_incidents\": 314.92}, {\"area_id\": \"112\", \"rating\": 2, \"estimated_monthly_incidents\": 390.44}, {\"area_id\": \"113\", \"rating\": 4, \"estimated_monthly_incidents\": 690.67}, {\"area_id\": \"114\", \"rating\": 5, \"estimated_monthly_incidents\": 941.28}, {\"area_id\": \"115\", \"rating\": 4, \"estimated_monthly_incidents\": 819.17}, {\"area_id\": \"116\", \"rating\": 1, \"estimated_monthly_incidents\": 9.0}, {\"area_id\": \"120\", \"rating\": 4, \"estimated_monthly_incidents\": 751.44}, {\"area_id\": \"121\", \"rating\": 3, \"estimated_monthly_incidents\": 562.19}, {\"area_id\": \"122\", \"rating\": 2, \"estimated_monthly_incidents\": 442.11}, {\"area_id\": \"123\", \"rating\": 1, \"estimated_monthly_incidents\": 237.72}]}",
+     "validation": {
+      "valid_json": true,
+      "missing": [],
+      "invented": [],
+      "duplicates": [],
+      "bad_rating": [],
+      "bad_estimate": []
+     },
+     "valid_answers": 78,
+     "ok": true
+    }
+   ],
+   "retries": 0,
+   "first_attempt_answers": 78,
+   "first_attempt_error": null,
+   "first_attempt_report": {
+    "valid_json": true,
+    "missing": [],
+    "invented": [],
+    "duplicates": [],
+    "bad_rating": [],
+    "bad_estimate": []
+   },
+   "final_ok": true,
+   "still_missing": [],
+   "answers": {
+    "1": {
+     "rating": 4,
+     "estimated_monthly_incidents": 733.97
+    },
+    "5": {
+     "rating": 2,
+     "estimated_monthly_incidents": 415.28
+    },
+    "6": {
+     "rating": 3,
+     "estimated_monthly_incidents": 528.47
+    },
+    "7": {
+     "rating": 2,
+     "estimated_monthly_incidents": 467.28
+    },
+    "9": {
+     "rating": 2,
+     "estimated_monthly_incidents": 499.28
+    },
+    "10": {
+     "rating": 1,
+     "estimated_monthly_incidents": 371.22
+    },
+    "13": {
+     "rating": 4,
+     "estimated_monthly_incidents": 633.31
+    },
+    "14": {
+     "rating": 5,
+     "estimated_monthly_incidents": 1198.86
+    },
+    "17": {
+     "rating": 1,
+     "estimated_monthly_incidents": 308.44
+    },
+    "18": {
+     "rating": 4,
+     "estimated_monthly_incidents": 795.89
+    },
+    "19": {
+     "rating": 4,
+     "estimated_monthly_incidents": 734.08
+    },
+    "20": {
+     "rating": 1,
+     "estimated_monthly_incidents": 345.19
+    },
+    "22": {
+     "rating": 1,
+     "estimated_monthly_incidents": 26.94
+    },
+    "23": {
+     "rating": 3,
+     "estimated_monthly_incidents": 547.92
+    },
+    "24": {
+     "rating": 2,
+     "estimated_monthly_incidents": 406.42
+    },
+    "25": {
+     "rating": 4,
+     "estimated_monthly_incidents": 643.03
+    },
+    "26": {
+     "rating": 1,
+     "estimated_monthly_incidents": 263.94
+    },
+    "28": {
+     "rating": 2,
+     "estimated_monthly_incidents": 444.33
+    },
+    "30": {
+     "rating": 1,
+     "estimated_monthly_incidents": 376.86
+    },
+    "32": {
+     "rating": 3,
+     "estimated_monthly_incidents": 560.47
+    },
+    "33": {
+     "rating": 2,
+     "estimated_monthly_incidents": 399.89
+    },
+    "34": {
+     "rating": 3,
+     "estimated_monthly_incidents": 575.22
+    },
+    "40": {
+     "rating": 5,
+     "estimated_monthly_incidents": 1139.89
+    },
+    "41": {
+     "rating": 3,
+     "estimated_monthly_incidents": 596.53
+    },
+    "42": {
+     "rating": 4,
+     "estimated_monthly_incidents": 827.31
+    },
+    "43": {
+     "rating": 5,
+     "estimated_monthly_incidents": 1057.81
+    },
+    "44": {
+     "rating": 5,
+     "estimated_monthly_incidents": 1127.53
+    },
+    "45": {
+     "rating": 3,
+     "estimated_monthly_incidents": 573.72
+    },
+    "46": {
+     "rating": 5,
+     "estimated_monthly_incidents": 893.69
+    },
+    "47": {
+     "rating": 5,
+     "estimated_monthly_incidents": 954.14
+    },
+    "48": {
+     "rating": 4,
+     "estimated_monthly_incidents": 763.31
+    },
+    "49": {
+     "rating": 4,
+     "estimated_monthly_incidents": 635.61
+    },
+    "50": {
+     "rating": 2,
+     "estimated_monthly_incidents": 477.28
+    },
+    "52": {
+     "rating": 5,
+     "estimated_monthly_incidents": 863.03
+    },
+    "60": {
+     "rating": 3,
+     "estimated_monthly_incidents": 563.56
+    },
+    "61": {
+     "rating": 2,
+     "estimated_monthly_incidents": 517.17
+    },
+    "62": {
+     "rating": 3,
+     "estimated_monthly_incidents": 575.75
+    },
+    "63": {
+     "rating": 2,
+     "estimated_monthly_incidents": 453.64
+    },
+    "66": {
+     "rating": 2,
+     "estimated_monthly_incidents": 409.31
+    },
+    "67": {
+     "rating": 5,
+     "estimated_monthly_incidents": 866.31
+    },
+    "68": {
+     "rating": 2,
+     "estimated_monthly_incidents": 436.17
+    },
+    "69": {
+     "rating": 1,
+     "estimated_monthly_incidents": 376.25
+    },
+    "70": {
+     "rating": 3,
+     "estimated_monthly_incidents": 611.64
+    },
+    "71": {
+     "rating": 3,
+     "estimated_monthly_incidents": 526.44
+    },
+    "72": {
+     "rating": 2,
+     "estimated_monthly_incidents": 498.69
+    },
+    "73": {
+     "rating": 5,
+     "estimated_monthly_incidents": 870.28
+    },
+    "75": {
+     "rating": 5,
+     "estimated_monthly_incidents": 1439.67
+    },
+    "76": {
+     "rating": 1,
+     "estimated_monthly_incidents": 226.06
+    },
+    "77": {
+     "rating": 2,
+     "estimated_monthly_incidents": 510.08
+    },
+    "78": {
+     "rating": 2,
+     "estimated_monthly_incidents": 380.25
+    },
+    "79": {
+     "rating": 4,
+     "estimated_monthly_incidents": 667.44
+    },
+    "81": {
+     "rating": 2,
+     "estimated_monthly_incidents": 429.58
+    },
+    "83": {
+     "rating": 3,
+     "estimated_monthly_incidents": 617.17
+    },
+    "84": {
+     "rating": 3,
+     "estimated_monthly_incidents": 536.81
+    },
+    "88": {
+     "rating": 1,
+     "estimated_monthly_incidents": 348.67
+    },
+    "90": {
+     "rating": 3,
+     "estimated_monthly_incidents": 542.31
+    },
+    "94": {
+     "rating": 1,
+     "estimated_monthly_incidents": 367.47
+    },
+    "100": {
+     "rating": 1,
+     "estimated_monthly_incidents": 234.75
+    },
+    "101": {
+     "rating": 2,
+     "estimated_monthly_incidents": 384.78
+    },
+    "102": {
+     "rating": 3,
+     "estimated_monthly_incidents": 567.0
+    },
+    "103": {
+     "rating": 5,
+     "estimated_monthly_incidents": 919.47
+    },
+    "104": {
+     "rating": 3,
+     "estimated_monthly_incidents": 564.58
+    },
+    "105": {
+     "rating": 4,
+     "estimated_monthly_incidents": 736.67
+    },
+    "106": {
+     "rating": 3,
+     "estimated_monthly_incidents": 579.94
+    },
+    "107": {
+     "rating": 3,
+     "estimated_monthly_incidents": 563.28
+    },
+    "108": {
+     "rating": 3,
+     "estimated_monthly_incidents": 598.28
+    },
+    "109": {
+     "rating": 5,
+     "estimated_monthly_incidents": 929.17
+    },
+    "110": {
+     "rating": 5,
+     "estimated_monthly_incidents": 880.81
+    },
+    "111": {
+     "rating": 1,
+     "estimated_monthly_incidents": 314.92
+    },
+    "112": {
+     "rating": 2,
+     "estimated_monthly_incidents": 390.44
+    },
+    "113": {
+     "rating": 4,
+     "estimated_monthly_incidents": 690.67
+    },
+    "114": {
+     "rating": 5,
+     "estimated_monthly_incidents": 941.28
+    },
+    "115": {
+     "rating": 4,
+     "estimated_monthly_incidents": 819.17
+    },
+    "116": {
+     "rating": 1,
+     "estimated_monthly_incidents": 9.0
+    },
+    "120": {
+     "rating": 4,
+     "estimated_monthly_incidents": 751.44
+    },
+    "121": {
+     "rating": 3,
+     "estimated_monthly_incidents": 562.19
+    },
+    "122": {
+     "rating": 2,
+     "estimated_monthly_incidents": 442.11
+    },
+    "123": {
+     "rating": 1,
+     "estimated_monthly_incidents": 237.72
+    }
+   },
+   "condition": "with_data",
+   "metrics": {
+    "spearman_rating_vs_true": 0.978,
+    "top5_overlap": 5,
+    "model_top5": [
+     "75",
+     "14",
+     "40",
+     "44",
+     "43"
+    ],
+    "true_top5": [
+     "75",
+     "14",
+     "40",
+     "44",
+     "43"
+    ],
+    "median_pct_error": 0.0,
+    "precincts_scored": 78,
+    "true_zero_excluded": 0,
+    "skipped": 0,
+    "invented": 0,
+    "duplicates": 0,
+    "first_attempt_answers": 78,
+    "retries": 0,
+    "final_reply_valid": true
+   }
   }
  }
 }

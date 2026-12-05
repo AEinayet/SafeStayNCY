@@ -1,10 +1,27 @@
 Task 3: LLM ratings vs reported incident data (Member 3)
-Created 2026-12-05 02:15 UTC
+Created 2026-12-05 22:15 UTC
 Target: average monthly reported incidents per precinct, 2022-2024 (Task 1 total_incidents summed over 36 months / 36).
 Precincts asked: 78 (NYC Police Precincts y76i-bdw7).
 
 [gemini_no_data] gemini gemini-3.5-flash temperature=0: first attempt 78/78 valid, after 0 retries 78/78
+[gemini_with_data] gemini gemini-3.5-flash temperature=0: first attempt 78/78 valid, after 0 retries 78/78
 [groq_no_data] groq openai/gpt-oss-120b temperature=0: first attempt 64/78 valid, after 1 retries 78/78
     first attempt skipped: 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 120, 121, 122, 123
+[groq_with_data] groq openai/gpt-oss-120b temperature=0: first attempt 0/78 valid, after 2 retries 78/78
+    first attempt failed: HTTP 400 from api.groq.com (json_validate_failed)
+    attempt 2 failed: groq returned an empty answer.
 
-METRICS PENDING: outputs/neighbourhood_month.parquet (Task 1) is not available yet, so the with_data condition and all metrics have not run.
+run                               spearman  top5  median%err  skipped  invented  retries
+----------------------------------------------------------------------------------------
+gemini_no_data                        0.92     4        16.6        0         0        0
+gemini_with_data                     0.978     5         0.0        0         0        0
+groq_no_data                         0.125     0       102.0        0         0        1
+groq_with_data                       0.952     5         0.0        0         0        2
+
+True top 5: 75, 14, 40, 44, 43
+gemini_no_data top 5: 75, 14, 44, 43, 109
+gemini_with_data top 5: 75, 14, 40, 44, 43
+groq_no_data top 5: 109, 107, 108, 110, 111
+groq_with_data top 5: 75, 14, 40, 44, 43
+
+Tie rules: Spearman uses average ranks; model top 5 = rating desc, estimate desc, precinct number asc; true top 5 = average desc, precinct number asc. Precincts with a true average of 0 are excluded from median percentage error.

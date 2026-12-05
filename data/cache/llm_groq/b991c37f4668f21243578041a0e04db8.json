@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Which NYC precincts had the fewest reported incidents in February?\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": 2, \"preferences\": [\"fewest reported incidents\"]}\nNOTES: [\"Counts are reported incidents (NYPD complaints 2022-2024), not a measure of personal risk or a guarantee of safety.\"]\nEVIDENCE: [{\"area_id\": \"116\", \"neighbourhood\": \"Precinct 116\", \"avg_incidents\": 0.333333333333, \"avg_persons_incidents\": 0.0, \"avg_property_incidents\": 0.0, \"avg_other_incidents\": 0.333333333333, \"baseline_avg_incidents\": 9.0, \"city_share_pct\": 0.000824585852, \"seasonal_ratio\": 0.037037037037, \"month\": 2, \"higher_than_usual\": false, \"years_with_incidents\": 1, \"months_with_incidents\": 23, \"known_precinct_change\": true, \"list_key\": \"fewest_incidents\", \"rank\": 1}, {\"area_id\": \"22\", \"neighbourhood\": \"Precinct 22\", \"avg_incidents\": 13.333333333333, \"avg_persons_incidents\": 8.0, \"avg_property_incidents\": 4.333333333333, \"avg_other_incidents\": 1.0, \"baseline_avg_incidents\": 26.944444444444, \"city_share_pct\": 0.03298343407, \"seasonal_ratio\": 0.494845360825, \"month\": 2, \"higher_than_usual\": false, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"fewest_incidents\", \"rank\": 2}, {\"area_id\": \"76\", \"neighbourhood\": \"Precinct 76\", \"avg_incidents\": 178.0, \"avg_persons_incidents\": 47.666666666667, \"avg_property_incidents\": 93.0, \"avg_other_incidents\": 37.333333333333, \"baseline_avg_incidents\": 226.055555555556, \"city_share_pct\": 0.440328844838, \"seasonal_ratio\": 0.787417055788, \"month\": 2, \"higher_than_usual\": false, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"fewest_incidents\", \"rank\": 3}, {\"area_id\": \"100\", \"neighbourhood\": \"Precinct 100\", \"avg_incidents\": 198.666666666667, \"avg_persons_incidents\": 82.666666666667, \"avg_property_incidents\": 85.333333333333, \"avg_other_incidents\": 30.666666666667, \"baseline_avg_incidents\": 234.75, \"city_share_pct\": 0.491453167647, \"seasonal_ratio\": 0.846290379837, \"month\": 2, \"higher_than_usual\": false, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"fewest_incidents\", \"rank\": 4}, {\"area_id\": \"123\", \"neighbourhood\": \"Precinct 123\", \"avg_incidents\": 220.0, \"avg_persons_incidents\": 69.666666666667, \"avg_property_incidents\": 92.333333333333, \"avg_other_incidents\": 58.0, \"baseline_avg_incidents\": 237.722222222222, \"city_share_pct\": 0.544226662159, \"seasonal_ratio\": 0.925449871465, \"month\": 2, \"higher_than_usual\": false, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"fewest_incidents\", \"rank\": 5}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T22:17:21.028523+00:00",
+ "response": {
+  "id": "chatcmpl-9d18aebe-b7d2-459c-84e0-aa909b241bc7",
+  "object": "chat.completion",
+  "created": 1796509040,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "- Precinct 116 – avg reported incidents 0.333333333333 (rank 1)  \n- Precinct 22 – avg reported incidents 13.333333333333 (rank 2)  \n- Precinct 76 – avg reported incidents 178.0 (rank 3)  \n- Precinct 100 – avg reported incidents 198.666666666667 (rank 4)  \n- Precinct 123 – avg reported incidents 220.0 (rank 5)",
+     "reasoning": "We need to answer: Which NYC precincts had the fewest reported incidents in February? Use evidence. Provide short answer, at most 120 words. List precincts with fewest incidents, presumably top few. Evidence includes ranks 1-5. So we list precinct 116 (rank 1) with avg_incidents 0.333333333333, precinct 22 (rank 2) avg_incidents 13.333333333333, precinct 76 (rank 3) avg_incidents 178.0, precinct 100 (rank 4) avg_incidents 198.666666666667, precinct 123 (rank 5) avg_incidents 220.0. Probably just list the top few. Provide numbers as digits exactly as appear. Use \"reported incidents\". Provide short list. Ensure no tables. At most 120 words, fine.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.222598244,
+   "prompt_tokens": 1175,
+   "prompt_time": 0.059810714,
+   "completion_tokens": 298,
+   "completion_time": 0.62071839,
+   "total_tokens": 1473,
+   "total_time": 0.680529104,
+   "completion_tokens_details": {
+    "reasoning_tokens": 181
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c15aa9c1b7",
+  "x_groq": {
+   "id": "req_01m944gzefe589k6fanagy11me",
+   "seed": 1664106771
+  },
+  "service_tier": "on_demand"
+ }
+}

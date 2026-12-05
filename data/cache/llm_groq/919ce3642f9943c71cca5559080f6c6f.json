@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Two adults, up to $250 a night.\nREQUEST DETAILS: {\"city\": null, \"check_in\": \"2026-12-11\", \"nights\": 3, \"guests\": 2, \"max_price_per_night\": 250, \"month\": 12, \"preferences\": [\"near union square\", \"cheaper nearby\"]}\nNOTES: [\"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\", \"No cheaper hotel within 2 km of West Side YMCA matches your dates and budget.\"]\nEVIDENCE: [{\"role\": \"closest hotel within budget to Union Square Park\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 120.0, \"stay_total\": 360.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 120; Vio.com: 153; Trip.com: 160; Booking.com: 164; Official Site: 178\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-14\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"19 h 51 min\", \"distance_to_landmark_km\": 3.98}, {\"role\": \"cheapest within budget\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 120.0, \"stay_total\": 360.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 120; Vio.com: 153; Trip.com: 160; Booking.com: 164; Official Site: 178\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-14\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"19 h 51 min\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 120.0, \"stay_total\": 360.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 120; Vio.com: 153; Trip.com: 160; Booking.com: 164; Official Site: 178\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-14\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"19 h 51 min\"}, {\"role\": \"cheaper hotels within 2 km of West Side YMCA\", \"count\": 0, \"hotels\": []}, {\"role\": \"search summary\", \"hotels_within_budget\": 3, \"budget_per_night\": 250, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"19 h 55 min\"}]\n\nYour previous answer failed the number check (numbers attached to the wrong item: 3.98 (next to West Side YMCA)). Rewrite it using ONLY numbers copied exactly from the data above, each next to the item it belongs to. Do not compute new numbers."
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T22:18:12.392164+00:00",
+ "response": {
+  "id": "chatcmpl-454f815a-42ea-456a-adc6-43699161c81e",
+  "object": "chat.completion",
+  "created": 1796509092,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "West Side YMCA (Area ID 20) – nightly price 120.0 USD (stay total 360.0 USD for 3 nights) for 2 guests. It is 3.98 km from Union Square Park. Your budget is up to 250 USD per night; the search found 3 hotels within budget, but there are 0 cheaper hotels within 2 km of the YMCA. Precinct incident counts are not a measure of personal risk.",
+     "reasoning": "We need to produce short helpful answer <=120 words, using only numbers from evidence, placed next to the item they belong to. Must not compute new numbers. So we need to mention West Side YMCA, nightly_price 120.0, stay_total 360.0, distance 3.98 km, nights 3, guests 2, budget 250, hotels_within_budget 3, count of cheaper hotels within 2 km is 0. Also mention that no cheaper hotel within 2 km matches dates and budget (from notes). Also include warning about precinct incident rankings? The notes say display warning with rankings. But we have no ranking numbers. Probably just mention that precinct incident counts are not a measure of personal risk. But we must not add numbers not from evidence. We can mention \"Precinct 20\" but that's not a number? It's area_id \"20\". That's a number. Should we attach? Probably okay.\n\nWe need to ensure numbers are placed next to correct items. For example: \"Nightly price: 120.0 USD\", \"Total for 3 nights: 360.0 USD\", \"Distance to Union Square Park: 3.98 km\". Also \"Budget per night: 250 USD\". \"Hotels within budget: 3\". \"Cheaper hotels within 2 km: 0\". Also \"Area ID: 20\". \"Guests: 2\". \"Nights: 3\". Ensure each number is next to its item.\n\nNo calculations like dividing total by nights. Already given.\n\nWrite short answer, maybe bullet list.\n\nLet's craft:\n\n\"West Side YMCA (Area ID 20) offers a room at 120.0 USD per night (total 360.0 USD for 3 nights) for 2 guests. It is 3.98 km from Union Square Park. Your budget is up to 250 USD per night; there are 3 hotels within that budget, but no cheaper hotel within 2 km (count 0).\"\n\nAdd note about incident warning: \"Precinct incident counts are not a measure of personal risk.\"\n\nMake sure numbers are exactly as in evidence: 120.0, 360.0, 3, 2, 3.98, 250, 3, 0, 20.\n\nAll good. Word count likely under 120."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.148000274,
+   "prompt_tokens": 1061,
+   "prompt_time": 0.085231773,
+   "completion_tokens": 598,
+   "completion_time": 1.230775007,
+   "total_tokens": 1659,
+   "total_time": 1.31600678,
+   "completion_tokens_details": {
+    "reasoning_tokens": 481
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_fe269835c7",
+  "x_groq": {
+   "id": "req_01m944jh0beparcxy4n7vbgptj",
+   "seed": 1174954054
+  },
+  "service_tier": "on_demand"
+ }
+}

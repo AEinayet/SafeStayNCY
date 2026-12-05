@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Two adults, up to $250 a night.\nREQUEST DETAILS: {\"city\": null, \"check_in\": \"2026-12-11\", \"nights\": 3, \"guests\": 2, \"max_price_per_night\": 250, \"month\": 12, \"preferences\": [\"near union square\", \"cheaper nearby\"]}\nNOTES: [\"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\", \"No cheaper hotel within 2 km of West Side YMCA matches your dates and budget.\"]\nEVIDENCE: [{\"role\": \"closest hotel within budget to Union Square Park\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 120.0, \"stay_total\": 360.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 120; Vio.com: 153; Trip.com: 160; Booking.com: 164; Official Site: 178\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-14\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"19 h 49 min\", \"distance_to_landmark_km\": 3.98}, {\"role\": \"cheapest within budget\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 120.0, \"stay_total\": 360.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 120; Vio.com: 153; Trip.com: 160; Booking.com: 164; Official Site: 178\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-14\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"19 h 49 min\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 120.0, \"stay_total\": 360.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 120; Vio.com: 153; Trip.com: 160; Booking.com: 164; Official Site: 178\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-14\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"19 h 49 min\"}, {\"role\": \"cheaper hotels within 2 km of West Side YMCA\", \"count\": 0, \"hotels\": []}, {\"role\": \"search summary\", \"hotels_within_budget\": 3, \"budget_per_night\": 250, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"19 h 53 min\"}]\n\nYour previous answer failed the number check (numbers attached to the wrong item: 3.98 (next to West Side YMCA)). Rewrite it using ONLY numbers copied exactly from the data above, each next to the item it belongs to. Do not compute new numbers."
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T22:16:17.879924+00:00",
+ "response": {
+  "id": "chatcmpl-73be0075-8921-4984-abd7-9b66490242f7",
+  "object": "chat.completion",
+  "created": 1796508977,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "West Side YMCA – $120.0 per night (total $360.0 for 3 nights, 2 guests), located about 3.98 km from Union Square. It is the closest option within your $250 budget per night. There are 3 hotels that meet your budget, but there are no cheaper hotels within 2 km (count 0). Note: Precinct 20’s incident rankings are shown for reference only and do not indicate personal risk.",
+     "reasoning": "We need to produce short helpful answer <=120 words, using only numbers from evidence, placed next to the item they belong to. Must not compute new numbers. Provide recommendation: West Side YMCA nightly price 120, total 360, distance 3.98 km from Union Square Park. Also note no cheaper hotels within 2 km. Also mention there are 3 hotels within budget. Provide warning about precinct incident rankings per note. Must copy numbers exactly as they appear.\n\nNumbers present: nightly_price 120.0, stay_total 360.0, distance_to_landmark_km 3.98, nights 3, guests 2, cache_age \"19 h 49 min\" (maybe not needed), hotels_within_budget 3, budget_per_night 250, count 0 for cheaper hotels within 2 km.\n\nWe need to attach numbers next to items. Eg: \"West Side YMCA – $120.0 per night, total $360.0 for 3 nights, 2 guests, about 3.98 km from Union Square.\" Also note \"No cheaper hotels within 2 km (count 0).\" Also \"There are 3 hotels within your budget.\" Also include warning about precinct incident rankings.\n\nMake sure numbers are exactly as in evidence: $120.0, $360.0, 3 nights, 2 guests, 3.98 km, count 0, 3 hotels, $250 budget per night.\n\nWord limit 120 words. Let's craft ~80 words.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.077213865,
+   "prompt_tokens": 1061,
+   "prompt_time": 0.057701316,
+   "completion_tokens": 420,
+   "completion_time": 0.880821989,
+   "total_tokens": 1481,
+   "total_time": 0.938523305,
+   "completion_tokens_details": {
+    "reasoning_tokens": 313
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_803c0ba83d",
+  "x_groq": {
+   "id": "req_01m944f1nyexja6ax7n33wxr2q",
+   "seed": 589760591
+  },
+  "service_tier": "on_demand"
+ }
+}

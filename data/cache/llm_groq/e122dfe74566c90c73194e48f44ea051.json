@@ -1,0 +1,63 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You extract travel request details for SafeStay, a New York City trip planner.\nReturn ONLY one JSON object with exactly these keys:\n{\"city\": string or null, \"check_in\": \"YYYY-MM-DD\" or null, \"nights\": integer or null,\n \"guests\": integer or null, \"max_price_per_night\": number or null, \"month\": integer 1-12 or null,\n \"preferences\": list of short lowercase strings,\n \"intent\": \"hotels\" | \"outlook\" | \"best_months\" | \"places\" | \"off_topic\" | \"payment\" | \"unclear\",\n \"wants_nearby\": boolean, \"near_place\": string or null,\n \"outlook_list\": \"most\" | \"increase\" | \"fewest\" | \"precinct\" | null, \"precinct\": string or null,\n \"months_to_compare\": list of integers, \"wants_area_to_stay\": boolean}\n\nRules:\n- Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them. Keep the earlier intent when the new message only adds details.\n- city: copy the city the user names, whatever it is: \"Miami\", \"Boston\", \"Paris\" must be returned as written (SafeStay will decline them; never drop them). Use \"New York\" for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island. null only when no city is named. \"my city\" is null. Never infer the city from a landmark or context (a request about \"Union Square\" with no city named has city null).\n- Use the DATE HINTS for relative dates (\"next weekend\" = next_weekend_friday, \"next Friday\" = next_friday). Never guess a missing date. If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\n- \"next month\" without a day sets month to next_month and leaves check_in null.\n- month: the month the user names, else the check-in month, else null.\n- nights and guests: integers exactly as stated (\"just me\" = 1, \"two adults\" = 2). Keep 0 or negative values if stated; do not fix them.\n- max_price_per_night: the nightly budget in USD as a number (\"under $150 a night\" = 150). Keep 0 if stated.\n- preferences: every wish or criterion in the user's own words, lowercase, one short phrase each; keep descriptive words and the full criterion. Examples (illustrative, not exhaustive): \"somewhere cosy\" -> [\"cosy\"]; \"least reported incidents\" -> [\"fewest reported incidents\"]; \"the biggest drop\" -> [\"largest decrease\"]; \"compare Expedia and Hotels.com for the two cheapest hotels\" -> [\"compare expedia and hotels.com\", \"cheapest two\"]; \"which area to stay in for nightlife\" -> [\"nightlife\", \"area to stay\"]; \"things to do\" -> [\"places to visit\"]; \"May or October\" -> [\"compare may and october\"]; \"in Precinct 75\" -> [\"precinct 75\"]; \"close to Times Square\" -> [\"near times square\"]; \"cheaper alternatives close by\" -> [\"cheaper nearby\"]. [] if none.\n- intent: hotels = find or compare hotels or prices; outlook = reported incidents by area/precinct for a month; best_months = when to visit; places = attractions, places to visit, or which area to stay in; payment = the user asks you to reserve, pay, or gives card details; off_topic = anything not about a New York trip; unclear = a trip request with no clear task.\n- \"Book me ...\" without payment details is intent hotels (SafeStay compares prices, it does not book).\n- wants_nearby: true when the user asks for other/cheaper hotels nearby. near_place: a landmark the hotel should be near, else null.\n- outlook_list: most = most incidents, increase = biggest rise / seasonal increase, fewest = fewest/least incidents, precinct = one named precinct (put its number in precinct).\n- wants_area_to_stay: true when the user asks which neighbourhood/area to stay in.\n"
+    },
+    {
+     "role": "user",
+     "content": "DATE HINTS: {\"today\": \"2026-12-05\", \"weekday\": \"Saturday\", \"tomorrow\": \"2026-12-06\", \"this_weekend_friday\": \"2026-12-04\", \"next_weekend_friday\": \"2026-12-11\", \"next_friday\": \"2026-12-11\", \"next_month\": 1, \"latest_allowed_check_in\": \"2027-11-05\"}\nPREVIOUS STATE: {\"city\": null, \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": [], \"intent\": null, \"wants_nearby\": null, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": null, \"wants_area_to_stay\": null}\nNEW MESSAGE: Book me something nice in New York."
+    }
+   ],
+   "temperature": 0,
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ "retrieved_utc": "2026-12-05T22:20:20.006721+00:00",
+ "response": {
+  "id": "chatcmpl-fbedac2a-a744-4934-ac29-0505880190bd",
+  "object": "chat.completion",
+  "created": 1796509219,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"city\":\"New York\",\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":null,\"month\":null,\"preferences\":[\"nice\"],\"intent\":\"hotels\",\"wants_nearby\":false,\"near_place\":null,\"outlook_list\":null,\"precinct\":null,\"months_to_compare\":null,\"wants_area_to_stay\":false}",
+     "reasoning": "We need to parse new message: \"Book me something nice in New York.\"\n\nWe have previous state all nulls. Merge with new message.\n\nCity: user names \"New York\". According to rule: Use \"New York\" for New York, NYC, Manhattan, etc. So city = \"New York\".\n\nCheck_in: none mentioned, so null.\n\nNights: none, null.\n\nGuests: none, null.\n\nmax_price_per_night: none, null.\n\nMonth: none, null.\n\nPreferences: \"something nice\" is a wish. Should we add \"nice\"? Preference list: every wish or criterion in user's own words, lowercase, one short phrase each; keep descriptive words and the full criterion. So \"something nice\" -> maybe \"nice\". So preferences = [\"nice\"].\n\nIntent: \"Book me something nice in New York.\" This is a request to book hotels. According to rule: \"Book me ...\" without payment details is intent hotels. So intent = \"hotels\".\n\nwants_nearby: no mention of nearby, so false? The field expects boolean. If not asked, maybe false. The default earlier is null, but we need boolean. The rule: wants_nearby: true when the user asks for other/cheaper hotels nearby. Not asked, so false.\n\nnear_place: null.\n\noutlook_list: null.\n\nprecinct: null.\n\nmonths_to_compare: null (list). Should be null.\n\nwants_area_to_stay: false (no ask). So false.\n\nCheck JSON: need all keys present. Ensure months_to_compare is list or null. Should be null.\n\nThus final JSON:\n\n{\n\"city\":\"New York\",\n\"check_in\":null,\n\"nights\":null,\n\"guests\":null,\n\"max_price_per_night\":null,\n\"month\":null,\n\"preferences\":[\"nice\"],\n\"intent\":\"hotels\",\n\"wants_nearby\":false,\n\"near_place\":null,\n\"outlook_list\":null,\n\"precinct\":null,\n\"months_to_compare\":null,\n\"wants_area_to_stay\":false\n}\n\nMake compact."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.203020109,
+   "prompt_tokens": 1187,
+   "prompt_time": 0.047452018,
+   "completion_tokens": 525,
+   "completion_time": 1.101202728,
+   "total_tokens": 1712,
+   "total_time": 1.148654746,
+   "completion_tokens_details": {
+    "reasoning_tokens": 434
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_d577f40f11",
+  "x_groq": {
+   "id": "req_01m944pdkzenyavbnavkc41v64",
+   "seed": 563345328
+  },
+  "service_tier": "on_demand"
+ }
+}

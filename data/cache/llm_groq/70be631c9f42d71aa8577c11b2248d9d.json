@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: April 9, 2027 for 3 nights, just me, max $300 a night.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-04-09\", \"nights\": 3, \"guests\": 1, \"max_price_per_night\": 300, \"month\": 4, \"preferences\": [\"nice\"]}\nNOTES: [\"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"cheapest within budget\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 113.0, \"stay_total\": 339.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 113; Vio.com: 136; Booking.com: 146; Official Site: 153\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-12\", \"nights\": 3, \"guests\": 1, \"price_source\": \"cache\", \"cache_age\": \"19 h 46 min\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 113.0, \"stay_total\": 339.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 113; Vio.com: 136; Booking.com: 146; Official Site: 153\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-12\", \"nights\": 3, \"guests\": 1, \"price_source\": \"cache\", \"cache_age\": \"19 h 46 min\"}, {\"role\": \"search summary\", \"hotels_within_budget\": 30, \"budget_per_night\": 300, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"19 h 49 min\"}]\n\nYour previous answer failed the number check (numbers not in the data: 12). Rewrite it using ONLY numbers copied exactly from the data above, each next to the item it belongs to. Do not compute new numbers."
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T22:16:45.938956+00:00",
+ "response": {
+  "id": "chatcmpl-573a5fc1-f31b-4f1f-9f61-c9de724e2e3c",
+  "object": "chat.completion",
+  "created": 1796509005,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "West Side YMCA (Precinct 20) – nightly price 113.0 USD (Agoda.com) for 3 nights, stay total 339.0 USD; fits your max 300 USD per night. It’s listed for 1 guest, check‑in 2027‑04‑09, check‑out 2027‑04‑12. There are 30 hotels within your budget.  \n\nNote: Precinct 116 opened 2024‑12‑18; incident counts are reported incidents, not a measure of personal risk.",
+     "reasoning": "We need to produce short helpful answer <=120 words, using only numbers from evidence, copy exactly as they appear, next to the item they belong to. No calculations. So we can mention West Side YMCA nightly_price 113.0, stay_total 339.0, nights 3, guests 1, budget per night 300, hotels within budget 30. Must not compute anything like average price or total nights. Just list.\n\nWe must not compute new numbers, so we cannot say \"price per night is $113.0, total $339.0\". That's okay because those numbers are directly from evidence. We can say \"Nightly price: 113.0 USD\". That's fine.\n\nWe must not mention JSON or evidence. Provide plain text or short list.\n\nAlso note the note about precinct 116 warning, but we can include warning about rankings? The instruction says display warning with rankings. Probably we need to include a warning about reported incidents and that precinct 116 opened etc. But we must keep within 120 words.\n\nWe can say: \"West Side YMCA (Precinct 20) offers a nightly rate of 113.0 USD (Agoda.com) for 3 nights, total 339.0 USD. It fits your max 300 per night. There are 30 hotels within budget. Note: Precinct 116 opened 2024-12-18; incident counts are not a measure of personal risk.\"\n\nMake sure numbers are exactly as in evidence: nightly_price: 113.0, stay_total: 339.0, nights: 3, guests: 1, budget_per_night: 300, hotels_within_budget: 30, check_in date 2027-04-09, check_out 2027-04-12. Use those.\n\nDo not compute new numbers like \"total 339.0 USD\" is okay because it's from evidence. It's fine.\n\nWord count likely under 120.\n\nLet's craft."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.226692865,
+   "prompt_tokens": 819,
+   "prompt_time": 0.104054188,
+   "completion_tokens": 533,
+   "completion_time": 1.114376553,
+   "total_tokens": 1352,
+   "total_time": 1.218430741,
+   "completion_tokens_details": {
+    "reasoning_tokens": 404
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_69334c0be3",
+  "x_groq": {
+   "id": "req_01m944fwmre0v9b49v4k2h7dss",
+   "seed": 1632869439
+  },
+  "service_tier": "on_demand"
+ }
+}

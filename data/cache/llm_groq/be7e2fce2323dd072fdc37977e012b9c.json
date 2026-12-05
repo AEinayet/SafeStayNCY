@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: When is the best month to visit New York?\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": []}\nNOTES: []\nEVIDENCE: [{\"month\": 9, \"avg_temperature_f\": 69.44, \"temperature_days\": 150, \"avg_incidents\": 46663.0, \"distance_from_70_f\": 0.56, \"temperature_penalty\": 0.003444934659, \"incident_penalty\": 0.714569334148, \"combined_score\": 0.359007134404, \"rank\": 1, \"month_name\": \"September\", \"recommended\": true}, {\"month\": 6, \"avg_temperature_f\": 70.446, \"temperature_days\": 150, \"avg_incidents\": 48319.333333333336, \"distance_from_70_f\": 0.446, \"temperature_penalty\": 0.0, \"incident_penalty\": 0.904283750764, \"combined_score\": 0.452141875382, \"rank\": 2, \"month_name\": \"June\", \"recommended\": true}, {\"month\": 2, \"avg_temperature_f\": 37.070422535211, \"temperature_days\": 142, \"avg_incidents\": 40424.333333333336, \"distance_from_70_f\": 32.929577464789, \"temperature_penalty\": 0.98161229708, \"incident_penalty\": 0.0, \"combined_score\": 0.49080614854, \"rank\": 3, \"month_name\": \"February\", \"recommended\": true}, {\"month\": 4, \"avg_temperature_f\": 51.338666666667, \"temperature_days\": 150, \"avg_incidents\": 44238.0, \"distance_from_70_f\": 18.661333333333, \"temperature_penalty\": 0.550444150272, \"incident_penalty\": 0.436812767257, \"combined_score\": 0.493628458765, \"rank\": 4, \"month_name\": \"April\", \"recommended\": false}, {\"month\": 8, \"avg_temperature_f\": 75.769032258065, \"temperature_days\": 155, \"avg_incidents\": 48561.333333333336, \"distance_from_70_f\": 5.769032258065, \"temperature_penalty\": 0.160855248408, \"incident_penalty\": 0.932002138057, \"combined_score\": 0.546428693233, \"rank\": 5, \"month_name\": \"August\", \"recommended\": false}, {\"month\": 5, \"avg_temperature_f\": 60.354193548387, \"temperature_days\": 155, \"avg_incidents\": 48386.333333333336, \"distance_from_70_f\": 9.645806451613, \"temperature_penalty\": 0.278006421966, \"incident_penalty\": 0.911957849725, \"combined_score\": 0.594982135846, \"rank\": 6, \"month_name\": \"May\", \"recommended\": false}, {\"month\": 7, \"avg_temperature_f\": 77.382580645161, \"temperature_days\": 155, \"avg_incidents\": 49155.0, \"distance_from_70_f\": 7.382580645161, \"temperature_penalty\": 0.209614623523, \"incident_penalty\": 1.0, \"combined_score\": 0.604807311762, \"rank\": 7, \"month_name\": \"July\", \"recommended\": false}, {\"month\": 11, \"avg_temperature_f\": 49.423333333333, \"temperature_days\": 150, \"avg_incidents\": 45711.333333333336, \"distance_from_70_f\": 20.576666666667, \"temperature_penalty\": 0.608323081712, \"incident_penalty\": 0.605566585217, \"combined_score\": 0.606944833464, \"rank\": 8, \"month_name\": \"November\", \"recommended\": false}, {\"month\": 10, \"avg_temperature_f\": 59.811612903226, \"temperature_days\": 155, \"avg_incidents\": 48711.0, \"distance_from_70_f\": 10.188387096774, \"temperature_penalty\": 0.294402517317, \"incident_penalty\": 0.949144777031, \"combined_score\": 0.621773647174, \"rank\": 9, \"month_name\": \"October\", \"recommended\": false}, {\"month\": 12, \"avg_temperature_f\": 40.513548387097, \"temperature_days\": 155, \"avg_incidents\": 44058.666666666664, \"distance_from_70_f\": 29.486451612903, \"temperature_penalty\": 0.87756542354, \"incident_penalty\": 0.416272144166, \"combined_score\": 0.646918783853, \"rank\": 10, \"month_name\": \"December\", \"recommended\": false}, {\"month\": 3, \"avg_temperature_f\": 44.289677419355, \"temperature_days\": 155, \"avg_incidents\": 45200.0, \"distance_from_70_f\": 25.710322580645, \"temperature_penalty\": 0.763455618441, \"incident_penalty\": 0.54699908369, \"combined_score\": 0.655227351065, \"rank\": 11, \"month_name\": \"March\", \"recommended\": false}, {\"month\": 1, \"avg_temperature_f\": 36.461935483871, \"temperature_days\": 155, \"avg_incidents\": 43465.666666666664, \"distance_from_70_f\": 33.538064516129, \"temperature_penalty\": 1.0, \"incident_penalty\": 0.348350641417, \"combined_score\": 0.674175320709, \"rank\": 12, \"month_name\": \"January\", \"recommended\": false}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T22:16:41.473236+00:00",
+ "response": {
+  "id": "chatcmpl-53501aab-ecce-453b-8050-dcdabfa85d1b",
+  "object": "chat.completion",
+  "created": 1796509001,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "September is the top‑ranked month (rank 1) and is marked as recommended. It offers an average temperature of 69.44 °F, with 46663.0 reported incidents. This balance of pleasant weather and lower incident counts makes September the best month to visit New York.",
+     "reasoning": "We need to answer: \"When is the best month to visit New York?\" Use evidence. The evidence includes a ranking and recommended flag. The best month likely rank 1: September, recommended true. Provide answer with month name and maybe temperature and incidents. Must copy numbers exactly. Provide short answer <=120 words. Use \"reported incidents\". So: September has avg temperature 69.44°F, avg reported incidents 46663.0, recommended. Provide that. No tables. Provide plain text."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.085857919,
+   "prompt_tokens": 1612,
+   "prompt_time": 0.075285223,
+   "completion_tokens": 173,
+   "completion_time": 0.358305546,
+   "total_tokens": 1785,
+   "total_time": 0.433590769,
+   "completion_tokens_details": {
+    "reasoning_tokens": 103
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_bb691ea66b",
+  "x_groq": {
+   "id": "req_01m944fs6mewnbmm5vpym5q6q8",
+   "seed": 429461108
+  },
+  "service_tier": "on_demand"
+ }
+}

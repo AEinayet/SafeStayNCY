@@ -56,6 +56,7 @@ OUT_COMPARISON = os.path.join(config.OUTPUTS, "t3_comparison.csv")
 OUT_METRICS = os.path.join(config.OUTPUTS, "t3_metrics.txt")
 MONTHS_IN_PERIOD = 36
 MAX_RETRIES = 2
+BIG_MAX_TOKENS = 16384   # used after an empty reply (gpt-oss reasoning used up the default)
 CONDITIONS = ("no_data", "with_data")
 
 SYSTEM = """You are helping evaluate knowledge of New York City police data.
@@ -183,6 +184,7 @@ def ask(provider, ids, truth=None):
     attempts, merged = [], {}
     first_report = None
     json_mode = True
+    max_tokens = None             # provider default first; raised if reasoning eats it
     todo = list(ids)
     for attempt in range(1 + MAX_RETRIES):
         asked = len(todo)
@@ -194,21 +196,27 @@ def ask(provider, ids, truth=None):
                       "Answer for exactly these precincts.)")
         try:
             r = llm_client.chat(SYSTEM, prompt, provider=provider, json_mode=json_mode,
-                                fallback=False, timeout=180)
+                                max_tokens=max_tokens, fallback=False, timeout=180)
         except llm_client.LLMError as e:
             attempts.append({"attempt": attempt + 1, "asked_for": asked, "json_mode": json_mode,
+                             "max_tokens": max_tokens,
                              "error": str(e)})
             last_problem = "the reply could not be produced as valid JSON"
             if "json_validate_failed" in str(e):
                 json_mode = False
+            if "empty answer" in str(e):
+                # gpt-oss spends its default output budget on reasoning tokens
+                # (finish_reason "length", no answer text); give the retry room.
+                max_tokens = BIG_MAX_TOKENS
             continue
         parsed, rep = validate(r["text"], todo)
-        if first_report is None:
+        if attempt == 0:
             first_report = rep
         merged.update(parsed)
         todo = [a for a in ids if a not in merged]
         attempts.append({"attempt": attempt + 1, "asked_for": asked,
-                         "json_mode": json_mode, "model": r["model"], "source": r["source"],
+                         "json_mode": json_mode, "max_tokens": max_tokens,
+                         "model": r["model"], "source": r["source"],
                          "retrieved_utc": r["retrieved_utc"], "prompt": prompt,
                          "raw_response": r["text"], "validation": rep,
                          "valid_answers": len(parsed), "ok": report_ok(rep)})
@@ -217,11 +225,11 @@ def ask(provider, ids, truth=None):
         last_problem = describe(rep)
     model = next((a["model"] for a in attempts if "model" in a),
                  llm_client.PROVIDERS[provider]["model"])
-    first_ok = [a for a in attempts if "model" in a]
     return {"provider": provider, "model": model, "temperature": config.TEMPERATURE,
             "system_prompt": SYSTEM, "user_prompt": user,
             "attempts": attempts, "retries": len(attempts) - 1,
-            "first_attempt_answers": first_ok[0]["valid_answers"] if first_ok else 0,
+            "first_attempt_answers": attempts[0].get("valid_answers", 0),
+            "first_attempt_error": attempts[0].get("error"),
             "first_attempt_report": first_report,
             "final_ok": not todo, "still_missing": todo,
             "answers": {a: {"rating": v[0], "estimated_monthly_incidents": v[1]}
@@ -326,6 +334,12 @@ def write_outputs(runs, truth, ids):
                      f"first attempt {r.get('first_attempt_answers')}/{len(ids)} valid, "
                      f"after {r['retries']} retries {len(r['answers'])}/{len(ids)}"
                      + (f"; never answered: {', '.join(miss)}" if miss else ""))
+        if r.get("first_attempt_error"):
+            lines.append("    first attempt failed: " + r["first_attempt_error"].split(":")[0]
+                         + (" (json_validate_failed)" if "json_validate_failed" in r["first_attempt_error"] else ""))
+        for a in r.get("attempts", [])[1:]:
+            if a.get("error"):
+                lines.append(f"    attempt {a['attempt']} failed: {a['error'].strip()[:60]}")
         fr = r.get("first_attempt_report") or {}
         if fr.get("missing"):
             lines.append(f"    first attempt skipped: {', '.join(fr['missing'])}")
