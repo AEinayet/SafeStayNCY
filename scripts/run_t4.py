@@ -31,11 +31,12 @@ for h in [r["answer_a"], r["answer_b"]] + [x for x in r["hotels"] if x["area_id"
 n = H.write_t4_nearby(os.path.join(H.OUTPUTS, "t4_nearby.csv"), picks, a.check_in, a.nights, a.guests)
 
 summary = {k: r[k] for k in ["request", "answer_a", "answer_b", "message", "how_we_pick",
-                             "top5_areas", "top5_note", "sources", "data_status", "filter_stats"]}
+                             "top5_areas", "top5_note", "data_quality_warnings", "sources", "data_status", "filter_stats"]}
 summary["nearby_selected_hotels"] = picks
 summary["nearby_rows"] = n
 json.dump(summary, open(os.path.join(H.OUTPUTS, "t4_search_summary.json"), "w"), indent=1)
 print(json.dumps(r["filter_stats"], indent=1))
 print("(a)", r["answer_a"] and (r["answer_a"]["name"], r["answer_a"]["nightly_price"]))
 print("(b)", r["answer_b"] and (r["answer_b"]["name"], r["answer_b"]["nightly_price"]))
+print("top 5 excluded:", r["top5_areas"], "-", r["top5_note"])
 print("nearby for", picks, "->", n, "rows")

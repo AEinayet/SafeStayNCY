@@ -243,6 +243,8 @@ with tab_map:
         st.caption(line)
     if hotel_err:
         st.info(hotel_err)
+    for w in (res.get("data_quality_warnings") or []) if res else []:
+        st.caption("Incident data note: " + w)
 
     left, right = st.columns(2)
     with left:

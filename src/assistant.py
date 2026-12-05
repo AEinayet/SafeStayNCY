@@ -366,6 +366,7 @@ def run_hotels(f, hints, allow_live):
     if res.get("top5_note", "").startswith("STUB"):
         notes.append("The five precincts used for 'outside the top five' are a "
                      "placeholder until Member 1's incident results are connected.")
+    notes.extend(res.get("data_quality_warnings") or [])
     evidence = []
     tables = {}
     selected = None

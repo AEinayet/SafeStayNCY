@@ -26,6 +26,7 @@ import glob
 import json
 import os
 import ssl
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -210,25 +211,27 @@ def _price_info(rec, nights):
 
 
 def _top5_areas(month):
-    """Member 1's five areas with the most reported incidents for the month.
+    """Member 1's five precincts with the most reported incidents for the month.
 
-    Returns (area_id list, note). Uses a clearly labelled STUB until Member 1's
-    get_outlook(month) exists in src/incidents.py.
+    Returns (area_id list, note, data-quality warnings). Uses Member 1's
+    get_outlook(month, include_summary=False) from src/outlook.py, which reads
+    the saved Task 1 table and makes no LLM call. Falls back to a clearly
+    labelled STUB only if that module or its data cannot be loaded.
     """
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)  # src.outlook imports src.config
     try:
-        from incidents import get_outlook  # Member 1's module
-    except ImportError:
-        return list(STUB_TOP5), ("STUB: Member 1's get_outlook(month) is not in the "
-                                 "repository yet, so these five precincts are a "
-                                 "placeholder for testing, not real results.")
-    out = get_outlook(month)
-    if isinstance(out, dict):
-        out = out.get("top5_areas") or out.get("top5") or out.get("areas") or []
-    ids = []
-    for item in out:
-        raw = item.get("area_id") if isinstance(item, dict) else item
-        ids.append(geo.normalize_area_id(raw))
-    return ids[:5], f"Member 1 get_outlook({month})"
+        from src.outlook import get_outlook  # Member 1 (Tasks 1, 2, 6)
+        out = get_outlook(int(month), include_summary=False)
+        raw_ids = out["top_five_total_area_ids"]
+    except (ImportError, OSError, ValueError, KeyError) as e:
+        return list(STUB_TOP5), ("STUB: Member 1's get_outlook(month) could not be "
+                                 f"loaded ({type(e).__name__}: {e}), so these five "
+                                 "precincts are a placeholder, not real results."), []
+    ids = [geo.normalize_area_id(a) for a in raw_ids][:5]
+    note = (f"Member 1 get_outlook({int(month)}): the five precincts with the highest "
+            f"average reported incidents in {out['month_name']} (2022-2024)")
+    return ids, note, list(out.get("data_quality_warnings") or [])
 
 
 STUB_TOP5 = ("14", "18", "75", "40", "44")  # placeholder only, see _top5_areas
@@ -320,6 +323,8 @@ def search_hotels(check_in, nights, guests, budget, month,
       message       text for the user (no-results / API-failure notes)
       how_we_pick   short explanation for the UI
       top5_areas, top5_note, sources, data_status
+      data_quality_warnings  Member 1's incident-data caveats (precinct 116);
+                    show them wherever the top-five exclusion is shown
       filter_stats  counts for the report ONLY (do not show to end users)
     """
     chk_in = _as_date(check_in)
@@ -331,7 +336,8 @@ def search_hotels(check_in, nights, guests, budget, month,
 
     safestay = sorted((h for h in hotels.values() if h["price"]), key=_sort_key)
     in_budget = [h for h in safestay if h["price"]["nightly"] <= budget]
-    top5, top5_note = _top5_areas(month)
+    top5, top5_note, *extra = _top5_areas(month)
+    incident_warnings = extra[0] if extra else []
     outside = [h for h in in_budget if h["area_id"] is not None and h["area_id"] not in top5]
 
     rows = [_public(h, guests, chk_in, chk_out, nights) for h in in_budget]
@@ -362,6 +368,7 @@ def search_hotels(check_in, nights, guests, budget, month,
         "message": " ".join(msgs) or None,
         "how_we_pick": HOW_WE_PICK,
         "top5_areas": top5, "top5_note": top5_note,
+        "data_quality_warnings": incident_warnings,
         "sources": SOURCES,
         "data_status": {
             "live_prices_ok": not st["api_failed"],

@@ -3,6 +3,7 @@
 streamlit>=1.36
 pandas>=2.0
 pyarrow>=14.0          # read outputs/neighbourhood_month.parquet
+requests>=2.31         # Member 1 helpers (src/member1_llm.py, src/data_api.py)
 pyspark>=3.5           # Task 1 (Member 1); needs Java 17 installed
 pydeck>=0.8            # map tab (ships with streamlit)
 certifi                # CA certificates for HTTPS on some Python builds

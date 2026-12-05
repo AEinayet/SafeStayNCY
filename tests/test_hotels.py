@@ -43,7 +43,8 @@ def cache(tmp_path, monkeypatch):
     return tmp_path
 
 
-def test_answers_a_and_b(cache):
+def test_answers_a_and_b(cache, monkeypatch):
+    monkeypatch.setattr(H, "_top5_areas", lambda m: (list(H.STUB_TOP5), "STUB: test", []))
     r = H.search_hotels("2027-03-15", 3, 2, 200, 3)
     ids = [h["hotel_id"] for h in r["hotels"]]
     assert ids == ["g60763-d1", "g60763-d5", "g60763-d2"]      # cheapest first
@@ -52,6 +53,21 @@ def test_answers_a_and_b(cache):
     assert r["answer_a"]["stay_total"] == 270                  # 90 x 3 nights
     assert r["answer_b"]["hotel_id"] == "g60763-d5"            # d1 is in a top-5 precinct
     assert "STUB" in r["top5_note"]
+
+
+def test_top5_uses_member1_outlook():
+    pytest.importorskip("pandas")
+    pytest.importorskip("pyarrow")
+    ids, note, warnings = H._top5_areas(7)
+    assert not note.startswith("STUB"), note
+    assert len(ids) == 5 and all(isinstance(a, str) and a.isdigit() for a in ids)
+    assert any("116" in w for w in warnings)        # precinct 116 caveat is passed on
+
+
+def test_warnings_reach_search_result(cache, monkeypatch):
+    monkeypatch.setattr(H, "_top5_areas", lambda m: (["1", "2", "3", "4", "5"], "test", ["Precinct 116 note"]))
+    r = H.search_hotels("2027-03-15", 3, 2, 200, 3)
+    assert r["data_quality_warnings"] == ["Precinct 116 note"]
 
 
 def test_hidden_hotels_not_listed(cache):
