@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Cheapest NYC hotel from next Friday for 2 nights, 1 adult, under $200 a night.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2026-12-11\", \"nights\": 2, \"guests\": 1, \"max_price_per_night\": 200, \"month\": 12, \"preferences\": [\"cheapest\"]}\nNOTES: [\"The five precincts used for 'outside the top five' are a placeholder until Member 1's incident results are connected.\"]\nEVIDENCE: [{\"role\": \"cheapest within budget\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 108.0, \"stay_total\": 216.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 108; Vio.com: 130; Booking.com: 187; Trip.com: 196; Official Site: 204\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-13\", \"nights\": 2, \"guests\": 1, \"price_source\": \"cache\", \"cache_age\": \"6 min\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 108.0, \"stay_total\": 216.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 108; Vio.com: 130; Booking.com: 187; Trip.com: 196; Official Site: 204\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-13\", \"nights\": 2, \"guests\": 1, \"price_source\": \"cache\", \"cache_age\": \"6 min\"}, {\"role\": \"search summary\", \"hotels_within_budget\": 2, \"budget_per_night\": 200, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"10 min\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:49:30.414300+00:00",
+ "response": {
+  "id": "chatcmpl-8a23286d-daef-4a8b-a110-4f33508b7839",
+  "object": "chat.completion",
+  "created": 1796438970,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "West Side YMCA – nightly price $108.0 (Agoda.com), total for 2 nights $216.0. It meets your $200‑per‑night budget and is the cheapest option found for a check‑in on 2026‑12‑11.",
+     "reasoning": "We need to answer: cheapest NYC hotel from next Friday for 2 nights, 1 adult, under $200 a night. Evidence shows West Side YMCA nightly_price 108.0, stay_total 216.0, cheapest provider Agoda.com. Also search summary says hotels_within_budget 2. So we can suggest West Side YMCA as cheapest. Must include numbers exactly as in evidence. Provide short helpful answer <=120 words. No tables. Use plain text or short list. Mention nightly price 108.0, total 216.0. Also mention it's within budget. No mention of \"dangerous\". Should not mention JSON. Provide suggestion."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.138411811,
+   "prompt_tokens": 752,
+   "prompt_time": 0.032966776,
+   "completion_tokens": 199,
+   "completion_time": 0.415675136,
+   "total_tokens": 951,
+   "total_time": 0.448641912,
+   "completion_tokens_details": {
+    "reasoning_tokens": 133
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_8ea50c0161",
+  "x_groq": {
+   "id": "req_01m921pk8je7tahqyjdn217p7c",
+   "seed": 1006983494
+  },
+  "service_tier": "on_demand"
+ }
+}

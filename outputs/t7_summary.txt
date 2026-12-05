@@ -1,0 +1,30 @@
+Task 7: integrated assistant evaluation (Member 3)
+Requests: 25 (10 Appendix B + own), turns scored: 30. Reference date 2026-12-04.
+Model: openai/gpt-oss-120b on Groq, temperature 0. Hotel prices: saved (frozen) Xotelo responses only, for reproducible scoring.
+
+Turns fully correct (action, route, all 7 fields): 19/30 (63%)
+Field accuracy: 205/210 (98%)
+  per field: city 30/30 (100%), check_in 30/30 (100%), nights 30/30 (100%), guests 30/30 (100%), max_price_per_night 30/30 (100%), month 30/30 (100%), preferences 25/30 (83%)
+Action accuracy: 21/30 (70%)
+  correct asks: 11/11 (100%)
+  correct declines: 4/4 (100%)
+  correct answers: 6/15 (40%)
+Route accuracy (answer turns): 6/6 (100%)
+Number checks passed: 6/6 (100%)
+Key number shown correctly (hotel answers vs direct Task 4 result): 6/6 (100%)
+Elapsed per turn: mean 2.8 s, max 15.8 s
+LLM calls: 36 total (17 answered from the LLM cache); other API calls: 0 live, 360 from cache
+Backup model used: 0 turn(s)
+
+Failures:
+  B02.1 Task 2 outlook: teammate function not delivered yet
+  B04.1 Task 6 best months: teammate function not delivered yet
+  B08.1 Task 2 seasonal increase: teammate function not delivered yet
+  B09.1 Task 8 places: teammate function not delivered yet
+  B10.1 Task 8 areas, missing month and dates: field mismatch: preferences
+  B10.2 Task 8 areas, missing month and dates: teammate function not delivered yet
+  O16.1 other city decline: field mismatch: preferences
+  O17.1 Task 2 fewest: teammate function not delivered yet
+  O21.1 Task 6 comparison of two months: teammate function not delivered yet
+  O22.1 Task 8 places, month only: teammate function not delivered yet
+  O25.1 Task 2 single precinct: teammate function not delivered yet

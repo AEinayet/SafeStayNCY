@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Reply with one word."
+    },
+    {
+     "role": "user",
+     "content": "Say OK 1796438842.5007937"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:47:23.381653+00:00",
+ "response": {
+  "id": "chatcmpl-2bfe9243-1af2-46c8-8c10-03e3fd71dbac",
+  "object": "chat.completion",
+  "created": 1796438843,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "OK",
+     "reasoning": "The user says \"Say OK 1796438842.5007937\". The developer says \"Reply with one word.\" So we must obey developer instruction: reply with one word. The user request is to say \"OK 1796438842.5007937\". That's multiple words and numbers. But developer says reply with one word. There's a conflict: user wants a specific phrase, developer wants one word. Which instruction has higher priority? System messages are highest, then developer, then user. So we must follow developer instruction: reply with one word. The user request is to say a phrase, but that conflicts with developer instruction. So we must comply with developer: reply with one word. Could we choose a single word that satisfies? The user wants \"OK 1796438842.5007937\". That's not one word. So we cannot comply fully. We must obey developer. So we must respond with a single word. Possibly \"OK\". That's one word. That partially satisfies user? The user wanted the whole phrase, but we can't. So we respond with \"OK\"."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.265656321,
+   "prompt_tokens": 90,
+   "prompt_time": 0.029553705,
+   "completion_tokens": 232,
+   "completion_time": 0.48436254,
+   "total_tokens": 322,
+   "total_time": 0.513916245,
+   "completion_tokens_details": {
+    "reasoning_tokens": 222
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_5a93aea882",
+  "x_groq": {
+   "id": "req_01m921jq0pe81rs1rq9bdrffr8",
+   "seed": 1483700211
+  },
+  "service_tier": "on_demand"
+ }
+}

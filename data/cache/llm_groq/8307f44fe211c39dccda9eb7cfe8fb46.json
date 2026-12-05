@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Reply with one word."
+    },
+    {
+     "role": "user",
+     "content": "Say OK 1796438840.6121964"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:47:21.296868+00:00",
+ "response": {
+  "id": "chatcmpl-e8ea62d1-23a4-40c3-b148-e97d41c00763",
+  "object": "chat.completion",
+  "created": 1796438841,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "OK",
+     "reasoning": "The user says \"Say OK 1796438840.6121964\". The developer says \"Reply with one word.\" So we must obey developer instruction: reply with one word. The user wants a phrase \"OK 1796438840.6121964\". That's multiple words/numbers. But developer says reply with one word. Must follow higher priority: system > developer > user. So we must obey developer: reply with one word. Could we choose \"OK\"? That's one word. That satisfies developer instruction. The user request is to say \"OK 1796438840.6121964\". But we cannot because developer says one word. So we must respond with a single word, likely \"OK\". That is consistent."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.223170098,
+   "prompt_tokens": 90,
+   "prompt_time": 0.003465602,
+   "completion_tokens": 160,
+   "completion_time": 0.331184806,
+   "total_tokens": 250,
+   "total_time": 0.334650408,
+   "completion_tokens_details": {
+    "reasoning_tokens": 150
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_27194a498a",
+  "x_groq": {
+   "id": "req_01m921jn6ce4q86t7gyad7nxg0",
+   "seed": 257841922
+  },
+  "service_tier": "on_demand"
+ }
+}

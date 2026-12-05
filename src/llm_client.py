@@ -12,6 +12,7 @@ Plain HTTP only: no agent or retrieval framework, as the assignment requires.
 
 import json
 import re
+import time
 
 import cache
 import config
@@ -64,27 +65,58 @@ def _call(provider, system, user, model, temperature, json_mode, max_tokens,
             "source": rec["source"], "usage": rec["response"].get("usage")}
 
 
+RATE_LIMIT_RETRIES = 3        # waits on HTTP 429 / 5xx before giving up on a provider
+MAX_WAIT_S = 30
+_WAIT_RE = re.compile(r"try again in (?:(\d+)m)?([\d.]+)s", re.I)
+
+
+def _retry_wait(err, attempt):
+    """Seconds to wait before retrying err, or None if it is not retryable."""
+    msg = str(err)
+    if "HTTP 429" not in msg and not re.search(r"HTTP 5\d\d", msg):
+        return None
+    m = _WAIT_RE.search(msg)
+    if m:
+        secs = int(m[1] or 0) * 60 + float(m[2])
+        return min(MAX_WAIT_S, secs + 0.5)
+    return min(MAX_WAIT_S, 2 * 2 ** attempt)
+
+
+def _call_with_retry(provider, *args):
+    for attempt in range(RATE_LIMIT_RETRIES + 1):
+        try:
+            return _call(provider, *args)
+        except cache.ApiError as e:
+            wait = _retry_wait(e, attempt)
+            if wait is None or attempt == RATE_LIMIT_RETRIES:
+                raise
+            time.sleep(wait)
+
+
 def chat(system, user, provider="groq", model=None, temperature=config.TEMPERATURE,
          json_mode=False, max_tokens=None, allow_live=True, use_cache=True,
          fallback=True, timeout=90):
     """Return {"text", "provider", "model", "temperature", "retrieved_utc",
     "source" ("live"/"cache"), "usage", "fallback_used"}.
 
-    If Groq fails and fallback is True and an OpenRouter key exists, the same
-    prompt goes to OpenRouter and fallback_used says so (disclose it).
+    Rate limits (HTTP 429) and server errors are retried on the same provider,
+    waiting as long as the provider asks (capped). Only then, if Groq still
+    fails and fallback is True and an OpenRouter key exists, the same prompt
+    goes to OpenRouter and fallback_used/fallback_reason say so (disclose it).
     Raises LLMError when no reply is available.
     """
+    args = (system, user, model, temperature, json_mode, max_tokens, allow_live,
+            use_cache, timeout)
     try:
-        out = _call(provider, system, user, model, temperature, json_mode,
-                    max_tokens, allow_live, use_cache, timeout)
+        out = _call_with_retry(provider, *args)
         out["fallback_used"] = False
         return out
     except (LLMError, cache.ApiError) as first:
         if not (fallback and provider == "groq" and config.env("OPENROUTER_API_KEY")):
             raise LLMError(str(first)) from None
         try:
-            out = _call("openrouter", system, user, None, temperature, json_mode,
-                        max_tokens, allow_live, use_cache, timeout)
+            out = _call_with_retry("openrouter", system, user, None, temperature, json_mode,
+                                   max_tokens, allow_live, use_cache, timeout)
         except (LLMError, cache.ApiError) as second:
             raise LLMError(f"Groq failed ({first}); OpenRouter backup failed ({second})") from None
         out["fallback_used"] = True

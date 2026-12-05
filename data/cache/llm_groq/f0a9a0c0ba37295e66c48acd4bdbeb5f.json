@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Two adults, up to $250 a night.\nREQUEST DETAILS: {\"city\": null, \"check_in\": \"2026-12-11\", \"nights\": 3, \"guests\": 2, \"max_price_per_night\": 250, \"month\": 12, \"preferences\": [\"near union square\", \"cheaper nearby\"]}\nNOTES: [\"The five precincts used for 'outside the top five' are a placeholder until Member 1's incident results are connected.\", \"No cheaper hotel within 2 km of West Side YMCA matches your dates and budget.\"]\nEVIDENCE: [{\"role\": \"closest hotel within budget to Union Square Park\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 120.0, \"stay_total\": 360.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 120; Vio.com: 153; Trip.com: 160; Booking.com: 164; Official Site: 178\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-14\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"17 min\", \"distance_to_landmark_km\": 3.98}, {\"role\": \"cheapest within budget\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 120.0, \"stay_total\": 360.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 120; Vio.com: 153; Trip.com: 160; Booking.com: 164; Official Site: 178\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-14\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"17 min\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 120.0, \"stay_total\": 360.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 120; Vio.com: 153; Trip.com: 160; Booking.com: 164; Official Site: 178\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-14\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"17 min\"}, {\"role\": \"cheaper hotels within 2 km of West Side YMCA\", \"count\": 0, \"hotels\": []}, {\"role\": \"search summary\", \"hotels_within_budget\": 3, \"budget_per_night\": 250, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"21 min\"}]\n\nYour previous answer failed the number check (numbers attached to the wrong item: 3.98 (next to Precinct 20), 0 (next to West Side YMCA)). Rewrite it using ONLY numbers copied exactly from the data above, each next to the item it belongs to. Do not compute new numbers."
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:44:32.617472+00:00",
+ "response": {
+  "id": "chatcmpl-30217bef-41ae-45ae-99d8-98d9bde141d8",
+  "object": "chat.completion",
+  "created": 1796438672,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "West Side YMCA fits your request. It’s $120.0 per night (total $360.0 for 3 nights) and sits 3.98 km from Union Square. The property accommodates 2 guests. In the search, 3 hotels were within your $250 budget, but there are no cheaper options within 2 km (count 0). You can book through Agoda.com for the $120.0 nightly rate.",
+     "reasoning": "We need to produce short helpful answer <=120 words, using only evidence JSON numbers, each next to the item it belongs to. Must not compute new numbers. Must attach numbers exactly as they appear.\n\nWe have evidence entries:\n\n- West Side YMCA nightly_price 120.0, stay_total 360.0, distance_to_landmark_km 3.98, nights 3, guests 2, cache_age \"17 min\". Also count 0 for cheaper hotels within 2 km.\n\n- search summary: hotels_within_budget 3, budget_per_night 250, oldest_cache_age \"21 min\".\n\nWe need to suggest hotel near Union Square, cheaper nearby. The only matching hotel is West Side YMCA, 3.98 km from Union Square (distance_to_landmark_km). It's within budget (nightly_price 120.0). There are no cheaper hotels within 2 km (count 0). Provide info.\n\nWe must attach numbers next to items: e.g., \"West Side YMCA costs $120.0 per night (total $360.0 for 3 nights) and is 3.98 km from Union Square. No cheaper hotels within 2 km (count 0).\"\n\nMake sure numbers are exactly as in evidence: 120.0, 360.0, 3.98, 3, 2, 0, 250, 3 (hotels_within_budget?), but we may not need all. Provide short answer.\n\nWe must not compute new numbers: e.g., we shouldn't say \"total $360.0 for 3 nights\" is okay because total is given. Not compute anything else.\n\nWe must not mention JSON or evidence.\n\nLet's craft answer <=120 words.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.176840714,
+   "prompt_tokens": 1032,
+   "prompt_time": 0.336656036,
+   "completion_tokens": 455,
+   "completion_time": 0.954786824,
+   "total_tokens": 1487,
+   "total_time": 1.29144286,
+   "completion_tokens_details": {
+    "reasoning_tokens": 356
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_87b3c396db",
+  "x_groq": {
+   "id": "req_01m921dfjgen3sj989ysa20agf",
+   "seed": 1931719166
+  },
+  "service_tier": "on_demand"
+ }
+}

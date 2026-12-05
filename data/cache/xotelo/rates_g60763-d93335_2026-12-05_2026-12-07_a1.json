@@ -1,0 +1,28 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d93335",
+  "chk_in": "2026-12-05",
+  "chk_out": "2026-12-07",
+  "adults": 1
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d93335&chk_in=2026-12-05&chk_out=2026-12-07&adults=1",
+ "retrieved_utc": "2026-12-05T02:19:38.033619+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2026-12-05",
+   "chk_out": "2026-12-07",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "TravelClickCPA",
+     "name": "Official Hotel",
+     "rate": 819,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796437175188
+ }
+}

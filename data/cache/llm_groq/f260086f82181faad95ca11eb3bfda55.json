@@ -1,0 +1,61 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Reply with one word."
+    },
+    {
+     "role": "user",
+     "content": "Say OK 1796438834.032208"
+    }
+   ],
+   "temperature": 0,
+   "max_tokens": 50
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:47:14.240410+00:00",
+ "response": {
+  "id": "chatcmpl-749328c4-d400-41ba-9c69-99c239e75e8a",
+  "object": "chat.completion",
+  "created": 1796438834,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "reasoning": "The user says \"Say OK 1796438834.032208\". The developer says \"Reply with one word.\" So we must obey developer instruction: reply with one word. The user request is to say \"OK 179643"
+    },
+    "logprobs": null,
+    "finish_reason": "length"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.004677096,
+   "prompt_tokens": 89,
+   "prompt_time": 0.003791403,
+   "completion_tokens": 50,
+   "completion_time": 0.106062821,
+   "total_tokens": 139,
+   "total_time": 0.109854224,
+   "completion_tokens_details": {
+    "reasoning_tokens": 48
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_4140daa9c2",
+  "x_groq": {
+   "id": "req_01m921jeqbetc9crbtevwrh3r2",
+   "seed": 1144965677
+  },
+  "service_tier": "on_demand"
+ }
+}

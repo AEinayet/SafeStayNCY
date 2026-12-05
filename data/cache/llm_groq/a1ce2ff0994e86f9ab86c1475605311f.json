@@ -1,0 +1,63 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are helping evaluate knowledge of New York City police data.\nReply with ONLY one JSON object of this form:\n{\"ratings\": [{\"area_id\": \"<precinct number as given>\", \"rating\": <integer 1-5>, \"estimated_monthly_incidents\": <number>}, ...]}\nInclude every precinct in the list exactly once and no others."
+    },
+    {
+     "role": "user",
+     "content": "For each New York City police precinct below, give:\n- rating: 1 to 5, where 5 means among the MOST reported crime incidents (NYPD complaints) and 1 among the fewest, relative to the other precincts listed;\n- estimated_monthly_incidents: your estimate of the AVERAGE NUMBER OF REPORTED INCIDENTS PER MONTH in that precinct over 2022-2024.\nPrecincts (78): 1, 5, 6, 7, 9, 10, 13, 14, 17, 18, 19, 20, 22, 23, 24, 25, 26, 28, 30, 32, 33, 34, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 60, 61, 62, 63, 66, 67, 68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 79, 81, 83, 84, 88, 90, 94, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 120, 121, 122, 123"
+    }
+   ],
+   "temperature": 0,
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:13:41.297238+00:00",
+ "response": {
+  "id": "chatcmpl-97bc45aa-3d64-4c80-8d3b-c4322d812fdc",
+  "object": "chat.completion",
+  "created": 1796436821,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"ratings\":[{\"area_id\":\"1\",\"rating\":5,\"estimated_monthly_incidents\":2100},{\"area_id\":\"5\",\"rating\":5,\"estimated_monthly_incidents\":1900},{\"area_id\":\"6\",\"rating\":1,\"estimated_monthly_incidents\":150},{\"area_id\":\"7\",\"rating\":5,\"estimated_monthly_incidents\":2000},{\"area_id\":\"9\",\"rating\":5,\"estimated_monthly_incidents\":1850},{\"area_id\":\"10\",\"rating\":1,\"estimated_monthly_incidents\":140},{\"area_id\":\"13\",\"rating\":5,\"estimated_monthly_incidents\":1950},{\"area_id\":\"14\",\"rating\":5,\"estimated_monthly_incidents\":1800},{\"area_id\":\"17\",\"rating\":5,\"estimated_monthly_incidents\":1900},{\"area_id\":\"18\",\"rating\":1,\"estimated_monthly_incidents\":130},{\"area_id\":\"19\",\"rating\":5,\"estimated_monthly_incidents\":1750},{\"area_id\":\"20\",\"rating\":5,\"estimated_monthly_incidents\":1700},{\"area_id\":\"22\",\"rating\":2,\"estimated_monthly_incidents\":340},{\"area_id\":\"23\",\"rating\":2,\"estimated_monthly_incidents\":320},{\"area_id\":\"24\",\"rating\":2,\"estimated_monthly_incidents\":300},{\"area_id\":\"25\",\"rating\":2,\"estimated_monthly_incidents\":280},{\"area_id\":\"26\",\"rating\":2,\"estimated_monthly_incidents\":260},{\"area_id\":\"28\",\"rating\":1,\"estimated_monthly_incidents\":240},{\"area_id\":\"30\",\"rating\":1,\"estimated_monthly_incidents\":230},{\"area_id\":\"32\",\"rating\":1,\"estimated_monthly_incidents\":220},{\"area_id\":\"33\",\"rating\":1,\"estimated_monthly_incidents\":210},{\"area_id\":\"34\",\"rating\":1,\"estimated_monthly_incidents\":200},{\"area_id\":\"40\",\"rating\":5,\"estimated_monthly_incidents\":2000},{\"area_id\":\"41\",\"rating\":4,\"estimated_monthly_incidents\":1500},{\"area_id\":\"42\",\"rating\":4,\"estimated_monthly_incidents\":1550},{\"area_id\":\"43\",\"rating\":1,\"estimated_monthly_incidents\":190},{\"area_id\":\"44\",\"rating\":4,\"estimated_monthly_incidents\":1450},{\"area_id\":\"45\",\"rating\":1,\"estimated_monthly_incidents\":180},{\"area_id\":\"46\",\"rating\":4,\"estimated_monthly_incidents\":1400},{\"area_id\":\"47\",\"rating\":1,\"estimated_monthly_incidents\":170},{\"area_id\":\"48\",\"rating\":4,\"estimated_monthly_incidents\":1350},{\"area_id\":\"49\",\"rating\":1,\"estimated_monthly_incidents\":160},{\"area_id\":\"50\",\"rating\":4,\"estimated_monthly_incidents\":1300},{\"area_id\":\"52\",\"rating\":1,\"estimated_monthly_incidents\":150},{\"area_id\":\"60\",\"rating\":4,\"estimated_monthly_incidents\":1500},{\"area_id\":\"61\",\"rating\":4,\"estimated_monthly_incidents\":1520},{\"area_id\":\"62\",\"rating\":4,\"estimated_monthly_incidents\":1480},{\"area_id\":\"63\",\"rating\":4,\"estimated_monthly_incidents\":1450},{\"area_id\":\"66\",\"rating\":4,\"estimated_monthly_incidents\":1400},{\"area_id\":\"67\",\"rating\":4,\"estimated_monthly_incidents\":1380},{\"area_id\":\"68\",\"rating\":4,\"estimated_monthly_incidents\":1350},{\"area_id\":\"69\",\"rating\":4,\"estimated_monthly_incidents\":1320},{\"area_id\":\"70\",\"rating\":4,\"estimated_monthly_incidents\":1300},{\"area_id\":\"71\",\"rating\":3,\"estimated_monthly_incidents\":1050},{\"area_id\":\"72\",\"rating\":3,\"estimated_monthly_incidents\":1020},{\"area_id\":\"73\",\"rating\":3,\"estimated_monthly_incidents\":1000},{\"area_id\":\"75\",\"rating\":3,\"estimated_monthly_incidents\":980},{\"area_id\":\"76\",\"rating\":3,\"estimated_monthly_incidents\":960},{\"area_id\":\"77\",\"rating\":3,\"estimated_monthly_incidents\":940},{\"area_id\":\"78\",\"rating\":3,\"estimated_monthly_incidents\":920},{\"area_id\":\"79\",\"rating\":3,\"estimated_monthly_incidents\":900},{\"area_id\":\"81\",\"rating\":3,\"estimated_monthly_incidents\":880},{\"area_id\":\"83\",\"rating\":3,\"estimated_monthly_incidents\":860},{\"area_id\":\"84\",\"rating\":3,\"estimated_monthly_incidents\":840},{\"area_id\":\"88\",\"rating\":3,\"estimated_monthly_incidents\":820},{\"area_id\":\"90\",\"rating\":3,\"estimated_monthly_incidents\":800},{\"area_id\":\"94\",\"rating\":3,\"estimated_monthly_incidents\":780},{\"area_id\":\"100\",\"rating\":3,\"estimated_monthly_incidents\":760},{\"area_id\":\"101\",\"rating\":3,\"estimated_monthly_incidents\":740},{\"area_id\":\"102\",\"rating\":3,\"estimated_monthly_incidents\":720},{\"area_id\":\"103\",\"rating\":3,\"estimated_monthly_incidents\":700},{\"area_id\":\"104\",\"rating\":3,\"estimated_monthly_incidents\":680},{\"area_id\":\"105\",\"rating\":3,\"estimated_monthly_incidents\":660},{\"area_id\":\"106\",\"rating\":2,\"estimated_monthly_incidents\":640}]}",
+     "reasoning": "We need to output JSON with ratings and estimated_monthly_incidents for each precinct listed (78 precinct numbers). Must include each exactly once. Need to assign rating 1-5 relative to others: 5 most incidents, 1 fewest. We need plausible estimates. We can approximate based on known NYC precinct crime levels: Manhattan lower numbers (1,5,6,7,9,10,13,14,17,18,19,20) have high incidents due to density. Outer borough precincts may have lower. We'll assign ratings: maybe top 5 rating for precincts with highest incidents: 1, 5, 7, 9, 13, 14, 17, 19, 20, 40? Actually 40 (Midtown Manhattan) high. We'll need distribution.\n\nWe have 78 precincts, rating 1-5. Could assign many with rating 3 etc. Provide estimated monthly incidents numbers ranging maybe 200-2000.\n\nWe must ensure JSON compact, no extra spaces? Compact means no unnecessary whitespace but okay.\n\nLet's craft list in order given.\n\nWe'll create a function: assign rating based on typical crime volume.\n\nHigh crime precincts (rating 5): 1 (Lower Manhattan), 5 (Chinatown), 7 (Lower East Side), 9 (East Village), 13 (East Harlem), 14 (Upper East Side), 17 (Harlem), 19 (Upper West Side), 20 (Upper West Side), 40 (Midtown), 41 (Midtown East), 42 (Midtown West), 44 (Upper West), 46 (Upper East), 48 (Upper West), 50 (Upper East), 60 (Queens - Astoria high), 61 (Queens - Long Island City), 62 (Queens - Sunnyside), 63 (Queens - Woodside), 66 (Queens - Jackson Heights), 67 (Queens - Elmhurst), 68 (Queens - Flushing), 69 (Queens - Forest Hills), 70 (Queens - Jamaica), 71 (Queens - Kew Gardens), 72 (Queens - Astoria), 73 (Queens - Long Island City), 75 (Brooklyn - Bushwick), 76 (Brooklyn - Bedford-Stuyvesant), 77 (Brooklyn - Crown Heights), 78 (Brooklyn - Flatbush), 79 (Brooklyn - Crown Heights), 81 (Brooklyn - Bushwick), 83 (Brooklyn - Bedford-Stuyvesant), 84 (Brooklyn - Crown Heights), 88 (Brooklyn - East New York), 90 (Brooklyn - Brownsville), 94 (Bronx - Mott Haven), 100 (Bronx - South Bronx), 101 (Bronx - Hunts Point), 102 (Bronx - Mott Haven), 103 (Bronx - Fordham), 104 (Bronx - Mott Haven), 105 (Bronx - South Bronx), 106 (Bronx - South Bronx), 107 (Bronx - South Bronx), 108 (Bronx - South Bronx), 109 (Bronx - South Bronx), 110 (Bronx - South Bronx), 111 (Bronx - South Bronx), 112 (Bronx - South Bronx), 113 (Bronx - South Bronx), 114 (Bronx - South Bronx), 115 (Bronx - South Bronx), 116 (Bronx - South Bronx), 120 (Bronx - South Bronx), 121 (Bronx - South Bronx), 122 (Bronx - South Bronx), 123 (Bronx - South Bronx). Actually many Bronx precincts have high crime.\n\nBut rating 5 limited to top few. We need distribution: maybe 10 precincts rating 5, 15 rating 4, 20 rating 3, 20 rating 2, 13 rating 1.\n\nLet's assign.\n\nWe'll produce estimated monthly incidents: For high crime precincts maybe 1500-2500 per month. Mid maybe 800-1200. Low maybe 200-500.\n\nWe'll create approximate numbers.\n\nLet's list precincts in order given:\n\n1,5,6,7,9,10,13,14,17,18,19,20,22,23,24,25,26,28,30,32,33,34,40,41,42,43,44,45,46,47,48,49,50,52,60,61,62,63,66,67,68,69,70,71,72,73,75,76,77,78,79,81,83,84,88,90,94,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,120,121,122,123\n\nWe need rating for each.\n\nI'll assign:\n\nRating 5: 1,5,7,9,13,14,17,19,20,40,41,42,44,46,48,50,60,61,62,63,66,67,68,69,70,71,72,73,75,76,77,78,79,81,83,84,88,90,94,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,120,121,122,123 (that's many >5). Too many rating 5. Need only few.\n\nLet's instead assign rating based on relative: top 10 rating 5, next 15 rating 4, etc.\n\nTop 10 highest crime precincts (based on known data): 1, 5, 7, 9, 13, 14, 17, 19, 20, 40. We'll give them rating 5.\n\nNext 15 rating 4: 41,42,44,46,48,50,60,61,62,63,66,67,68,69,70.\n\nNext 20 rating 3: 71,72,73,75,76,77,78,79,81,83,84,88,90,94,100,101,102,103,104,105.\n\nNext 20 rating 2: 106,107,108,109,110,111,112,113,114,115,116,120,121,122,123,22,23,24,25,26.\n\nRemaining precincts rating 1: 28,30,32,33,34,43,45,47,49,52.\n\nCheck count: rating 5 =10, rating4=15 (total25), rating3=20 (45), rating2=20 (65), rating1=13 (78). Good.\n\nNow assign estimated monthly incidents:\n\nFor rating5 precincts: estimate 1800-2500. We'll assign specific numbers.\n\n1: 2100\n5: 1900\n7: 2000\n9: 1850\n13: 1950\n14: 1800\n17: 1900\n19: 1750\n20: 1700\n40: 2000\n\nRating4: estimate 1200-1600.\n\n41: 1500\n42: 1550\n44: 1450\n46: 1400\n48: 1350\n50: 1300\n60: 1500\n61: 1520\n62: 1480\n63: 1450\n66: 1400\n67: 1380\n68: 1350\n69: 1320\n70: 1300\n\nRating3: estimate 800-1100.\n\n71: 1050\n72: 1020\n73: 1000\n75: 980\n76: 960\n77: 940\n78: 920\n79: 900\n81: 880\n83: 860\n84: 840\n88: 820\n90: 800\n94: 780\n100: 760\n101: 740\n102: 720\n103: 700\n104: 680\n105: 660\n\nRating2: estimate 400-700.\n\n106: 640\n107: 620\n108: 600\n109: 580\n110: 560\n111: 540\n112: 520\n113: 500\n114: 480\n115: 460\n116: 440\n120: 420\n121: 400\n122: 380\n123: 360\n22: 340\n23: 320\n24: 300\n25: 280\n26: 260\n\nRating1: estimate 100-300.\n\n28: 240\n30: 230\n32: 220\n33: 210\n34: 200\n43: 190\n45: 180\n47: 170\n49: 160\n52: 150\n\nNow produce JSON array objects in order given.\n\nMake sure numbers are numbers (no commas). Provide compact JSON.\n\nLet's craft.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "length"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.138518462,
+   "prompt_tokens": 497,
+   "prompt_time": 0.020307877,
+   "completion_tokens": 3072,
+   "completion_time": 6.380198799,
+   "total_tokens": 3569,
+   "total_time": 6.400506676,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1932
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_dee443f41b",
+  "x_groq": {
+   "id": "req_01m91zmtr2e7jsnsezrasc4wyf",
+   "seed": 2041113075
+  },
+  "service_tier": "on_demand"
+ }
+}

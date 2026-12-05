@@ -1,0 +1,80 @@
+{
+ "service": "llm_openrouter",
+ "request": {
+  "method": "POST",
+  "url": "https://openrouter.ai/api/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You extract travel request details for SafeStay, a New York City trip planner.\nReturn ONLY one JSON object with exactly these keys:\n{\"city\": string or null, \"check_in\": \"YYYY-MM-DD\" or null, \"nights\": integer or null,\n \"guests\": integer or null, \"max_price_per_night\": number or null, \"month\": integer 1-12 or null,\n \"preferences\": list of short lowercase strings,\n \"intent\": \"hotels\" | \"outlook\" | \"best_months\" | \"places\" | \"off_topic\" | \"payment\" | \"unclear\",\n \"wants_nearby\": boolean, \"near_place\": string or null,\n \"outlook_list\": \"most\" | \"increase\" | \"fewest\" | \"precinct\" | null, \"precinct\": string or null,\n \"months_to_compare\": list of integers, \"wants_area_to_stay\": boolean}\n\nRules:\n- Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them. Keep the earlier intent when the new message only adds details.\n- city: copy the city the user names, whatever it is: \"Miami\", \"Boston\", \"Paris\" must be returned as written (SafeStay will decline them; never drop them). Use \"New York\" for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island. null only when no city is named. \"my city\" is null. Never infer the city from a landmark or context (a request about \"Union Square\" with no city named has city null).\n- Use the DATE HINTS for relative dates (\"next weekend\" = next_weekend_friday, \"next Friday\" = next_friday). Never guess a missing date. If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\n- \"next month\" without a day sets month to next_month and leaves check_in null.\n- month: the month the user names, else the check-in month, else null.\n- nights and guests: integers exactly as stated (\"just me\" = 1, \"two adults\" = 2). Keep 0 or negative values if stated; do not fix them.\n- max_price_per_night: the nightly budget in USD as a number (\"under $150 a night\" = 150). Keep 0 if stated.\n- preferences: every wish or criterion in the user's own words, lowercase, one short phrase each; keep descriptive words and the full criterion. Examples (illustrative, not exhaustive): \"somewhere cosy\" -> [\"cosy\"]; \"least reported incidents\" -> [\"fewest reported incidents\"]; \"the biggest drop\" -> [\"largest decrease\"]; \"compare Expedia and Hotels.com for the two cheapest hotels\" -> [\"compare expedia and hotels.com\", \"cheapest two\"]; \"which area to stay in for nightlife\" -> [\"nightlife\", \"area to stay\"]; \"things to do\" -> [\"places to visit\"]; \"May or October\" -> [\"compare may and october\"]; \"in Precinct 75\" -> [\"precinct 75\"]; \"close to Times Square\" -> [\"near times square\"]; \"cheaper alternatives close by\" -> [\"cheaper nearby\"]. [] if none.\n- intent: hotels = find or compare hotels or prices; outlook = reported incidents by area/precinct for a month; best_months = when to visit; places = attractions, places to visit, or which area to stay in; payment = the user asks you to reserve, pay, or gives card details; off_topic = anything not about a New York trip; unclear = a trip request with no clear task.\n- \"Book me ...\" without payment details is intent hotels (SafeStay compares prices, it does not book).\n- wants_nearby: true when the user asks for other/cheaper hotels nearby. near_place: a landmark the hotel should be near, else null.\n- outlook_list: most = most incidents, increase = biggest rise / seasonal increase, fewest = fewest/least incidents, precinct = one named precinct (put its number in precinct).\n- wants_area_to_stay: true when the user asks which neighbourhood/area to stay in.\n"
+    },
+    {
+     "role": "user",
+     "content": "DATE HINTS: {\"today\": \"2026-12-04\", \"weekday\": \"Friday\", \"tomorrow\": \"2026-12-05\", \"this_weekend_friday\": \"2026-12-04\", \"next_weekend_friday\": \"2026-12-11\", \"next_friday\": \"2026-12-11\", \"next_month\": 1, \"latest_allowed_check_in\": \"2027-11-04\"}\nPREVIOUS STATE: {\"city\": null, \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": [], \"intent\": null, \"wants_nearby\": null, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": null, \"wants_area_to_stay\": null}\nNEW MESSAGE: New York hotel from April 2, 2027 for 0 nights, 2 adults, under $200."
+    }
+   ],
+   "temperature": 0,
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:46:23.161975+00:00",
+ "response": {
+  "id": "gen-1796438777-ZDcNQbPugum5FHMzXObR",
+  "object": "chat.completion",
+  "created": 1796438777,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"city\": \"New York\", \"check_in\": \"2027-04-02\", \"nights\": 0, \"guests\": 2, \"max_price_per_night\": 200, \"month\": 4, \"preferences\": [], \"intent\": \"hotels\", \"wants_nearby\": false, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": null, \"wants_area_to_stay\": false}",
+     "refusal": null,
+     "reasoning": "The user is asking for a New York hotel from April 2, 2027 for 0 nights, 2 adults, under $200. Let's parse this.\n\nCity: \"New York\" (they said New York). So city = \"New York\".\n\nCheck-in: \"April 2, 2027\". That's a specific date. Need to format as YYYY-MM-DD. April 2, 2027 => 2027-04-02. Check if it's within allowed range: latest_allowed_check_in is 2027-11-04, so okay.\n\nNights: \"0 nights\". That's an integer 0. Keep as 0.\n\nGuests: \"2 adults\" => 2.\n\nMax price per night: \"under $200\" => 200.\n\nMonth: The check-in month is April (4). So month = 4.\n\nPreferences: The user didn't express any preferences beyond the basic criteria. So preferences = [].\n\nIntent: This is a hotel search request. So intent = \"hotels\".\n\nWants_nearby: Not mentioned. So false? The schema says boolean. The previous state has null. We need to set to false? The rules: \"wants_nearby: true when the user asks for other/cheaper hotels nearby.\" Not asked. So set to false.\n\nNear_place: null.\n\nOutlook_list: null.\n\nPrecinct: null.\n\nMonths_to_compare: null.\n\nWants_area_to_stay: false.\n\nNow we need to merge with previous state. Previous state all null. So new state as above.\n\nReturn JSON with exactly those keys.\n\nCheck date format: \"2027-04-02\". Good.\n\nNow produce JSON.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The user is asking for a New York hotel from April 2, 2027 for 0 nights, 2 adults, under $200. Let's parse this.\n\nCity: \"New York\" (they said New York). So city = \"New York\".\n\nCheck-in: \"April 2, 2027\". That's a specific date. Need to format as YYYY-MM-DD. April 2, 2027 => 2027-04-02. Check if it's within allowed range: latest_allowed_check_in is 2027-11-04, so okay.\n\nNights: \"0 nights\". That's an integer 0. Keep as 0.\n\nGuests: \"2 adults\" => 2.\n\nMax price per night: \"under $200\" => 200.\n\nMonth: The check-in month is April (4). So month = 4.\n\nPreferences: The user didn't express any preferences beyond the basic criteria. So preferences = [].\n\nIntent: This is a hotel search request. So intent = \"hotels\".\n\nWants_nearby: Not mentioned. So false? The schema says boolean. The previous state has null. We need to set to false? The rules: \"wants_nearby: true when the user asks for other/cheaper hotels nearby.\" Not asked. So set to false.\n\nNear_place: null.\n\nOutlook_list: null.\n\nPrecinct: null.\n\nMonths_to_compare: null.\n\nWants_area_to_stay: false.\n\nNow we need to merge with previous state. Previous state all null. So new state as above.\n\nReturn JSON with exactly those keys.\n\nCheck date format: \"2027-04-02\". Good.\n\nNow produce JSON.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1199,
+   "completion_tokens": 499,
+   "total_tokens": 1698,
+   "cost": 0,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 383,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

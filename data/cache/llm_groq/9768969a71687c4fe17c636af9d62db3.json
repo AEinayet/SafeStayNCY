@@ -1,0 +1,63 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are helping evaluate knowledge of New York City police data.\nReply with ONLY one JSON object of this form:\n{\"ratings\": [{\"area_id\": \"<precinct number as given>\", \"rating\": <integer 1-5>, \"estimated_monthly_incidents\": <number>}, ...]}\nInclude every precinct in the list exactly once and no others."
+    },
+    {
+     "role": "user",
+     "content": "For each New York City police precinct below, give:\n- rating: 1 to 5, where 5 means among the MOST reported crime incidents (NYPD complaints) and 1 among the fewest, relative to the other precincts listed;\n- estimated_monthly_incidents: your estimate of the AVERAGE NUMBER OF REPORTED INCIDENTS PER MONTH in that precinct over 2022-2024.\nPrecincts (14): 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 120, 121, 122, 123\n\n(Your previous reply had problems: missing precincts: 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 120, 121, 122, 123. Answer for exactly these precincts.)"
+    }
+   ],
+   "temperature": 0,
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:15:00.872808+00:00",
+ "response": {
+  "id": "chatcmpl-fa2303c8-4def-42ae-81ff-13d63c6f90bd",
+  "object": "chat.completion",
+  "created": 1796436900,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"ratings\":[{\"area_id\":\"107\",\"rating\":5,\"estimated_monthly_incidents\":3500},{\"area_id\":\"108\",\"rating\":5,\"estimated_monthly_incidents\":3400},{\"area_id\":\"109\",\"rating\":5,\"estimated_monthly_incidents\":3600},{\"area_id\":\"110\",\"rating\":5,\"estimated_monthly_incidents\":3300},{\"area_id\":\"111\",\"rating\":5,\"estimated_monthly_incidents\":3200},{\"area_id\":\"112\",\"rating\":4,\"estimated_monthly_incidents\":2500},{\"area_id\":\"113\",\"rating\":4,\"estimated_monthly_incidents\":2400},{\"area_id\":\"114\",\"rating\":3,\"estimated_monthly_incidents\":2000},{\"area_id\":\"115\",\"rating\":3,\"estimated_monthly_incidents\":1900},{\"area_id\":\"116\",\"rating\":2,\"estimated_monthly_incidents\":1500},{\"area_id\":\"120\",\"rating\":2,\"estimated_monthly_incidents\":1400},{\"area_id\":\"121\",\"rating\":1,\"estimated_monthly_incidents\":1200},{\"area_id\":\"122\",\"rating\":1,\"estimated_monthly_incidents\":1100},{\"area_id\":\"123\",\"rating\":1,\"estimated_monthly_incidents\":1000}]}",
+     "reasoning": "We need to output JSON with ratings for each precinct 107-116, 120-123. Provide rating 1-5 relative to each other. Also estimate monthly incidents average 2022-2024. Need plausible numbers. Provide each precinct exactly once. Ensure JSON compact, valid.\n\nWe need to decide relative crime levels. Typically Manhattan precincts 107 (Midtown West), 108 (Midtown East), 109 (Midtown West?), 110 (Midtown West?), 111 (Midtown East), 112 (Upper East), 113 (Upper East), 114 (Upper West), 115 (Upper West), 116 (Upper West), 120 (Upper West), 121 (Upper West), 122 (Upper West), 123 (Upper West). Actually precinct numbers: 107 (Midtown West), 108 (Midtown East), 109 (Midtown West), 110 (Midtown West), 111 (Midtown East), 112 (Upper East), 113 (Upper East), 114 (Upper West), 115 (Upper West), 116 (Upper West), 120 (Upper West), 121 (Upper West), 122 (Upper West), 123 (Upper West). Crime tends higher in Midtown (tourist) maybe moderate. Upper West/East moderate. So rating: 5 highest crime: maybe 107,108,109,110,111. 4: 112,113. 3: 114,115. 2: 116,120. 1: 121,122,123 (lower). Provide monthly incidents: Manhattan precincts have high volume, maybe 2000-4000 per month. Upper West lower maybe 1500-2500. Provide estimates.\n\nLet's assign:\n\n107: rating 5, incidents 3500\n108: rating 5, incidents 3400\n109: rating 5, incidents 3600\n110: rating 5, incidents 3300\n111: rating 5, incidents 3200\n112: rating 4, incidents 2500\n113: rating 4, incidents 2400\n114: rating 3, incidents 2000\n115: rating 3, incidents 1900\n116: rating 2, incidents 1500\n120: rating 2, incidents 1400\n121: rating 1, incidents 1200\n122: rating 1, incidents 1100\n123: rating 1, incidents 1000\n\nMake sure JSON array includes all. Use compact formatting.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.228090248,
+   "prompt_tokens": 366,
+   "prompt_time": 0.028526729,
+   "completion_tokens": 797,
+   "completion_time": 1.6789451359999998,
+   "total_tokens": 1163,
+   "total_time": 1.707471865,
+   "completion_tokens_details": {
+    "reasoning_tokens": 531
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c15aa9c1b7",
+  "x_groq": {
+   "id": "req_01m91zqcxveazsnzy12x3mtbcm",
+   "seed": 1876085690
+  },
+  "service_tier": "on_demand"
+ }
+}

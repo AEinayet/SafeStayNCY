@@ -1,0 +1,61 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Reply with exactly one word."
+    },
+    {
+     "role": "user",
+     "content": "Say OK."
+    }
+   ],
+   "temperature": 0,
+   "max_tokens": 200
+  }
+ },
+ "retrieved_utc": "2026-12-05T01:25:24.801455+00:00",
+ "response": {
+  "id": "chatcmpl-61fedba4-a809-4ba5-a9fc-7a4bfd053e2e",
+  "object": "chat.completion",
+  "created": 1796433924,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "OK",
+     "reasoning": "The user says \"Say OK.\" The developer says \"Reply with exactly one word.\" So we must respond with exactly one word. The user wants \"OK\". That's one word. So respond \"OK\". Ensure no extra punctuation? \"OK\" is a word. That's fine."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.11573367,
+   "prompt_tokens": 83,
+   "prompt_time": 0.003412897,
+   "completion_tokens": 67,
+   "completion_time": 0.137787106,
+   "total_tokens": 150,
+   "total_time": 0.141200003,
+   "completion_tokens_details": {
+    "reasoning_tokens": 57
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_9241e9962b",
+  "x_groq": {
+   "id": "req_01m91wwmape7daqdcf1gm8njg3",
+   "seed": 350697319
+  },
+  "service_tier": "on_demand"
+ }
+}

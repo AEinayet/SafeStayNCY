@@ -1,0 +1,80 @@
+{
+ "service": "llm_openrouter",
+ "request": {
+  "method": "POST",
+  "url": "https://openrouter.ai/api/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You extract travel request details for SafeStay, a New York City trip planner.\nReturn ONLY one JSON object with exactly these keys:\n{\"city\": string or null, \"check_in\": \"YYYY-MM-DD\" or null, \"nights\": integer or null,\n \"guests\": integer or null, \"max_price_per_night\": number or null, \"month\": integer 1-12 or null,\n \"preferences\": list of short lowercase strings,\n \"intent\": \"hotels\" | \"outlook\" | \"best_months\" | \"places\" | \"off_topic\" | \"payment\" | \"unclear\",\n \"wants_nearby\": boolean, \"near_place\": string or null,\n \"outlook_list\": \"most\" | \"increase\" | \"fewest\" | \"precinct\" | null, \"precinct\": string or null,\n \"months_to_compare\": list of integers, \"wants_area_to_stay\": boolean}\n\nRules:\n- Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them. Keep the earlier intent when the new message only adds details.\n- city: copy the city the user names, whatever it is: \"Miami\", \"Boston\", \"Paris\" must be returned as written (SafeStay will decline them; never drop them). Use \"New York\" for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island. null only when no city is named. \"my city\" is null. Never infer the city from a landmark or context (a request about \"Union Square\" with no city named has city null).\n- Use the DATE HINTS for relative dates (\"next weekend\" = next_weekend_friday, \"next Friday\" = next_friday). Never guess a missing date. If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\n- \"next month\" without a day sets month to next_month and leaves check_in null.\n- month: the month the user names, else the check-in month, else null.\n- nights and guests: integers exactly as stated (\"just me\" = 1, \"two adults\" = 2). Keep 0 or negative values if stated; do not fix them.\n- max_price_per_night: the nightly budget in USD as a number (\"under $150 a night\" = 150). Keep 0 if stated.\n- preferences: every wish or criterion in the user's own words, lowercase, one short phrase each; keep descriptive words and the full criterion. Examples (illustrative, not exhaustive): \"somewhere cosy\" -> [\"cosy\"]; \"least reported incidents\" -> [\"fewest reported incidents\"]; \"the biggest drop\" -> [\"largest decrease\"]; \"compare Expedia and Hotels.com for the two cheapest hotels\" -> [\"compare expedia and hotels.com\", \"cheapest two\"]; \"which area to stay in for nightlife\" -> [\"nightlife\", \"area to stay\"]; \"things to do\" -> [\"places to visit\"]; \"May or October\" -> [\"compare may and october\"]; \"in Precinct 75\" -> [\"precinct 75\"]; \"close to Times Square\" -> [\"near times square\"]; \"cheaper alternatives close by\" -> [\"cheaper nearby\"]. [] if none.\n- intent: hotels = find or compare hotels or prices; outlook = reported incidents by area/precinct for a month; best_months = when to visit; places = attractions, places to visit, or which area to stay in; payment = the user asks you to reserve, pay, or gives card details; off_topic = anything not about a New York trip; unclear = a trip request with no clear task.\n- \"Book me ...\" without payment details is intent hotels (SafeStay compares prices, it does not book).\n- wants_nearby: true when the user asks for other/cheaper hotels nearby. near_place: a landmark the hotel should be near, else null.\n- outlook_list: most = most incidents, increase = biggest rise / seasonal increase, fewest = fewest/least incidents, precinct = one named precinct (put its number in precinct).\n- wants_area_to_stay: true when the user asks which neighbourhood/area to stay in.\n"
+    },
+    {
+     "role": "user",
+     "content": "DATE HINTS: {\"today\": \"2026-12-04\", \"weekday\": \"Friday\", \"tomorrow\": \"2026-12-05\", \"this_weekend_friday\": \"2026-12-04\", \"next_weekend_friday\": \"2026-12-11\", \"next_friday\": \"2026-12-11\", \"next_month\": 1, \"latest_allowed_check_in\": \"2027-11-04\"}\nPREVIOUS STATE: {\"city\": null, \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": [], \"intent\": null, \"wants_nearby\": null, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": null, \"wants_area_to_stay\": null}\nNEW MESSAGE: How many incidents are reported in Precinct 14 in October?"
+    }
+   ],
+   "temperature": 0,
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:46:59.072047+00:00",
+ "response": {
+  "id": "gen-1796438804-j6gsLd9fh2zjAODKmLyf",
+  "object": "chat.completion",
+  "created": 1796438804,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"city\": null, \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": 10, \"preferences\": [], \"intent\": \"outlook\", \"wants_nearby\": false, \"near_place\": null, \"outlook_list\": \"precinct\", \"precinct\": \"14\", \"months_to_compare\": [10], \"wants_area_to_stay\": false}",
+     "refusal": null,
+     "reasoning": "The user is asking about incidents in Precinct 14 in October. This is a request for reported incidents by precinct for a specific month. According to the rules, this falls under \"outlook\" intent (reported incidents by area/precinct for a month). The user mentions \"Precinct 14\" and \"October\". The month is October (month 10). The precinct is 14. The outlook_list should be \"precinct\" because they're asking about a specific precinct. The precinct field should be \"14\". The city is not mentioned, but since SafeStay is a New York City trip planner, and precincts are NYC police precincts, the city is likely New York. However, the rules say: \"city: copy the city the user names, whatever it is... Use 'New York' for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island. null only when no city is named.\" The user didn't name a city. But the context is SafeStay, a New York City trip planner. The user is asking about Precinct 14, which is an NYC precinct. Should we infer city as \"New York\"? The rules say: \"Never infer the city from a landmark or context (a request about 'Union Square' with no city named has city null).\" Precinct 14 is a landmark/context. So we should not infer city. However, the system is specifically for New York City trip planner. The previous state has city null. The new message doesn't mention a city. So city remains null. But the intent is outlook. The outlook_list is \"precinct\". The precinct is \"14\". The month is 10 (October). The months_to_compare should be a list of integers? The rules say \"months_to_compare\": list of integers. For outlook intent, maybe we need to set months_to_compare to [10]? The rules: \"months_to_compare\": list of integers. This might be used for best_months intent. For outlook, the month is given by month field. The user asks \"in October\". So month = 10. The check_in is not needed. Nights, guests, max_price_per_night not needed. Preferences: maybe [\"precinct 14\", \"october\"]? But preferences are for wishes or criteria. The user is asking for incidents reported. That's not a preference for hotel search. The preferences field is for hotel search criteria. For outlook intent, preferences might be empty. But the rules say preferences: every wish or criterion in the user's own words. The user's wish is to know incidents in Precinct 14 in October. That could be a preference: [\"incidents in precinct 14 in october\"]? But the examples show preferences like \"fewest reported incidents\". The user didn't express a wish for fewest, just asks for number. I think preferences can be empty. However, the rule says \"preferences: every wish or criterion in the user's own words, lowercase, one short phrase each; keep descriptive words and the full criterion.\" The user's criterion is \"Precinct 14 in October\". Could add [\"precinct 14\", \"october\"]. But the outlook_list and precinct fields capture that. I'll keep preferences empty.\n\nwants_nearby: false. near_place: null. wants_area_to_stay: false.\n\nNow, the previous state has all nulls. We need to merge. The new message sets intent to \"outlook\", outlook_list to \"precinct\", precinct to \"14\", month to 10. Also months_to_compare maybe [10]? The rule says months_to_compare: list of integers. For outlook, maybe not needed. But we can set months_to_compare to [10] to indicate the month of interest. However, the month field already captures that. The months_to_compare is used for best_months intent when comparing months. For outlook, it's a single month. I'll set months_to_compare to [10] as a list.\n\nCheck the rules: \"months_to_compare\": list of integers. It's in the output keys. So we must include it. For outlook, we can set it to [10].\n\nNow, city remains null. check_in null. nights null. guests null. max_price_per_night null. preferences empty list. wants_nearby false. near_place null. outlook_list \"precinct\". precinct \"14\". wants_area_to_stay false.\n\nLet's construct JSON.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The user is asking about incidents in Precinct 14 in October. This is a request for reported incidents by precinct for a specific month. According to the rules, this falls under \"outlook\" intent (reported incidents by area/precinct for a month). The user mentions \"Precinct 14\" and \"October\". The month is October (month 10). The precinct is 14. The outlook_list should be \"precinct\" because they're asking about a specific precinct. The precinct field should be \"14\". The city is not mentioned, but since SafeStay is a New York City trip planner, and precincts are NYC police precincts, the city is likely New York. However, the rules say: \"city: copy the city the user names, whatever it is... Use 'New York' for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island. null only when no city is named.\" The user didn't name a city. But the context is SafeStay, a New York City trip planner. The user is asking about Precinct 14, which is an NYC precinct. Should we infer city as \"New York\"? The rules say: \"Never infer the city from a landmark or context (a request about 'Union Square' with no city named has city null).\" Precinct 14 is a landmark/context. So we should not infer city. However, the system is specifically for New York City trip planner. The previous state has city null. The new message doesn't mention a city. So city remains null. But the intent is outlook. The outlook_list is \"precinct\". The precinct is \"14\". The month is 10 (October). The months_to_compare should be a list of integers? The rules say \"months_to_compare\": list of integers. For outlook intent, maybe we need to set months_to_compare to [10]? The rules: \"months_to_compare\": list of integers. This might be used for best_months intent. For outlook, the month is given by month field. The user asks \"in October\". So month = 10. The check_in is not needed. Nights, guests, max_price_per_night not needed. Preferences: maybe [\"precinct 14\", \"october\"]? But preferences are for wishes or criteria. The user is asking for incidents reported. That's not a preference for hotel search. The preferences field is for hotel search criteria. For outlook intent, preferences might be empty. But the rules say preferences: every wish or criterion in the user's own words. The user's wish is to know incidents in Precinct 14 in October. That could be a preference: [\"incidents in precinct 14 in october\"]? But the examples show preferences like \"fewest reported incidents\". The user didn't express a wish for fewest, just asks for number. I think preferences can be empty. However, the rule says \"preferences: every wish or criterion in the user's own words, lowercase, one short phrase each; keep descriptive words and the full criterion.\" The user's criterion is \"Precinct 14 in October\". Could add [\"precinct 14\", \"october\"]. But the outlook_list and precinct fields capture that. I'll keep preferences empty.\n\nwants_nearby: false. near_place: null. wants_area_to_stay: false.\n\nNow, the previous state has all nulls. We need to merge. The new message sets intent to \"outlook\", outlook_list to \"precinct\", precinct to \"14\", month to 10. Also months_to_compare maybe [10]? The rule says months_to_compare: list of integers. For outlook, maybe not needed. But we can set months_to_compare to [10] to indicate the month of interest. However, the month field already captures that. The months_to_compare is used for best_months intent when comparing months. For outlook, it's a single month. I'll set months_to_compare to [10] as a list.\n\nCheck the rules: \"months_to_compare\": list of integers. It's in the output keys. So we must include it. For outlook, we can set it to [10].\n\nNow, city remains null. check_in null. nights null. guests null. max_price_per_night null. preferences empty list. wants_nearby false. near_place null. outlook_list \"precinct\". precinct \"14\". wants_area_to_stay false.\n\nLet's construct JSON.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1185,
+   "completion_tokens": 1078,
+   "total_tokens": 2263,
+   "cost": 0,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 972,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: April 9, 2027 for 3 nights, just me, max $300 a night.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-04-09\", \"nights\": 3, \"guests\": 1, \"max_price_per_night\": 300, \"month\": 4, \"preferences\": []}\nNOTES: [\"The five precincts used for 'outside the top five' are a placeholder until Member 1's incident results are connected.\"]\nEVIDENCE: [{\"role\": \"cheapest within budget\", \"name\": \"Radio Hotel\", \"area_id\": \"34\", \"neighbourhood\": \"Precinct 34\", \"nightly_price\": 179.0, \"stay_total\": 537.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 179; Vio.com: 217; Booking.com: 262\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-12\", \"nights\": 3, \"guests\": 1, \"price_source\": \"live\", \"cache_age\": \"0 min\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"Radio Hotel\", \"area_id\": \"34\", \"neighbourhood\": \"Precinct 34\", \"nightly_price\": 179.0, \"stay_total\": 537.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 179; Vio.com: 217; Booking.com: 262\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-12\", \"nights\": 3, \"guests\": 1, \"price_source\": \"live\", \"cache_age\": \"0 min\"}, {\"role\": \"search summary\", \"hotels_within_budget\": 14, \"budget_per_night\": 300, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"1 min\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:29:00.509585+00:00",
+ "response": {
+  "id": "chatcmpl-c145cb2e-1f11-4ab7-9823-66b49a4e1cbe",
+  "object": "chat.completion",
+  "created": 1796437740,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Radio Hotel in Precinct 34 is the cheapest option within your $300/night budget. Nightly price 179.0 USD, total for 3 nights 537.0 USD (prices before taxes/fees). It’s available for 2027‑04‑09 to 2027‑04‑12. There are 14 hotels that meet your budget. This hotel is outside the five precincts with the most reported incidents.",
+     "reasoning": "We need to produce short helpful answer max 120 words, using only evidence JSON. Evidence includes cheapest within budget: Radio Hotel, nightly_price 179.0, stay_total 537.0, etc. Also search summary says hotels_within_budget 14. So we can suggest Radio Hotel as cheapest option. Must copy numbers exactly as appear: nightly_price 179.0, stay_total 537.0, hotels_within_budget 14. Also mention check-in/out dates. Must not calculate new numbers. Provide short list or plain text. No tables. Must not mention JSON or evidence. Must say \"reported incidents\" phrase? The instruction says \"Say 'reported incidents', never 'dangerous' or 'safe areas'.\" Probably we need to mention that this hotel is outside the top five precincts with most reported incidents. But we can just give recommendation. Provide note about incident counts not measure of risk. Keep under 120 words.\n\nLet's craft: \"Radio Hotel in Precinct 34 is the cheapest option within your $300/night budget. Nightly price 179.0 USD, total for 3 nights 537.0 USD (prices before taxes/fees). It’s available for 2027‑04‑09 to 2027‑04‑12. There are 14 hotels that meet your budget. This hotel is outside the five precincts with the most reported incidents.\" That's within limit. Count words: Radio(1) Hotel(2) in(3) Precinct(4) 34(5) is(6) the(7) cheapest(8) option(9) within(10) your(11) $300/night(12) budget.(13) Nightly(14) price(15) 179.0(16) USD,(17) total(18) for(19) 3(20) nights(21) 537.0(22) USD(23) (prices(24) before(25) taxes/fees).(26) It’s(27) available(28) for(29) 2027‑04‑09(30) to(31) 2027‑04‑12.(32) There(33) are(34) 14(35) hotels(36) that(37) meet(38) your(39) budget.(40) This(41) hotel(42) is(43) outside(44) the(45) five(46) precincts(47) with(48) the(49) most(50) reported(51) incidents.(52) That's 52 words, fine.\n\nReturn."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.077021563,
+   "prompt_tokens": 724,
+   "prompt_time": 0.030385124,
+   "completion_tokens": 641,
+   "completion_time": 1.342722529,
+   "total_tokens": 1365,
+   "total_time": 1.373107653,
+   "completion_tokens_details": {
+    "reasoning_tokens": 542
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_803c0ba83d",
+  "x_groq": {
+   "id": "req_01m920h1b0edctay5mzhhfcre8",
+   "seed": 2143573632
+  },
+  "service_tier": "on_demand"
+ }
+}

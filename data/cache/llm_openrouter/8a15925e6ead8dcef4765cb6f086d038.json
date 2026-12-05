@@ -1,0 +1,80 @@
+{
+ "service": "llm_openrouter",
+ "request": {
+  "method": "POST",
+  "url": "https://openrouter.ai/api/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You extract travel request details for SafeStay, a New York City trip planner.\nReturn ONLY one JSON object with exactly these keys:\n{\"city\": string or null, \"check_in\": \"YYYY-MM-DD\" or null, \"nights\": integer or null,\n \"guests\": integer or null, \"max_price_per_night\": number or null, \"month\": integer 1-12 or null,\n \"preferences\": list of short lowercase strings,\n \"intent\": \"hotels\" | \"outlook\" | \"best_months\" | \"places\" | \"off_topic\" | \"payment\" | \"unclear\",\n \"wants_nearby\": boolean, \"near_place\": string or null,\n \"outlook_list\": \"most\" | \"increase\" | \"fewest\" | \"precinct\" | null, \"precinct\": string or null,\n \"months_to_compare\": list of integers, \"wants_area_to_stay\": boolean}\n\nRules:\n- Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them. Keep the earlier intent when the new message only adds details.\n- city: the city the user names (\"New York\" for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island). null if no city is named. \"my city\" is null.\n- Use the DATE HINTS for relative dates (\"next weekend\" = next_weekend_friday, \"next Friday\" = next_friday). Never guess a missing date. If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\n- \"next month\" without a day sets month to next_month and leaves check_in null.\n- month: the month the user names, else the check-in month, else null.\n- nights and guests: integers exactly as stated (\"just me\" = 1, \"two adults\" = 2). Keep 0 or negative values if stated; do not fix them.\n- max_price_per_night: the nightly budget in USD as a number (\"under $150 a night\" = 150). Keep 0 if stated.\n- preferences: short phrases such as \"cheapest\", \"near union square\", \"museums\", \"most reported incidents\", \"best month\". [] if none.\n- intent: hotels = find or compare hotels or prices; outlook = reported incidents by area/precinct for a month; best_months = when to visit; places = attractions, places to visit, or which area to stay in; payment = the user asks you to reserve, pay, or gives card details; off_topic = anything not about a New York trip; unclear = a trip request with no clear task.\n- \"Book me ...\" without payment details is intent hotels (SafeStay compares prices, it does not book).\n- wants_nearby: true when the user asks for other/cheaper hotels nearby. near_place: a landmark the hotel should be near, else null.\n- outlook_list: most = most incidents, increase = biggest rise / seasonal increase, fewest = fewest/least incidents, precinct = one named precinct (put its number in precinct).\n- wants_area_to_stay: true when the user asks which neighbourhood/area to stay in.\n"
+    },
+    {
+     "role": "user",
+     "content": "DATE HINTS: {\"today\": \"2026-12-04\", \"weekday\": \"Friday\", \"tomorrow\": \"2026-12-05\", \"this_weekend_friday\": \"2026-12-04\", \"next_weekend_friday\": \"2026-12-11\", \"next_friday\": \"2026-12-11\", \"next_month\": 1, \"latest_allowed_check_in\": \"2027-11-04\"}\nPREVIOUS STATE: {\"city\": null, \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": [], \"intent\": null, \"wants_nearby\": null, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": null, \"wants_area_to_stay\": null}\nNEW MESSAGE: Hotel in NYC checking in 3/4/2027 for 2 nights, 2 adults, under $220."
+    }
+   ],
+   "temperature": 0,
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ "retrieved_utc": "2026-12-05T01:31:11.858513+00:00",
+ "response": {
+  "id": "gen-1796434261-CoCkmrNdVhZQii4Oz4eT",
+  "object": "chat.completion",
+  "created": 1796434261,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"city\": \"New York\", \"check_in\": null, \"nights\": 2, \"guests\": 2, \"max_price_per_night\": 220, \"month\": null, \"preferences\": [], \"intent\": \"hotels\", \"wants_nearby\": false, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": null, \"wants_area_to_stay\": false}",
+     "refusal": null,
+     "reasoning": "The user wants a hotel in NYC checking in 3/4/2027 for 2 nights, 2 adults, under $220. The date 3/4/2027 is ambiguous (could be March 4 or April 3). According to rules: \"If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\" So check_in should be null. However, we can infer month? The user gave a specific date but ambiguous. The rule says never guess a missing date. So check_in = null. But we can set month? The user didn't explicitly name a month. The check-in month would be ambiguous. So month = null. City: \"NYC\" -> \"New York\". Nights: 2. Guests: 2. Max_price_per_night: 220. Preferences: maybe \"under $220\" but that's captured in max_price_per_night. Preferences list: maybe \"cheapest\"? Not explicitly. Intent: hotels. wants_nearby: false (not asked). near_place: null. outlook_list: null. precinct: null. months_to_compare: null. wants_area_to_stay: false.\n\nWe need to merge with previous state (all null). So produce JSON with these values.\n\nCheck: The date hints show latest_allowed_check_in: 2027-11-04. The ambiguous date 3/4/2027 is within range but ambiguous. So check_in null.\n\nThus output JSON.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The user wants a hotel in NYC checking in 3/4/2027 for 2 nights, 2 adults, under $220. The date 3/4/2027 is ambiguous (could be March 4 or April 3). According to rules: \"If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\" So check_in should be null. However, we can infer month? The user gave a specific date but ambiguous. The rule says never guess a missing date. So check_in = null. But we can set month? The user didn't explicitly name a month. The check-in month would be ambiguous. So month = null. City: \"NYC\" -> \"New York\". Nights: 2. Guests: 2. Max_price_per_night: 220. Preferences: maybe \"under $220\" but that's captured in max_price_per_night. Preferences list: maybe \"cheapest\"? Not explicitly. Intent: hotels. wants_nearby: false (not asked). near_place: null. outlook_list: null. precinct: null. months_to_compare: null. wants_area_to_stay: false.\n\nWe need to merge with previous state (all null). So produce JSON with these values.\n\nCheck: The date hints show latest_allowed_check_in: 2027-11-04. The ambiguous date 3/4/2027 is within range but ambiguous. So check_in null.\n\nThus output JSON.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 973,
+   "completion_tokens": 441,
+   "total_tokens": 1414,
+   "cost": 0,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 336,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

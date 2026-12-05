@@ -1,0 +1,63 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You extract travel request details for SafeStay, a New York City trip planner.\nReturn ONLY one JSON object with exactly these keys:\n{\"city\": string or null, \"check_in\": \"YYYY-MM-DD\" or null, \"nights\": integer or null,\n \"guests\": integer or null, \"max_price_per_night\": number or null, \"month\": integer 1-12 or null,\n \"preferences\": list of short lowercase strings,\n \"intent\": \"hotels\" | \"outlook\" | \"best_months\" | \"places\" | \"off_topic\" | \"payment\" | \"unclear\",\n \"wants_nearby\": boolean, \"near_place\": string or null,\n \"outlook_list\": \"most\" | \"increase\" | \"fewest\" | \"precinct\" | null, \"precinct\": string or null,\n \"months_to_compare\": list of integers, \"wants_area_to_stay\": boolean}\n\nRules:\n- Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them. Keep the earlier intent when the new message only adds details.\n- city: the city the user names (\"New York\" for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island). null if no city is named. \"my city\" is null.\n- Use the DATE HINTS for relative dates (\"next weekend\" = next_weekend_friday, \"next Friday\" = next_friday). Never guess a missing date. If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\n- \"next month\" without a day sets month to next_month and leaves check_in null.\n- month: the month the user names, else the check-in month, else null.\n- nights and guests: integers exactly as stated (\"just me\" = 1, \"two adults\" = 2). Keep 0 or negative values if stated; do not fix them.\n- max_price_per_night: the nightly budget in USD as a number (\"under $150 a night\" = 150). Keep 0 if stated.\n- preferences: short phrases such as \"cheapest\", \"near union square\", \"museums\", \"most reported incidents\", \"best month\". [] if none.\n- intent: hotels = find or compare hotels or prices; outlook = reported incidents by area/precinct for a month; best_months = when to visit; places = attractions, places to visit, or which area to stay in; payment = the user asks you to reserve, pay, or gives card details; off_topic = anything not about a New York trip; unclear = a trip request with no clear task.\n- \"Book me ...\" without payment details is intent hotels (SafeStay compares prices, it does not book).\n- wants_nearby: true when the user asks for other/cheaper hotels nearby. near_place: a landmark the hotel should be near, else null.\n- outlook_list: most = most incidents, increase = biggest rise / seasonal increase, fewest = fewest/least incidents, precinct = one named precinct (put its number in precinct).\n- wants_area_to_stay: true when the user asks which neighbourhood/area to stay in.\n"
+    },
+    {
+     "role": "user",
+     "content": "DATE HINTS: {\"today\": \"2026-12-04\", \"weekday\": \"Friday\", \"tomorrow\": \"2026-12-05\", \"this_weekend_friday\": \"2026-12-04\", \"next_weekend_friday\": \"2026-12-11\", \"next_friday\": \"2026-12-11\", \"next_month\": 1, \"latest_allowed_check_in\": \"2027-11-04\"}\nPREVIOUS STATE: {\"city\": null, \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": [], \"intent\": null, \"wants_nearby\": null, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": null, \"wants_area_to_stay\": null}\nNEW MESSAGE: When is the best month to visit New York?"
+    }
+   ],
+   "temperature": 0,
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ "retrieved_utc": "2026-12-05T01:31:01.393802+00:00",
+ "response": {
+  "id": "chatcmpl-dfff5f06-1427-471b-a540-5c85225ad589",
+  "object": "chat.completion",
+  "created": 1796434261,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"city\":\"New York\",\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":null,\"month\":null,\"preferences\":[\"best month\"],\"intent\":\"best_months\",\"wants_nearby\":false,\"near_place\":null,\"outlook_list\":null,\"precinct\":null,\"months_to_compare\":null,\"wants_area_to_stay\":false}",
+     "reasoning": "We need to parse the new message: \"When is the best month to visit New York?\" This is a request for best month to visit. So intent = best_months. City = New York. month? Not specified. Could set month null. preferences: maybe \"best month\". The preferences list should include short lowercase strings; \"best month\" is appropriate. wants_area_to_stay? Not asking area, just best month. wants_nearby false? Not relevant. near_place null. outlook_list null. precinct null. months_to_compare null. wants_area_to_stay false? The spec: wants_area_to_stay true when user asks which neighbourhood/area to stay in. Not the case. So false or null? The field expects boolean. Should be false. wants_nearby boolean: not asked, so false. Intent best_months.\n\nWe need to merge with previous state: previous values null. So set city \"New York\". check_in null, nights null, guests null, max_price_per_night null, month null, preferences [\"best month\"], intent \"best_months\", wants_nearby false, near_place null, outlook_list null, precinct null, months_to_compare null, wants_area_to_stay false.\n\nMake sure JSON compact.\n\nCheck types: months_to_compare expects list of integers, but null is allowed. So set null.\n\nReturn JSON.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.077745112,
+   "prompt_tokens": 986,
+   "prompt_time": 0.046163812,
+   "completion_tokens": 376,
+   "completion_time": 0.787355874,
+   "total_tokens": 1362,
+   "total_time": 0.833519686,
+   "completion_tokens_details": {
+    "reasoning_tokens": 283
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_e1a78f200e",
+  "x_groq": {
+   "id": "req_01m91x6wcrev8abbg785tt5w7s",
+   "seed": 150038877
+  },
+  "service_tier": "on_demand"
+ }
+}

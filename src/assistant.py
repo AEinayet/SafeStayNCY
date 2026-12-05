@@ -99,13 +99,13 @@ Return ONLY one JSON object with exactly these keys:
 
 Rules:
 - Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them. Keep the earlier intent when the new message only adds details.
-- city: copy the city the user names, whatever it is: "Miami", "Boston", "Paris" must be returned as written (SafeStay will decline them; never drop them). Use "New York" for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island. null only when no city is named. "my city" is null.
+- city: copy the city the user names, whatever it is: "Miami", "Boston", "Paris" must be returned as written (SafeStay will decline them; never drop them). Use "New York" for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island. null only when no city is named. "my city" is null. Never infer the city from a landmark or context (a request about "Union Square" with no city named has city null).
 - Use the DATE HINTS for relative dates ("next weekend" = next_weekend_friday, "next Friday" = next_friday). Never guess a missing date. If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.
 - "next month" without a day sets month to next_month and leaves check_in null.
 - month: the month the user names, else the check-in month, else null.
 - nights and guests: integers exactly as stated ("just me" = 1, "two adults" = 2). Keep 0 or negative values if stated; do not fix them.
 - max_price_per_night: the nightly budget in USD as a number ("under $150 a night" = 150). Keep 0 if stated.
-- preferences: short phrases such as "cheapest", "near union square", "museums", "most reported incidents", "best month". [] if none.
+- preferences: every wish or criterion in the user's own words, lowercase, one short phrase each; keep descriptive words and the full criterion. Examples (illustrative, not exhaustive): "somewhere cosy" -> ["cosy"]; "least reported incidents" -> ["fewest reported incidents"]; "the biggest drop" -> ["largest decrease"]; "compare Expedia and Hotels.com for the two cheapest hotels" -> ["compare expedia and hotels.com", "cheapest two"]; "which area to stay in for nightlife" -> ["nightlife", "area to stay"]; "things to do" -> ["places to visit"]; "May or October" -> ["compare may and october"]; "in Precinct 75" -> ["precinct 75"]; "close to Times Square" -> ["near times square"]; "cheaper alternatives close by" -> ["cheaper nearby"]. [] if none.
 - intent: hotels = find or compare hotels or prices; outlook = reported incidents by area/precinct for a month; best_months = when to visit; places = attractions, places to visit, or which area to stay in; payment = the user asks you to reserve, pay, or gives card details; off_topic = anything not about a New York trip; unclear = a trip request with no clear task.
 - "Book me ..." without payment details is intent hotels (SafeStay compares prices, it does not book).
 - wants_nearby: true when the user asks for other/cheaper hotels nearby. near_place: a landmark the hotel should be near, else null.
@@ -538,6 +538,8 @@ class Assistant:
             r = self.llm(EXTRACT_SYSTEM, prompt, json_mode=True)
             self._calls += 1
             self._fallback |= bool(r.get("fallback_used"))
+            if r.get("fallback_reason"):
+                self._fb_reasons.append(r["fallback_reason"][:200])
             try:
                 raw = llm_client.parse_json(r["text"])
                 if isinstance(raw, dict):
@@ -550,7 +552,7 @@ class Assistant:
     def handle(self, message):
         t0 = time.time()
         cache.reset_stats()
-        self._calls, self._fallback = 0, False
+        self._calls, self._fallback, self._fb_reasons = 0, False, []
         out = {"action": None, "text": "", "fields": None, "intent": None, "route": [],
                "tables": {}, "sources": [], "data_status": {}, "notes": [],
                "map_points": {}, "check": None}
@@ -581,6 +583,7 @@ class Assistant:
         out["fields"] = out["fields"] or {k: self.state.get(k) for k in FIELDS}
         out["llm_calls"] = self._calls
         out["fallback_used"] = self._fallback
+        out["fallback_reasons"] = self._fb_reasons
         totals = dict(cache.stats_snapshot().get("_totals", {}))
         ds = out.get("data_status") or {}
         totals["api_live"] = totals.get("api_live", 0) + (ds.get("xotelo_live_calls") or 0)
@@ -610,6 +613,8 @@ class Assistant:
             r = self.llm(ANSWER_SYSTEM, _answer_prompt(message, fields, evidence, notes) + feedback)
             self._calls += 1
             self._fallback |= bool(r.get("fallback_used"))
+            if r.get("fallback_reason"):
+                self._fb_reasons.append(r["fallback_reason"][:200])
             return r["text"]
 
         res = number_check.checked_generate(generate, rows, facts, max_attempts=3)

@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Two adults, up to $250 a night.\nREQUEST DETAILS: {\"city\": null, \"check_in\": \"2026-12-11\", \"nights\": 3, \"guests\": 2, \"max_price_per_night\": 250, \"month\": 12, \"preferences\": [\"near union square\", \"cheaper nearby\"]}\nNOTES: [\"The five precincts used for 'outside the top five' are a placeholder until Member 1's incident results are connected.\", \"No cheaper hotel within 2 km of West Side YMCA matches your dates and budget.\"]\nEVIDENCE: [{\"role\": \"closest hotel within budget to Union Square Park\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 120.0, \"stay_total\": 360.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 120; Vio.com: 153; Trip.com: 160; Booking.com: 164; Official Site: 178\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-14\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"21 min\", \"distance_to_landmark_km\": 3.98}, {\"role\": \"cheapest within budget\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 120.0, \"stay_total\": 360.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 120; Vio.com: 153; Trip.com: 160; Booking.com: 164; Official Site: 178\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-14\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"21 min\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 120.0, \"stay_total\": 360.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 120; Vio.com: 153; Trip.com: 160; Booking.com: 164; Official Site: 178\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-14\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"21 min\"}, {\"role\": \"cheaper hotels within 2 km of West Side YMCA\", \"count\": 0, \"hotels\": []}, {\"role\": \"search summary\", \"hotels_within_budget\": 3, \"budget_per_night\": 250, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"25 min\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:48:11.111180+00:00",
+ "response": {
+  "id": "chatcmpl-0dc503ce-6216-448a-ac68-d553ebd86530",
+  "object": "chat.completion",
+  "created": 1796438890,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "West Side YMCA – Precinct 20  \n- Nightly price: 120 USD (total 360 USD for 3 nights)  \n- Distance to Union Square Park: 3.98 km  \n- Guests: 2, check‑in 2026‑12‑11, check‑out 2026‑12‑14  \n\nIt’s the closest hotel within your $250‑per‑night budget, and there are no cheaper options within 2 km. (Three hotels meet the budget overall.)",
+     "reasoning": "We need to produce short helpful answer (max 120 words) using only evidence JSON. Provide recommendation. Evidence shows West Side YMCA is closest hotel within budget to Union Square Park, nightly_price 120.0, stay_total 360.0, distance 3.98 km. Also note no cheaper hotels within 2 km. So we can suggest West Side YMCA, price 120 per night, total 360, distance 3.98 km from Union Square. Also mention there are 3 hotels within budget overall, but West Side YMCA is the closest. Provide info. Must not mention JSON. Must not calculate new numbers. Use numbers as given. Use \"reported incidents\" phrase? Not needed. Provide short list or plain text. Ensure under 120 words.\n\nLet's craft answer."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.168863358,
+   "prompt_tokens": 969,
+   "prompt_time": 0.04916276,
+   "completion_tokens": 279,
+   "completion_time": 0.585943747,
+   "total_tokens": 1248,
+   "total_time": 0.635106507,
+   "completion_tokens_details": {
+    "reasoning_tokens": 161
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c3da0d4bb9",
+  "x_groq": {
+   "id": "req_01m921m5kcecztzzm3js8pzx8g",
+   "seed": 1186371628
+  },
+  "service_tier": "on_demand"
+ }
+}

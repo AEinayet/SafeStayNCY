@@ -1,0 +1,63 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You extract travel request details for SafeStay, a New York City trip planner.\nReturn ONLY one JSON object with exactly these keys:\n{\"city\": string or null, \"check_in\": \"YYYY-MM-DD\" or null, \"nights\": integer or null,\n \"guests\": integer or null, \"max_price_per_night\": number or null, \"month\": integer 1-12 or null,\n \"preferences\": list of short lowercase strings,\n \"intent\": \"hotels\" | \"outlook\" | \"best_months\" | \"places\" | \"off_topic\" | \"payment\" | \"unclear\",\n \"wants_nearby\": boolean, \"near_place\": string or null,\n \"outlook_list\": \"most\" | \"increase\" | \"fewest\" | \"precinct\" | null, \"precinct\": string or null,\n \"months_to_compare\": list of integers, \"wants_area_to_stay\": boolean}\n\nRules:\n- Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them. Keep the earlier intent when the new message only adds details.\n- city: copy the city the user names, whatever it is: \"Miami\", \"Boston\", \"Paris\" must be returned as written (SafeStay will decline them; never drop them). Use \"New York\" for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island. null only when no city is named. \"my city\" is null.\n- Use the DATE HINTS for relative dates (\"next weekend\" = next_weekend_friday, \"next Friday\" = next_friday). Never guess a missing date. If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\n- \"next month\" without a day sets month to next_month and leaves check_in null.\n- month: the month the user names, else the check-in month, else null.\n- nights and guests: integers exactly as stated (\"just me\" = 1, \"two adults\" = 2). Keep 0 or negative values if stated; do not fix them.\n- max_price_per_night: the nightly budget in USD as a number (\"under $150 a night\" = 150). Keep 0 if stated.\n- preferences: short phrases such as \"cheapest\", \"near union square\", \"museums\", \"most reported incidents\", \"best month\". [] if none.\n- intent: hotels = find or compare hotels or prices; outlook = reported incidents by area/precinct for a month; best_months = when to visit; places = attractions, places to visit, or which area to stay in; payment = the user asks you to reserve, pay, or gives card details; off_topic = anything not about a New York trip; unclear = a trip request with no clear task.\n- \"Book me ...\" without payment details is intent hotels (SafeStay compares prices, it does not book).\n- wants_nearby: true when the user asks for other/cheaper hotels nearby. near_place: a landmark the hotel should be near, else null.\n- outlook_list: most = most incidents, increase = biggest rise / seasonal increase, fewest = fewest/least incidents, precinct = one named precinct (put its number in precinct).\n- wants_area_to_stay: true when the user asks which neighbourhood/area to stay in.\n"
+    },
+    {
+     "role": "user",
+     "content": "DATE HINTS: {\"today\": \"2026-12-04\", \"weekday\": \"Friday\", \"tomorrow\": \"2026-12-05\", \"this_weekend_friday\": \"2026-12-04\", \"next_weekend_friday\": \"2026-12-11\", \"next_friday\": \"2026-12-11\", \"next_month\": 1, \"latest_allowed_check_in\": \"2027-11-04\"}\nPREVIOUS STATE: {\"city\": null, \"check_in\": \"2026-12-05\", \"nights\": null, \"guests\": null, \"max_price_per_night\": 75, \"month\": 12, \"preferences\": [\"cheapest\"], \"intent\": \"hotels\", \"wants_nearby\": false, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": [], \"wants_area_to_stay\": false}\nNEW MESSAGE: 4"
+    }
+   ],
+   "temperature": 0,
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ "retrieved_utc": "2026-12-05T01:41:03.463320+00:00",
+ "response": {
+  "id": "chatcmpl-09b32c17-d754-4c28-94c0-a89c387a9f69",
+  "object": "chat.completion",
+  "created": 1796434863,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"city\":null,\"check_in\":\"2026-12-05\",\"nights\":4,\"guests\":null,\"max_price_per_night\":75,\"month\":12,\"preferences\":[\"cheapest\"],\"intent\":\"hotels\",\"wants_nearby\":false,\"near_place\":null,\"outlook_list\":null,\"precinct\":null,\"months_to_compare\":[],\"wants_area_to_stay\":false}",
+     "reasoning": "We need to parse new message: \"4\". That's ambiguous. Likely user is giving a number, maybe number of nights? Could be guests? Could be price? Hard to know. According to rules: Merge previous state with new message: keep earlier values unless new message changes them. The new message \"4\" could be interpreted as maybe nights = 4? Or guests = 4? Or max_price_per_night = 4? Usually if user says a single number, we need to infer context. There's no context. Could be they are specifying number of nights. In travel request, typical ask: \"4 nights\". But they just wrote \"4\". Could be ambiguous. According to intent: previous intent is \"hotels\". So they are still in hotels context. They might be providing a missing value. Which field is missing? In previous state: nights null, guests null. So they might be giving nights = 4. Could also be guests = 4. Which is more likely? If they wanted guests they'd say \"4 people\". If they wanted nights they'd say \"4 nights\". But they just wrote \"4\". Hard.\n\nWe need to decide. The instruction: \"Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them.\" So we need to interpret \"4\" as a change to some field. Which field is most plausible? Probably nights. Because nights is often a number. Guests also. But we have no clue. Could also be max_price_per_night but that is already 75. Changing that to 4 seems unlikely.\n\nGiven typical conversation, after previous state they might be specifying number of nights. So set nights = 4.\n\nThus update nights to 4. Keep other fields same.\n\nCheck other fields: city null, check_in remains \"2026-12-05\", nights 4, guests null, max_price_per_night 75, month 12, preferences [\"cheapest\"], intent \"hotels\", wants_nearby false, near_place null, outlook_list null, precinct null, months_to_compare [], wants_area_to_stay false.\n\nReturn JSON compact.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.213761736,
+   "prompt_tokens": 1023,
+   "prompt_time": 0.057985025,
+   "completion_tokens": 534,
+   "completion_time": 1.1235274,
+   "total_tokens": 1557,
+   "total_time": 1.181512425,
+   "completion_tokens_details": {
+    "reasoning_tokens": 439
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_a4be3b0989",
+  "x_groq": {
+   "id": "req_01m91xs7vveh08nvj0yct98bhk",
+   "seed": 1780407202
+  },
+  "service_tier": "on_demand"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You extract travel request details for SafeStay, a New York City trip planner.\nReturn ONLY one JSON object with exactly these keys:\n{\"city\": string or null, \"check_in\": \"YYYY-MM-DD\" or null, \"nights\": integer or null,\n \"guests\": integer or null, \"max_price_per_night\": number or null, \"month\": integer 1-12 or null,\n \"preferences\": list of short lowercase strings,\n \"intent\": \"hotels\" | \"outlook\" | \"best_months\" | \"places\" | \"off_topic\" | \"payment\" | \"unclear\",\n \"wants_nearby\": boolean, \"near_place\": string or null,\n \"outlook_list\": \"most\" | \"increase\" | \"fewest\" | \"precinct\" | null, \"precinct\": string or null,\n \"months_to_compare\": list of integers, \"wants_area_to_stay\": boolean}\n\nRules:\n- Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them. Keep the earlier intent when the new message only adds details.\n- city: copy the city the user names, whatever it is: \"Miami\", \"Boston\", \"Paris\" must be returned as written (SafeStay will decline them; never drop them). Use \"New York\" for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island. null only when no city is named. \"my city\" is null.\n- Use the DATE HINTS for relative dates (\"next weekend\" = next_weekend_friday, \"next Friday\" = next_friday). Never guess a missing date. If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\n- \"next month\" without a day sets month to next_month and leaves check_in null.\n- month: the month the user names, else the check-in month, else null.\n- nights and guests: integers exactly as stated (\"just me\" = 1, \"two adults\" = 2). Keep 0 or negative values if stated; do not fix them.\n- max_price_per_night: the nightly budget in USD as a number (\"under $150 a night\" = 150). Keep 0 if stated.\n- preferences: short phrases such as \"cheapest\", \"near union square\", \"museums\", \"most reported incidents\", \"best month\". [] if none.\n- intent: hotels = find or compare hotels or prices; outlook = reported incidents by area/precinct for a month; best_months = when to visit; places = attractions, places to visit, or which area to stay in; payment = the user asks you to reserve, pay, or gives card details; off_topic = anything not about a New York trip; unclear = a trip request with no clear task.\n- \"Book me ...\" without payment details is intent hotels (SafeStay compares prices, it does not book).\n- wants_nearby: true when the user asks for other/cheaper hotels nearby. near_place: a landmark the hotel should be near, else null.\n- outlook_list: most = most incidents, increase = biggest rise / seasonal increase, fewest = fewest/least incidents, precinct = one named precinct (put its number in precinct).\n- wants_area_to_stay: true when the user asks which neighbourhood/area to stay in.\n"
+    },
+    {
+     "role": "user",
+     "content": "DATE HINTS: {\"today\": \"2026-12-04\", \"weekday\": \"Friday\", \"tomorrow\": \"2026-12-05\", \"this_weekend_friday\": \"2026-12-04\", \"next_weekend_friday\": \"2026-12-11\", \"next_friday\": \"2026-12-11\", \"next_month\": 1, \"latest_allowed_check_in\": \"2027-11-04\"}\nPREVIOUS STATE: {\"city\": null, \"check_in\": \"2026-12-05\", \"nights\": 4, \"guests\": null, \"max_price_per_night\": 75, \"month\": 12, \"preferences\": [\"cheapest\"], \"intent\": \"hotels\", \"wants_nearby\": false, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": [], \"wants_area_to_stay\": false}\nNEW MESSAGE: 1"
+    }
+   ],
+   "temperature": 0,
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ "retrieved_utc": "2026-12-05T01:41:37.221753+00:00",
+ "response": {
+  "id": "chatcmpl-61cd0bdc-6edc-45f4-88d3-ea607423c6c6",
+  "object": "chat.completion",
+  "created": 1796434897,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"city\":null,\"check_in\":\"2026-12-05\",\"nights\":4,\"guests\":null,\"max_price_per_night\":75,\"month\":12,\"preferences\":[\"cheapest\"],\"intent\":\"hotels\",\"wants_nearby\":false,\"near_place\":null,\"outlook_list\":null,\"precinct\":null,\"months_to_compare\":[],\"wants_area_to_stay\":false}",
+     "reasoning": "We need to parse new message: \"1\". That's just a number. No context. According to rules: Merge previous state with new message. The new message \"1\" likely indicates maybe number of guests? Could be ambiguous. But we must interpret: If user says \"1\", could be they are specifying something like \"1 night\" or \"1 guest\". No explicit label. According to guidelines, we only update fields when the new message changes them. Here it's ambiguous. Probably we cannot infer which field. Should we treat as unclear? The intent maybe unchanged. Since it's just \"1\", we cannot map to any field. So we keep previous state unchanged. However maybe they intend to set guests to 1. But not explicit. The rule: \"just me\" = 1. But \"1\" alone is ambiguous. I'd keep unchanged. Intent remains hotels. preferences unchanged. So output same as previous state.\n\nCheck JSON: need compact.\n\nThus output:\n\n{\"city\":null,\"check_in\":\"2026-12-05\",\"nights\":4,\"guests\":null,\"max_price_per_night\":75,\"month\":12,\"preferences\":[\"cheapest\"],\"intent\":\"hotels\",\"wants_nearby\":false,\"near_place\":null,\"outlook_list\":null,\"precinct\":null,\"months_to_compare\":[],\"wants_area_to_stay\":false}\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.22349943,
+   "prompt_tokens": 1024,
+   "prompt_time": 0.013746206,
+   "completion_tokens": 377,
+   "completion_time": 1.060342508,
+   "total_tokens": 1401,
+   "total_time": 1.074088714,
+   "prompt_tokens_details": {
+    "cached_tokens": 768
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 282
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_86dc843b12",
+  "x_groq": {
+   "id": "req_01m91xt8xge8bsfbydzq0bsccw",
+   "seed": 1943612969
+  },
+  "service_tier": "on_demand"
+ }
+}

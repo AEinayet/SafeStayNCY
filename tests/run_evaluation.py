@@ -148,6 +148,7 @@ def main():
                    "api_calls_live": api.get("api_live", 0), "api_calls_cached": api.get("api_cache", 0),
                    "llm_cached_replies": api.get("llm_cache", 0),
                    "fallback_used": r.get("fallback_used", False),
+                   "fallback_reason": " | ".join(r.get("fallback_reasons") or []),
                    "failure_cause": cause(exp["action"], r, wrong),
                    "expected_fields": json.dumps(exp["fields"]), "actual_fields": json.dumps(act),
                    "reply": r["text"]}

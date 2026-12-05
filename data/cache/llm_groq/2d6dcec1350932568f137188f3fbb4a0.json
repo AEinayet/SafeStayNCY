@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: 3 nights, 2 people, $180 max per night.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-05-20\", \"nights\": 3, \"guests\": 2, \"max_price_per_night\": 180, \"month\": 5, \"preferences\": []}\nNOTES: [\"No SafeStay hotels match these dates and budget. Try a higher nightly budget or different dates.\", \"The five precincts used for 'outside the top five' are a placeholder until Member 1's incident results are connected.\"]\nEVIDENCE: [{\"role\": \"search summary\", \"hotels_within_budget\": 0, \"budget_per_night\": 180, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"1 min\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:36:57.705443+00:00",
+ "response": {
+  "id": "chatcmpl-21fb9b73-a1a8-4d40-b553-a7ffa72563bf",
+  "object": "chat.completion",
+  "created": 1796438217,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "No hotels were found for 3 nights, 2 guests, at $180 per night. Try increasing the nightly budget or adjusting the dates to see more options.",
+     "reasoning": "We need to produce short helpful answer using only evidence JSON. Evidence says hotels_within_budget: 0. So no matches. Must say that plainly and suggest one change (higher budget). Must be <=120 words. No tables. Use \"reported incidents\" phrase? Not needed. Just say no matches. Provide suggestion."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.221543827,
+   "prompt_tokens": 431,
+   "prompt_time": 0.018774881,
+   "completion_tokens": 109,
+   "completion_time": 0.227822534,
+   "total_tokens": 540,
+   "total_time": 0.246597415,
+   "completion_tokens_details": {
+    "reasoning_tokens": 66
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_69334c0be3",
+  "x_groq": {
+   "id": "req_01m920zma7e859ndyed2r5btww",
+   "seed": 2080699421
+  },
+  "service_tier": "on_demand"
+ }
+}

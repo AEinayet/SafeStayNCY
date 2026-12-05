@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Cheapest hotel in New York for three nights from March 15, 2027, two adults, under $250 a night.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-03-15\", \"nights\": 3, \"guests\": 2, \"max_price_per_night\": 250, \"month\": 3, \"preferences\": [\"cheapest\"]}\nNOTES: [\"The five precincts used for 'outside the top five' are a placeholder until Member 1's incident results are connected.\"]\nEVIDENCE: [{\"role\": \"cheapest within budget\", \"name\": \"Central Park West Hostel\", \"area_id\": \"24\", \"neighbourhood\": \"Precinct 24\", \"nightly_price\": 83.0, \"stay_total\": 249.0, \"cheapest_provider\": \"Official Site\", \"prices_by_site\": \"Official Site: 83; Agoda.com: 114; Trip.com: 114; Vio.com: 117\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"1 d 1 h\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"Central Park West Hostel\", \"area_id\": \"24\", \"neighbourhood\": \"Precinct 24\", \"nightly_price\": 83.0, \"stay_total\": 249.0, \"cheapest_provider\": \"Official Site\", \"prices_by_site\": \"Official Site: 83; Agoda.com: 114; Trip.com: 114; Vio.com: 117\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"1 d 1 h\"}, {\"role\": \"search summary\", \"hotels_within_budget\": 137, \"budget_per_night\": 250, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"1 d 2 h\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T01:30:39.710710+00:00",
+ "response": {
+  "id": "chatcmpl-5a387a18-35f3-4cbb-9756-a07930f6cec3",
+  "object": "chat.completion",
+  "created": 1796434239,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**Central Park West Hostel** – Precinct 24  \n- Nightly price: $83.0 USD (Official Site)  \n- Total for 3 nights: $249.0 USD  \n- Check‑in: 2027‑03‑15, check‑out: 2027‑03‑18  \n- Guests: 2  \n\nThis is the cheapest hotel that meets your criteria (under $250 per night).",
+     "reasoning": "We need to answer with short helpful answer, at most 120 words, using only evidence JSON. Provide cheapest hotel info. Evidence shows Central Park West Hostel, nightly_price 83.0, stay_total 249.0, check-in/out dates match. Provide that it's the cheapest within budget. Also mention number of hotels within budget? Could include but not required. Must copy numbers exactly as appear. So nightly_price 83.0, stay_total 249.0, nights 3, guests 2. Provide recommendation. No tables. Use plain text or short list. Ensure not to mention JSON. Also mention \"reported incidents\"? Not needed. Just give answer. Ensure under 120 words."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.138443197,
+   "prompt_tokens": 752,
+   "prompt_time": 0.030947194,
+   "completion_tokens": 244,
+   "completion_time": 0.506521251,
+   "total_tokens": 996,
+   "total_time": 0.537468445,
+   "completion_tokens_details": {
+    "reasoning_tokens": 143
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_4200b3f836",
+  "x_groq": {
+   "id": "req_01m91x67e0emfvcmcb6dvfpx62",
+   "seed": 766094847
+  },
+  "service_tier": "on_demand"
+ }
+}

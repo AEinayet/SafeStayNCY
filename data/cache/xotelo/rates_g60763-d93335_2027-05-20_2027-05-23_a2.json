@@ -1,0 +1,34 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d93335",
+  "chk_in": "2027-05-20",
+  "chk_out": "2027-05-23",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d93335&chk_in=2027-05-20&chk_out=2027-05-23&adults=2",
+ "retrieved_utc": "2026-12-05T02:35:41.640763+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2027-05-20",
+   "chk_out": "2027-05-23",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "TravelClickCPA",
+     "name": "Official Hotel",
+     "rate": 566,
+     "tax": null
+    },
+    {
+     "code": "Vio",
+     "name": "Vio.com",
+     "rate": 467,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796438138723
+ }
+}

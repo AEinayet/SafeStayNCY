@@ -1,0 +1,78 @@
+{
+ "service": "llm_openrouter",
+ "request": {
+  "method": "POST",
+  "url": "https://openrouter.ai/api/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Reply with exactly one word."
+    },
+    {
+     "role": "user",
+     "content": "Say OK."
+    }
+   ],
+   "temperature": 0,
+   "max_tokens": 300
+  }
+ },
+ "retrieved_utc": "2026-12-05T01:25:52.872464+00:00",
+ "response": {
+  "id": "gen-1796433951-lpp9JHipdu5HFLxuimCz",
+  "object": "chat.completion",
+  "created": 1796433951,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "OK",
+     "refusal": null,
+     "reasoning": "The user wants me to reply with exactly one word: \"OK\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The user wants me to reply with exactly one word: \"OK\".",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25,
+   "completion_tokens": 17,
+   "total_tokens": 42,
+   "cost": 0,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 14,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

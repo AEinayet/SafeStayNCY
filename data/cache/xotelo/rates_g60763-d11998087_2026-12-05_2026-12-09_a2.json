@@ -1,0 +1,40 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d11998087",
+  "chk_in": "2026-12-05",
+  "chk_out": "2026-12-09",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d11998087&chk_in=2026-12-05&chk_out=2026-12-09&adults=2",
+ "retrieved_utc": "2026-12-05T01:41:54.628270+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2026-12-05",
+   "chk_out": "2026-12-09",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "BookingCom",
+     "name": "Booking.com",
+     "rate": 656,
+     "tax": null
+    },
+    {
+     "code": "Agoda",
+     "name": "Agoda.com",
+     "rate": 656,
+     "tax": null
+    },
+    {
+     "code": "HiltonImages",
+     "name": "Embassy",
+     "rate": 659,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796434911827
+ }
+}

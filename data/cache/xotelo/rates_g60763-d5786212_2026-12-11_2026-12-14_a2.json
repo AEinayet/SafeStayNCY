@@ -1,0 +1,46 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d5786212",
+  "chk_in": "2026-12-11",
+  "chk_out": "2026-12-14",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d5786212&chk_in=2026-12-11&chk_out=2026-12-14&adults=2",
+ "retrieved_utc": "2026-12-05T02:26:51.741676+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2026-12-11",
+   "chk_out": "2026-12-14",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "BookingCom",
+     "name": "Booking.com",
+     "rate": 538,
+     "tax": null
+    },
+    {
+     "code": "Agoda",
+     "name": "Agoda.com",
+     "rate": 538,
+     "tax": null
+    },
+    {
+     "code": "Vio",
+     "name": "Vio.com",
+     "rate": 457,
+     "tax": null
+    },
+    {
+     "code": "HiltonImages",
+     "name": "Hilton Garden Inn",
+     "rate": 538,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796437608848
+ }
+}

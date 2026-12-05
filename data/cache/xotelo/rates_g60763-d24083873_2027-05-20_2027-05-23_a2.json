@@ -1,0 +1,40 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d24083873",
+  "chk_in": "2027-05-20",
+  "chk_out": "2027-05-23",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d24083873&chk_in=2027-05-20&chk_out=2027-05-23&adults=2",
+ "retrieved_utc": "2026-12-05T02:36:47.088747+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2027-05-20",
+   "chk_out": "2027-05-23",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "BookingCom",
+     "name": "Booking.com",
+     "rate": 459,
+     "tax": null
+    },
+    {
+     "code": "Agoda",
+     "name": "Agoda.com",
+     "rate": 462,
+     "tax": null
+    },
+    {
+     "code": "CtripTA",
+     "name": "Trip.com",
+     "rate": 486,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796438204194
+ }
+}

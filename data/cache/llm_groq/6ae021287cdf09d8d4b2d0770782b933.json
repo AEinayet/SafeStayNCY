@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Reply with one word."
+    },
+    {
+     "role": "user",
+     "content": "Say OK 1796438844.5852196"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-05T02:47:25.258061+00:00",
+ "response": {
+  "id": "chatcmpl-11cb4931-1d3e-4eef-a1d6-7f6c8b565f1d",
+  "object": "chat.completion",
+  "created": 1796438845,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "OK",
+     "reasoning": "The user says: \"Say OK 1796438844.5852196\". The developer says: \"Reply with one word.\" So we must obey developer instruction: reply with one word. The user request is to say \"OK 1796438844.5852196\". That's multiple words/numbers. But developer says reply with one word. There's a conflict: user wants a specific phrase, developer wants one word. According to hierarchy, developer instructions override user instructions. So we must comply with developer: reply with one word. The content of that word? Probably \"OK\". That's one word. That satisfies developer. Should we include the number? No, that would be more than one word. So answer \"OK\"."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.230109458,
+   "prompt_tokens": 90,
+   "prompt_time": 0.003553648,
+   "completion_tokens": 158,
+   "completion_time": 0.328416926,
+   "total_tokens": 248,
+   "total_time": 0.331970574,
+   "completion_tokens_details": {
+    "reasoning_tokens": 148
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c3da0d4bb9",
+  "x_groq": {
+   "id": "req_01m921js2ceh1b9qfzy5pjg63z",
+   "seed": 1451377529
+  },
+  "service_tier": "on_demand"
+ }
+}

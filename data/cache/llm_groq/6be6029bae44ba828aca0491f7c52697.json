@@ -1,0 +1,63 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You extract travel request details for SafeStay, a New York City trip planner.\nReturn ONLY one JSON object with exactly these keys:\n{\"city\": string or null, \"check_in\": \"YYYY-MM-DD\" or null, \"nights\": integer or null,\n \"guests\": integer or null, \"max_price_per_night\": number or null, \"month\": integer 1-12 or null,\n \"preferences\": list of short lowercase strings,\n \"intent\": \"hotels\" | \"outlook\" | \"best_months\" | \"places\" | \"off_topic\" | \"payment\" | \"unclear\",\n \"wants_nearby\": boolean, \"near_place\": string or null,\n \"outlook_list\": \"most\" | \"increase\" | \"fewest\" | \"precinct\" | null, \"precinct\": string or null,\n \"months_to_compare\": list of integers, \"wants_area_to_stay\": boolean}\n\nRules:\n- Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them. Keep the earlier intent when the new message only adds details.\n- city: copy the city the user names, whatever it is: \"Miami\", \"Boston\", \"Paris\" must be returned as written (SafeStay will decline them; never drop them). Use \"New York\" for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island. null only when no city is named. \"my city\" is null.\n- Use the DATE HINTS for relative dates (\"next weekend\" = next_weekend_friday, \"next Friday\" = next_friday). Never guess a missing date. If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\n- \"next month\" without a day sets month to next_month and leaves check_in null.\n- month: the month the user names, else the check-in month, else null.\n- nights and guests: integers exactly as stated (\"just me\" = 1, \"two adults\" = 2). Keep 0 or negative values if stated; do not fix them.\n- max_price_per_night: the nightly budget in USD as a number (\"under $150 a night\" = 150). Keep 0 if stated.\n- preferences: short phrases such as \"cheapest\", \"near union square\", \"museums\", \"most reported incidents\", \"best month\". [] if none.\n- intent: hotels = find or compare hotels or prices; outlook = reported incidents by area/precinct for a month; best_months = when to visit; places = attractions, places to visit, or which area to stay in; payment = the user asks you to reserve, pay, or gives card details; off_topic = anything not about a New York trip; unclear = a trip request with no clear task.\n- \"Book me ...\" without payment details is intent hotels (SafeStay compares prices, it does not book).\n- wants_nearby: true when the user asks for other/cheaper hotels nearby. near_place: a landmark the hotel should be near, else null.\n- outlook_list: most = most incidents, increase = biggest rise / seasonal increase, fewest = fewest/least incidents, precinct = one named precinct (put its number in precinct).\n- wants_area_to_stay: true when the user asks which neighbourhood/area to stay in.\n"
+    },
+    {
+     "role": "user",
+     "content": "DATE HINTS: {\"today\": \"2026-12-04\", \"weekday\": \"Friday\", \"tomorrow\": \"2026-12-05\", \"this_weekend_friday\": \"2026-12-04\", \"next_weekend_friday\": \"2026-12-11\", \"next_friday\": \"2026-12-11\", \"next_month\": 1, \"latest_allowed_check_in\": \"2027-11-04\"}\nPREVIOUS STATE: {\"city\": null, \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": [], \"intent\": null, \"wants_nearby\": null, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": null, \"wants_area_to_stay\": null}\nNEW MESSAGE: what's the cheapest hotel"
+    }
+   ],
+   "temperature": 0,
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ "retrieved_utc": "2026-12-05T01:40:33.434218+00:00",
+ "response": {
+  "id": "chatcmpl-0f04c444-7ab9-4319-b0ad-5ee1e175f312",
+  "object": "chat.completion",
+  "created": 1796434833,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"city\":null,\"check_in\":null,\"nights\":null,\"guests\":null,\"max_price_per_night\":null,\"month\":null,\"preferences\":[\"cheapest\"],\"intent\":\"hotels\",\"wants_nearby\":false,\"near_place\":null,\"outlook_list\":null,\"precinct\":null,\"months_to_compare\":null,\"wants_area_to_stay\":false}",
+     "reasoning": "We need to parse new message: \"what's the cheapest hotel\". No city mentioned, but default city? The user didn't specify city. According to rules, city stays null unless named. So city remains null.\n\nCheck_in none, nights none, guests none, max_price none, month none.\n\nPreferences: \"cheapest\" is a preference. So preferences list should include \"cheapest\". Lowercase.\n\nIntent: The user asks for cheapest hotel. That's hotels intent (find or compare hotels). So intent = \"hotels\".\n\nwants_nearby: Not explicitly asking for nearby, just cheapest hotel. So false? The rule: wants_nearby true when user asks for other/cheaper hotels nearby. Not the case. So false.\n\nnear_place: null.\n\noutlook_list: null.\n\nprecinct: null.\n\nmonths_to_compare: null.\n\nwants_area_to_stay: false (not asking area).\n\nWe need to keep previous values unless changed. All previous null remain null. For wants_nearby previously null, now set false? The rule: boolean, so we should set false. Similarly wants_area_to_stay false.\n\nmonths_to_compare expects list of integers, but null is allowed? In schema it's list of integers, but previous state had null. We can keep null.\n\nThus final JSON:\n\n{\n\"city\":null,\n\"check_in\":null,\n\"nights\":null,\n\"guests\":null,\n\"max_price_per_night\":null,\n\"month\":null,\n\"preferences\":[\"cheapest\"],\n\"intent\":\"hotels\",\n\"wants_nearby\":false,\n\"near_place\":null,\n\"outlook_list\":null,\n\"precinct\":null,\n\"months_to_compare\":null,\n\"wants_area_to_stay\":false\n}\n\nMake compact."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.192799316,
+   "prompt_tokens": 1013,
+   "prompt_time": 0.042601665,
+   "completion_tokens": 459,
+   "completion_time": 0.950880018,
+   "total_tokens": 1472,
+   "total_time": 0.993481683,
+   "completion_tokens_details": {
+    "reasoning_tokens": 368
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_05e76be18c",
+  "x_groq": {
+   "id": "req_01m91xrap1er8b2t3k632w64ae",
+   "seed": 1630285834
+  },
+  "service_tier": "on_demand"
+ }
+}

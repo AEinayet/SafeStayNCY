@@ -1,0 +1,50 @@
+{
+ "service": "llm_gemini",
+ "request": {
+  "method": "POST",
+  "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "params": null,
+  "body": {
+   "model": "gemini-3.5-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Reply with exactly one word."
+    },
+    {
+     "role": "user",
+     "content": "Say OK."
+    }
+   ],
+   "temperature": 0,
+   "max_tokens": 200
+  }
+ },
+ "retrieved_utc": "2026-12-05T01:26:15.748766+00:00",
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "OK",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqoECqcEAVjVB3v3c7kDbBcNZBRAOXoMYR94AEG3vR7JcCy+e5TtWtcwVOypNMgp8TkM8JHeTSGaQZms6CbmeBJcFQ7ww09JCQC9WNXMOL9ZpkGUTk9Vehni2vqdwQx+tgzXfRY6HICGxM3r1g+NzM4ucgYvMOQxSSoou8lNsBKMNvtsrqPqJCNthdz54+2WN6yLU2kVW758tuVP5wCAJpZCXjYhz3hxlB0Q+a2Lkueol5OXkVe6NsxF1apYidxeYngxREv6Lf6AtW206/CQv+6dvqDAQ2YidWZDIKCw41AuHs0Z69545NRgpw2LOwyBZWt1VPYw8LnbHiBC1w2vxz4CF9vcP3OqxobJymMAxXZ5apr5z48FboJelgku8iqgztY+2YBOkTclosTRIa2lCqO6yT/bDX11B2ngXkGKVxcHO5BNfypqT4wBE3UKMRgYQph2wnv0kfbQ6LAVl9g7ttoPembGnE+yYO4qdS4bjsEFtWz1tU6LCD1sHLXpRXYhY2ObMdnj0+3WhNiCCLkkJ9A8i6BbBkF4Mstto3Jcqio9HfVHdGOnGtwnSkaCSWwSE5GdQlunTp2RartjNM21Yk86iK8BRDvillyd8MEFDhKHcfjwAYRVTm/2PbNNmc/+HYznTn4V0Z7z5Y19bppLI7m7jiOvV6L5z5c6hUttrl+4C6SWksURXMGzVqjVNHkWg+cUhH/74+kZp1z99S5jEF0lJWOmksYiupFoOYU="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796433975,
+  "id": "NmgTa7aoL8HQz7IPp-2smQ8",
+  "model": "gemini-3.5-flash",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 1,
+   "prompt_tokens": 11,
+   "total_tokens": 122
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d27416412",
+  "chk_in": "2027-02-03",
+  "chk_out": "2027-02-05",
+  "adults": 1
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d27416412&chk_in=2027-02-03&chk_out=2027-02-05&adults=1",
+ "retrieved_utc": "2026-12-05T02:34:46.779683+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2027-02-03",
+   "chk_out": "2027-02-05",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "Cloudbeds",
+     "name": "Official Hotel Site",
+     "rate": 130,
+     "tax": null
+    },
+    {
+     "code": "BookingCom",
+     "name": "Booking.com",
+     "rate": 124,
+     "tax": null
+    },
+    {
+     "code": "Agoda",
+     "name": "Agoda.com",
+     "rate": 107,
+     "tax": null
+    },
+    {
+     "code": "CtripTA",
+     "name": "Trip.com",
+     "rate": 111,
+     "tax": null
+    },
+    {
+     "code": "Vio",
+     "name": "Vio.com",
+     "rate": 106,
+     "tax": null
+    },
+    {
+     "code": "Klook",
+     "name": "KLOOK",
+     "rate": 131,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796438083852
+ }
+}

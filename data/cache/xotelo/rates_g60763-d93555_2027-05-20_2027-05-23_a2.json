@@ -1,0 +1,28 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d93555",
+  "chk_in": "2027-05-20",
+  "chk_out": "2027-05-23",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d93555&chk_in=2027-05-20&chk_out=2027-05-23&adults=2",
+ "retrieved_utc": "2026-12-05T02:38:30.159732+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2027-05-20",
+   "chk_out": "2027-05-23",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "Marriott1",
+     "name": "Sheraton.com",
+     "rate": 465,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796438309569
+ }
+}
