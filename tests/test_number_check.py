@@ -59,3 +59,16 @@ def test_checked_generate_retries_then_fails_closed():
     assert out["ok"] and out["attempts"] == 2
     out = nc.checked_generate(lambda fb: "Precinct 14 had 999.", ROWS, FACTS, max_attempts=2)
     assert not out["ok"] and out["text"] is None
+
+
+def test_same_name_in_two_rows_uses_either_row():
+    rows = [{"name": "Le Carrousel", "lat": 40.75},
+            {"name": "Le Carrousel", "cheapest_hotel_nightly": 139.0, "area_avg_incidents": 1289.7}]
+    res = nc.check("Le Carrousel has a hotel from $139.0 a night and 1289.7 reported incidents.", rows)
+    assert res["ok"], res
+
+
+def test_zero_count_next_to_a_hotel_is_not_misattributed():
+    rows = [{"hotel_name": "West Side YMCA", "nightly_price": 120.0}, {"cheaper_nearby_count": 0}]
+    res = nc.check("West Side YMCA costs $120 a night. There are 0 cheaper hotels within 2 km of West Side YMCA.", rows)
+    assert res["ok"], res

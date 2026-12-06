@@ -197,7 +197,7 @@ def check(text, rows, facts=None, id_key="area_id",
     rows = list(rows or [])
     row_vals, row_dates = evidence_values(rows)
     fact_vals, fact_dates = evidence_values(facts or {})
-    allowed_struct = {float(i) for i in range(1, max(len(rows), 10) + 1)}
+    allowed_struct = {float(i) for i in range(0, max(len(rows), 10) + 1)}   # counts incl. "0 hotels"
     allowed_struct |= {float(x) for x in (structural or [])}
     all_vals = row_vals | fact_vals
     all_dates = row_dates | fact_dates
@@ -224,7 +224,15 @@ def check(text, rows, facts=None, id_key="area_id",
                         mentions.append((m.start(), m.group(0), vals))
             if not mentions:
                 continue
-            mentions.sort(key=lambda t: t[0])
+            # Rows sharing a name (e.g. the same place in two tables) count as
+            # one entity: a number may match any of their values.
+            merged = {}
+            for start, label, vals in mentions:
+                key = (start, label.lower())
+                merged[key] = merged.get(key, set()) | vals
+            mentions = sorted(((k[0], label, merged[k]) for k, label in
+                               {(m[0], m[1].lower()): m[1] for m in mentions}.items()),
+                              key=lambda t: t[0])
             for n in extract_numbers(sent):
                 before = [m for m in mentions if m[0] < n["start"]]
                 owner = before[-1] if before else mentions[0]

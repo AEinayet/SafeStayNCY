@@ -476,7 +476,7 @@ def run_places(f, hints, allow_live):
     tables = _tables(res)
     evidence = []
     for name, rows in tables.items():
-        if len(rows) <= 10:
+        if len(rows) <= 10 and not name.startswith("map_points"):   # map rows repeat the top 10
             evidence += rows
     pts = res.get("map_points") if isinstance(res, dict) else None
     return (evidence, tables, _sources(res, ["OpenStreetMap contributors via Overpass API"]),
