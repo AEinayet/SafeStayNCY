@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: How many incidents are reported in Precinct 14 in October?\nREQUEST DETAILS: {\"city\": null, \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": 10, \"preferences\": [\"precinct 14\"]}\nNOTES: [\"Counts are reported incidents (NYPD complaints 2022-2024), not a measure of personal risk or a guarantee of safety.\"]\nEVIDENCE: [{\"area_id\": \"75\", \"neighbourhood\": \"Precinct 75\", \"avg_incidents\": 1508.67, \"avg_persons_incidents\": 610.0, \"avg_property_incidents\": 595.0, \"avg_other_incidents\": 303.67, \"baseline_avg_incidents\": 1439.67, \"city_share_pct\": 3.1, \"seasonal_ratio\": 1.05, \"month\": 10, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"most_incidents\", \"rank\": 1}, {\"area_id\": \"40\", \"neighbourhood\": \"Precinct 40\", \"avg_incidents\": 1263.67, \"avg_persons_incidents\": 481.67, \"avg_property_incidents\": 501.67, \"avg_other_incidents\": 280.33, \"baseline_avg_incidents\": 1139.89, \"city_share_pct\": 2.59, \"seasonal_ratio\": 1.11, \"month\": 10, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"most_incidents\", \"rank\": 2}, {\"area_id\": \"14\", \"neighbourhood\": \"Precinct 14\", \"avg_incidents\": 1245.33, \"avg_persons_incidents\": 338.33, \"avg_property_incidents\": 726.0, \"avg_other_incidents\": 181.0, \"baseline_avg_incidents\": 1198.86, \"city_share_pct\": 2.56, \"seasonal_ratio\": 1.04, \"month\": 10, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"most_incidents\", \"rank\": 3}, {\"area_id\": \"44\", \"neighbourhood\": \"Precinct 44\", \"avg_incidents\": 1183.67, \"avg_persons_incidents\": 481.33, \"avg_property_incidents\": 486.33, \"avg_other_incidents\": 216.0, \"baseline_avg_incidents\": 1127.53, \"city_share_pct\": 2.43, \"seasonal_ratio\": 1.05, \"month\": 10, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"most_incidents\", \"rank\": 4}, {\"area_id\": \"43\", \"neighbourhood\": \"Precinct 43\", \"avg_incidents\": 1093.33, \"avg_persons_incidents\": 431.33, \"avg_property_incidents\": 452.33, \"avg_other_incidents\": 209.67, \"baseline_avg_incidents\": 1057.81, \"city_share_pct\": 2.24, \"seasonal_ratio\": 1.03, \"month\": 10, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"most_incidents\", \"rank\": 5}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:35:38.807536+00:00",
+ "response": {
+  "id": "chatcmpl-65020d80-7a93-45ac-a4fa-725d3edd9923",
+  "object": "chat.completion",
+  "created": 1796531738,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Precinct 14 had 1245.33 reported incidents in October.",
+     "reasoning": "We need to answer: \"How many incidents are reported in Precinct 14 in October?\" Use evidence. The evidence entry for Precinct 14 includes avg_incidents: 1245.33. So we should say reported incidents: 1245.33. Must copy number exactly. Provide short answer <=120 words. No tables. Use plain text. Should say \"Precinct 14 had 1245.33 reported incidents in October.\" Also note we must say \"reported incidents\". No extra."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.115536222,
+   "prompt_tokens": 1123,
+   "prompt_time": 0.080817218,
+   "completion_tokens": 129,
+   "completion_time": 0.267571069,
+   "total_tokens": 1252,
+   "total_time": 0.348388287,
+   "completion_tokens_details": {
+    "reasoning_tokens": 104
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_8655ddce88",
+  "x_groq": {
+   "id": "req_01m94t5n6ve7188fsn49hetmch",
+   "seed": 281260437
+  },
+  "service_tier": "on_demand"
+ }
+}

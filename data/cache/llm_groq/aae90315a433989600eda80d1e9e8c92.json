@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Is May or October better to visit New York?\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": [\"compare may and october\"]}\nNOTES: []\nEVIDENCE: [{\"month\": 5, \"avg_temperature_f\": 60.354193548387, \"temperature_days\": 155, \"avg_incidents\": 48386.333333333336, \"distance_from_70_f\": 9.645806451613, \"temperature_penalty\": 0.278006421966, \"incident_penalty\": 0.911957849725, \"combined_score\": 0.594982135846, \"rank\": 6, \"month_name\": \"May\", \"recommended\": false}, {\"month\": 10, \"avg_temperature_f\": 59.811612903226, \"temperature_days\": 155, \"avg_incidents\": 48711.0, \"distance_from_70_f\": 10.188387096774, \"temperature_penalty\": 0.294402517317, \"incident_penalty\": 0.949144777031, \"combined_score\": 0.621773647174, \"rank\": 9, \"month_name\": \"October\", \"recommended\": false}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:29:00.722710+00:00",
+ "response": {
+  "id": "chatcmpl-950b332b-166c-4416-9216-065ad9e0d2b2",
+  "object": "chat.completion",
+  "created": 1796531340,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "May ( month 5 ) has an average temperature of 60.354193548387 °F and 48386.333333333336 reported incidents. Its combined score is 0.594982135846.  \n\nOctober ( month 10 ) averages 59.811612903226 °F with 48711.0 reported incidents and a combined score of 0.621773647174.  \n\nOctober scores higher on the combined metric, while May is a touch warmer and has slightly fewer reported incidents. Neither month is marked as recommended, so choose based on whether you prefer a marginally warmer May or the higher overall score in October.",
+     "reasoning": "We need to answer: Is May or October better to visit New York? Use evidence JSON. Provide short helpful answer <=120 words. Must copy numbers exactly. Compare May and October based on combined_score, avg_temperature_f, avg_incidents, etc. Use \"reported incidents\". Not say dangerous or safe. Provide recommendation? Both not recommended. Provide comparison.\n\nWe must not calculate new numbers, but can state which has higher combined_score etc. We can say October has combined_score 0.621773647174 vs May 0.594982135846. Temperature: May avg 60.354193548387°F, October avg 59.811612903226°F. Reported incidents: May avg 48386.333333333336, October avg 48711.0. So May slightly warmer, slightly fewer incidents. Combined score higher for October, but both not recommended. Provide suggestion.\n\nWord count <120. Let's craft."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.032733311,
+   "prompt_tokens": 542,
+   "prompt_time": 0.032292824,
+   "completion_tokens": 336,
+   "completion_time": 0.701986136,
+   "total_tokens": 878,
+   "total_time": 0.73427896,
+   "completion_tokens_details": {
+    "reasoning_tokens": 192
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_60e4b492db",
+  "x_groq": {
+   "id": "req_01m94ssg1qe9qsgasrp3faz6sg",
+   "seed": 1413570337
+  },
+  "service_tier": "on_demand"
+ }
+}

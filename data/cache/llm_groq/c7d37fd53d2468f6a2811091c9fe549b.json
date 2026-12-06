@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Which precincts had the fewest reported incidents in October?\nREQUEST DETAILS: {\"city\": null, \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": 10, \"preferences\": [\"fewest reported incidents\"]}\nNOTES: [\"Counts are reported incidents (NYPD complaints 2022-2024), not a measure of personal risk or a guarantee of safety.\"]\nEVIDENCE: [{\"area_id\": \"116\", \"neighbourhood\": \"Precinct 116\", \"avg_incidents\": 5.0, \"avg_persons_incidents\": 1.67, \"avg_property_incidents\": 3.0, \"avg_other_incidents\": 0.33, \"baseline_avg_incidents\": 9.0, \"city_share_pct\": 0.01, \"seasonal_ratio\": 0.56, \"month\": 10, \"higher_than_usual\": false, \"years_with_incidents\": 2, \"months_with_incidents\": 23, \"known_precinct_change\": true, \"list_key\": \"fewest_incidents\", \"rank\": 1}, {\"area_id\": \"22\", \"neighbourhood\": \"Precinct 22\", \"avg_incidents\": 27.67, \"avg_persons_incidents\": 14.33, \"avg_property_incidents\": 8.67, \"avg_other_incidents\": 4.67, \"baseline_avg_incidents\": 26.94, \"city_share_pct\": 0.06, \"seasonal_ratio\": 1.03, \"month\": 10, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"fewest_incidents\", \"rank\": 2}, {\"area_id\": \"100\", \"neighbourhood\": \"Precinct 100\", \"avg_incidents\": 227.33, \"avg_persons_incidents\": 85.67, \"avg_property_incidents\": 106.0, \"avg_other_incidents\": 35.67, \"baseline_avg_incidents\": 234.75, \"city_share_pct\": 0.47, \"seasonal_ratio\": 0.97, \"month\": 10, \"higher_than_usual\": false, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"fewest_incidents\", \"rank\": 3}, {\"area_id\": \"76\", \"neighbourhood\": \"Precinct 76\", \"avg_incidents\": 236.33, \"avg_persons_incidents\": 61.67, \"avg_property_incidents\": 112.0, \"avg_other_incidents\": 62.67, \"baseline_avg_incidents\": 226.06, \"city_share_pct\": 0.49, \"seasonal_ratio\": 1.05, \"month\": 10, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"fewest_incidents\", \"rank\": 4}, {\"area_id\": \"123\", \"neighbourhood\": \"Precinct 123\", \"avg_incidents\": 259.33, \"avg_persons_incidents\": 86.67, \"avg_property_incidents\": 117.33, \"avg_other_incidents\": 55.33, \"baseline_avg_incidents\": 237.72, \"city_share_pct\": 0.53, \"seasonal_ratio\": 1.09, \"month\": 10, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"fewest_incidents\", \"rank\": 5}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:31:48.674489+00:00",
+ "response": {
+  "id": "chatcmpl-c76d0b94-8f5d-4de0-ac98-e4894026c0a3",
+  "object": "chat.completion",
+  "created": 1796531508,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "- Precinct 116 – avg incidents 5.0  \n- Precinct 22 – avg incidents 27.67  \n- Precinct 100 – avg incidents 227.33  \n- Precinct 76 – avg incidents 236.33  \n- Precinct 123 – avg incidents 259.33  \n\nThese are the precincts with the fewest reported incidents for October, ordered from lowest to highest average incident count.",
+     "reasoning": "We need to answer: Which precincts had the fewest reported incidents in October? Use evidence. Provide short helpful answer, at most 120 words. List precincts with fewest incidents, include numbers. Evidence includes rank 1 to 5. So we list precinct 116 (avg_incidents 5.0), precinct 22 (27.67), precinct 100 (227.33), precinct 76 (236.33), precinct 123 (259.33). Probably just list them in order. Must copy numbers exactly. Use digits. No tables. Provide plain text or short list. Ensure not exceed 120 words. Let's craft.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.084016622,
+   "prompt_tokens": 1097,
+   "prompt_time": 0.116478844,
+   "completion_tokens": 241,
+   "completion_time": 0.495791451,
+   "total_tokens": 1338,
+   "total_time": 0.612270295,
+   "completion_tokens_details": {
+    "reasoning_tokens": 134
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_9241e9962b",
+  "x_groq": {
+   "id": "req_01m94sym8be74ba0dw979vba58",
+   "seed": 955702155
+  },
+  "service_tier": "on_demand"
+ }
+}

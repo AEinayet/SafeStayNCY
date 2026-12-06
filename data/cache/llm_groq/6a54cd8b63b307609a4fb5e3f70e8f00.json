@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: From July 10, 2027 for 4 nights, 2 adults.\nREQUEST DETAILS: {\"city\": null, \"check_in\": \"2027-07-10\", \"nights\": 4, \"guests\": 2, \"max_price_per_night\": 200, \"month\": 7, \"preferences\": [\"museums\", \"under $200 a night\"]}\nNOTES: []\nEVIDENCE: [{\"rank\": 1, \"name\": \"Le Carrousel\", \"category\": \"attraction\", \"area_id\": \"14\", \"neighbourhood\": \"Precinct 14\", \"has_wiki\": true, \"hotels_within_1km\": 276, \"affordable_within_1km\": 0, \"cheapest_hotel_name\": \"\", \"cheapest_hotel_nightly\": \"\", \"cheapest_hotel_provider\": \"\", \"area_avg_incidents\": 1289.7, \"score_wiki\": 1.0, \"score_hotels\": 1.0, \"score_price\": 0.0, \"score\": 0.67, \"incident_warning\": \"\", \"lat\": 40.75, \"lon\": -73.98, \"osm_id\": \"node/3597257542\", \"osm_url\": \"https://www.openstreetmap.org/node/3597257542\"}, {\"rank\": 2, \"name\": \"Diamond District\", \"category\": \"attraction\", \"area_id\": \"18\", \"neighbourhood\": \"Precinct 18\", \"has_wiki\": true, \"hotels_within_1km\": 273, \"affordable_within_1km\": 0, \"cheapest_hotel_name\": \"\", \"cheapest_hotel_nightly\": \"\", \"cheapest_hotel_provider\": \"\", \"area_avg_incidents\": 872.0, \"score_wiki\": 1.0, \"score_hotels\": 0.99, \"score_price\": 0.0, \"score\": 0.66, \"incident_warning\": \"\", \"lat\": 40.76, \"lon\": -73.98, \"osm_id\": \"way/702492597\", \"osm_url\": \"https://www.openstreetmap.org/way/702492597\"}, {\"rank\": 3, \"name\": \"Stephen A. Schwarzman Building\", \"category\": \"attraction\", \"area_id\": \"14\", \"neighbourhood\": \"Precinct 14\", \"has_wiki\": true, \"hotels_within_1km\": 272, \"affordable_within_1km\": 0, \"cheapest_hotel_name\": \"\", \"cheapest_hotel_nightly\": \"\", \"cheapest_hotel_provider\": \"\", \"area_avg_incidents\": 1289.7, \"score_wiki\": 1.0, \"score_hotels\": 0.98, \"score_price\": 0.0, \"score\": 0.66, \"incident_warning\": \"\", \"lat\": 40.75, \"lon\": -73.98, \"osm_id\": \"way/265302076\", \"osm_url\": \"https://www.openstreetmap.org/way/265302076\"}, {\"rank\": 4, \"name\": \"Bryant Park\", \"category\": \"attraction\", \"area_id\": \"14\", \"neighbourhood\": \"Precinct 14\", \"has_wiki\": true, \"hotels_within_1km\": 270, \"affordable_within_1km\": 0, \"cheapest_hotel_name\": \"\", \"cheapest_hotel_nightly\": \"\", \"cheapest_hotel_provider\": \"\", \"area_avg_incidents\": 1289.7, \"score_wiki\": 1.0, \"score_hotels\": 0.97, \"score_price\": 0.0, \"score\": 0.66, \"incident_warning\": \"\", \"lat\": 40.75, \"lon\": -73.98, \"osm_id\": \"way/22727025\", \"osm_url\": \"https://www.openstreetmap.org/way/22727025\"}, {\"rank\": 5, \"name\": \"Times Square\", \"category\": \"attraction\", \"area_id\": \"14\", \"neighbourhood\": \"Precinct 14\", \"has_wiki\": true, \"hotels_within_1km\": 265, \"affordable_within_1km\": 0, \"cheapest_hotel_name\": \"\", \"cheapest_hotel_nightly\": \"\", \"cheapest_hotel_provider\": \"\", \"area_avg_incidents\": 1289.7, \"score_wiki\": 1.0, \"score_hotels\": 0.96, \"score_price\": 0.0, \"score\": 0.65, \"incident_warning\": \"\", \"lat\": 40.76, \"lon\": -73.99, \"osm_id\": \"way/702540318\", \"osm_url\": \"https://www.openstreetmap.org/way/702540318\"}, {\"rank\": 6, \"name\": \"Times Square Ball\", \"category\": \"attraction\", \"area_id\": \"14\", \"neighbourhood\": \"Precinct 14\", \"has_wiki\": true, \"hotels_within_1km\": 260, \"affordable_within_1km\": 0, \"cheapest_hotel_name\": \"\", \"cheapest_hotel_nightly\": \"\", \"cheapest_hotel_provider\": \"\", \"area_avg_incidents\": 1289.7, \"score_wiki\": 1.0, \"score_hotels\": 0.94, \"score_price\": 0.0, \"score\": 0.65, \"incident_warning\": \"\", \"lat\": 40.76, \"lon\": -73.99, \"osm_id\": \"way/266774911\", \"osm_url\": \"https://www.openstreetmap.org/way/266774911\"}, {\"rank\": 7, \"name\": \"Herald Square\", \"category\": \"park\", \"area_id\": \"14\", \"neighbourhood\": \"Precinct 14\", \"has_wiki\": true, \"hotels_within_1km\": 251, \"affordable_within_1km\": 0, \"cheapest_hotel_name\": \"\", \"cheapest_hotel_nightly\": \"\", \"cheapest_hotel_provider\": \"\", \"area_avg_incidents\": 1289.7, \"score_wiki\": 1.0, \"score_hotels\": 0.91, \"score_price\": 0.0, \"score\": 0.64, \"incident_warning\": \"\", \"lat\": 40.75, \"lon\": -73.99, \"osm_id\": \"way/1121582607\", \"osm_url\": \"https://www.openstreetmap.org/way/1121582607\"}, {\"rank\": 8, \"name\": \"Madame Tussauds New York\", \"category\": \"museum\", \"area_id\": \"14\", \"neighbourhood\": \"Precinct 14\", \"has_wiki\": true, \"hotels_within_1km\": 243, \"affordable_within_1km\": 0, \"cheapest_hotel_name\": \"\", \"cheapest_hotel_nightly\": \"\", \"cheapest_hotel_provider\": \"\", \"area_avg_incidents\": 1289.7, \"score_wiki\": 1.0, \"score_hotels\": 0.88, \"score_price\": 0.0, \"score\": 0.63, \"incident_warning\": \"\", \"lat\": 40.76, \"lon\": -73.99, \"osm_id\": \"way/586476446\", \"osm_url\": \"https://www.openstreetmap.org/way/586476446\"}, {\"rank\": 9, \"name\": \"Channel Gardens\", \"category\": \"park\", \"area_id\": \"18\", \"neighbourhood\": \"Precinct 18\", \"has_wiki\": true, \"hotels_within_1km\": 242, \"affordable_within_1km\": 0, \"cheapest_hotel_name\": \"\", \"cheapest_hotel_nightly\": \"\", \"cheapest_hotel_provider\": \"\", \"area_avg_incidents\": 872.0, \"score_wiki\": 1.0, \"score_hotels\": 0.87, \"score_price\": 0.0, \"score\": 0.62, \"incident_warning\": \"\", \"lat\": 40.76, \"lon\": -73.98, \"osm_id\": \"way/159028631\", \"osm_url\": \"https://www.openstreetmap.org/way/159028631\"}, {\"rank\": 10, \"name\": \"Top of the Rock\", \"category\": \"viewpoint\", \"area_id\": \"18\", \"neighbourhood\": \"Precinct 18\", \"has_wiki\": true, \"hotels_within_1km\": 240, \"affordable_within_1km\": 0, \"cheapest_hotel_name\": \"\", \"cheapest_hotel_nightly\": \"\", \"cheapest_hotel_provider\": \"\", \"area_avg_incidents\": 872.0, \"score_wiki\": 1.0, \"score_hotels\": 0.87, \"score_price\": 0.0, \"score\": 0.62, \"incident_warning\": \"\", \"lat\": 40.76, \"lon\": -73.98, \"osm_id\": \"node/5844051585\", \"osm_url\": \"https://www.openstreetmap.org/node/5844051585\"}, {\"rank\": 1, \"area_id\": \"10\", \"neighbourhood\": \"Precinct 10\", \"n_attractions\": 125, \"n_attractions_with_wiki\": 33, \"avg_incidents\": 399.3, \"hotels_within_budget\": 0, \"median_nightly_within_budget\": \"\", \"budget_per_night\": 200.0, \"score_attractions\": 0.98, \"score_hotels\": 0.0, \"score_incidents\": 0.75, \"score\": 0.61, \"note\": \"no hotel within budget\", \"incident_warning\": \"\"}, {\"rank\": 2, \"area_id\": \"1\", \"neighbourhood\": \"Precinct 1\", \"n_attractions\": 128, \"n_attractions_with_wiki\": 54, \"avg_incidents\": 764.7, \"hotels_within_budget\": 0, \"median_nightly_within_budget\": \"\", \"budget_per_night\": 200.0, \"score_attractions\": 1.0, \"score_hotels\": 0.0, \"score_incidents\": 0.51, \"score\": 0.55, \"note\": \"no hotel within budget\", \"incident_warning\": \"\"}, {\"rank\": 3, \"area_id\": \"5\", \"neighbourhood\": \"Precinct 5\", \"n_attractions\": 75, \"n_attractions_with_wiki\": 23, \"avg_incidents\": 417.7, \"hotels_within_budget\": 0, \"median_nightly_within_budget\": \"\", \"budget_per_night\": 200.0, \"score_attractions\": 0.59, \"score_hotels\": 0.0, \"score_incidents\": 0.73, \"score\": 0.45, \"note\": \"no hotel within budget\", \"incident_warning\": \"\"}, {\"rank\": 4, \"area_id\": \"22\", \"neighbourhood\": \"Precinct 22\", \"n_attractions\": 30, \"n_attractions_with_wiki\": 13, \"avg_incidents\": 37.7, \"hotels_within_budget\": 0, \"median_nightly_within_budget\": \"\", \"budget_per_night\": 200.0, \"score_attractions\": 0.23, \"score_hotels\": 0.0, \"score_incidents\": 0.98, \"score\": 0.39, \"note\": \"no hotel within budget\", \"incident_warning\": \"\"}, {\"rank\": 5, \"area_id\": \"123\", \"neighbourhood\": \"Precinct 123\", \"n_attractions\": 35, \"n_attractions_with_wiki\": 17, \"avg_incidents\": 225.3, \"hotels_within_budget\": 0, \"median_nightly_within_budget\": \"\", \"budget_per_night\": 200.0, \"score_attractions\": 0.27, \"score_hotels\": 0.0, \"score_incidents\": 0.86, \"score\": 0.37, \"note\": \"no hotel within budget\", \"incident_warning\": \"\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:33:43.626437+00:00",
+ "response": {
+  "id": "chatcmpl-5583a1cc-176c-44a4-a768-e9c0827bb5d4",
+  "object": "chat.completion",
+  "created": 1796531623,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "No hotels under $200 per night were found for any precinct in July 2027, so there are no options that meet the budget and museum preference. You might consider raising the nightly budget to see available accommodations.",
+     "reasoning": "We need to answer user request: July 10, 2027 for 4 nights, 2 adults, max price $200 per night, preferences museums, under $200 a night. Evidence includes attractions and precincts with hotel budget info. No specific hotels listed, all precincts have \"hotels_within_budget\": 0, note \"no hotel within budget\". So we must say evidence says no hotel within budget, suggest change (higher budget). Must be short, <=120 words, plain text or short list, no tables. Must not mention JSON or evidence. Must use numbers as they appear. So we can say: No hotels under $200 per night were found for any precinct; consider raising budget. Provide maybe mention precincts and incident counts? Not required. Just say none. Suggest higher budget. Ensure we copy numbers exactly: $200 per night. Provide suggestion."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.086528821,
+   "prompt_tokens": 2998,
+   "prompt_time": 0.162071762,
+   "completion_tokens": 235,
+   "completion_time": 0.489216368,
+   "total_tokens": 3233,
+   "total_time": 0.65128813,
+   "completion_tokens_details": {
+    "reasoning_tokens": 181
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_b1dd3e7a63",
+  "x_groq": {
+   "id": "req_01m94t24dwezjbx08ww7nwmykr",
+   "seed": 87469580
+  },
+  "service_tier": "on_demand"
+ }
+}

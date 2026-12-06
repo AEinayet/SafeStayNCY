@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: April 9, 2027 for 3 nights, just me, max $300 a night.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-04-09\", \"nights\": 3, \"guests\": 1, \"max_price_per_night\": 300, \"month\": 4, \"preferences\": [\"nice\"]}\nNOTES: [\"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"cheapest within budget\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 113.0, \"stay_total\": 339.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 113; Vio.com: 136; Booking.com: 146; Official Site: 153\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-12\", \"nights\": 3, \"guests\": 1, \"price_source\": \"cache\", \"cache_age\": \"1 d 2 h\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 113.0, \"stay_total\": 339.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 113; Vio.com: 136; Booking.com: 146; Official Site: 153\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-12\", \"nights\": 3, \"guests\": 1, \"price_source\": \"cache\", \"cache_age\": \"1 d 2 h\"}, {\"role\": \"search summary\", \"hotels_within_budget\": 30, \"budget_per_night\": 300, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"1 d 2 h\"}]\n\nYour previous answer failed the number check (numbers not in the data: 12, 2027). Rewrite it using ONLY numbers copied exactly from the data above, each next to the item it belongs to. Do not compute new numbers."
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:32:36.036112+00:00",
+ "response": {
+  "id": "chatcmpl-8921f993-39b9-4e82-8da7-a9c93eda6230",
+  "object": "chat.completion",
+  "created": 1796531555,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "West Side YMCA in Precinct 20 is listed at 113.0 per night (Agoda.com). For 3 nights the stay total is 339.0, comfortably below your budget of 300 per night. It’s the cheapest option among 30 hotels within budget.",
+     "reasoning": "We need to produce short answer <=120 words, using only numbers from evidence, copied exactly, next to the item. No new numbers. Evidence includes numbers: nightly_price 113.0, stay_total 339.0, prices_by_site includes numbers 113, 136, 146, 153. search summary: hotels_within_budget 30, budget_per_night 300. Also nights 3, guests 1, area_id \"20\". Also cache_age \"1 d 2 h\" includes numbers 1 and 2? That's part of string, but numbers appear. Should we include? Probably not needed. Must not compute new numbers like total nights etc. Must not mention dates? The request includes dates but we cannot use numbers not in evidence. Dates have numbers like 2027-04-09, but those are not in evidence? Actually check_in and check_out fields have those dates. Those contain numbers 2027, 04, 09, 2027, 04, 12. The instruction: \"Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\" So we can include dates? They are numbers but part of date string. Might be okay. But we must not add numbers not in evidence. The request includes \"3 nights\" but nights is in evidence as 3, so okay. We must not compute \"total cost\" etc. We can say nightly price 113.0 per night, total stay 339.0. Provide recommendation. Use numbers as they appear.\n\nWe need to avoid saying \"dangerous\" etc. Provide short answer.\n\nLet's craft: \"West Side YMCA in Precinct 20 offers a room at 113.0 per night (Agoda.com). For 3 nights the stay total is 339.0, well under your budget of 300 per night. It’s the cheapest option among 30 hotels within budget.\" Ensure numbers are from evidence. Use \"budget per night 300\". Use \"hotels within budget 30\". All numbers are from evidence.\n\nCheck word count: likely under 120.\n\nNo extra numbers. Ensure we don't compute anything like \"well under\". That's okay. Not new numbers.\n\nLet's produce."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.171247058,
+   "prompt_tokens": 843,
+   "prompt_time": 0.088724485,
+   "completion_tokens": 543,
+   "completion_time": 1.126932918,
+   "total_tokens": 1386,
+   "total_time": 1.215657403,
+   "completion_tokens_details": {
+    "reasoning_tokens": 471
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_49bfac06f1",
+  "x_groq": {
+   "id": "req_01m94t01tyetbtztf391efx5v8",
+   "seed": 99803565
+  },
+  "service_tier": "on_demand"
+ }
+}

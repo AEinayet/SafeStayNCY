@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Is May or October better to visit New York?\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": [\"compare may and october\"]}\nNOTES: []\nEVIDENCE: [{\"month\": 5, \"avg_temperature_f\": 60.35, \"temperature_days\": 155, \"avg_incidents\": 48386.33, \"distance_from_70_f\": 9.65, \"temperature_penalty\": 0.28, \"incident_penalty\": 0.91, \"combined_score\": 0.59, \"rank\": 6, \"month_name\": \"May\", \"recommended\": false}, {\"month\": 10, \"avg_temperature_f\": 59.81, \"temperature_days\": 155, \"avg_incidents\": 48711.0, \"distance_from_70_f\": 10.19, \"temperature_penalty\": 0.29, \"incident_penalty\": 0.95, \"combined_score\": 0.62, \"rank\": 9, \"month_name\": \"October\", \"recommended\": false}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:31:49.720291+00:00",
+ "response": {
+  "id": "chatcmpl-55bfe7dd-aeb5-4222-bfb5-195803995dfb",
+  "object": "chat.completion",
+  "created": 1796531509,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "May is a bit warmer (60.35 °F) than October (59.81 °F) and has slightly fewer reported incidents (48386.33 vs 48711.0). May’s combined score is 0.59, while October’s is 0.62, and May ranks 6 compared with October’s rank 9. Neither month is marked as recommended, so both have similar overall conditions. If you prefer a marginally warmer climate and fewer incidents, May edges out October, but you may also want to explore other months.",
+     "reasoning": "We need to answer: Is May or October better to visit New York? Use only evidence JSON. Provide short helpful answer <=120 words. Must copy numbers exactly as they appear. Use \"reported incidents\". Compare months. Evidence shows combined_score, rank, avg_temperature_f, avg_incidents, etc. Both not recommended. Provide comparison: May avg temperature 60.35°F, October 59.81°F. Reported incidents: May 48386.33, October 48711.0. Combined score: May 0.59, October 0.62. Rank: May 6, October 9. So May has slightly higher temperature, slightly fewer incidents, lower combined score (lower maybe better? Not sure). Provide neutral: May is a bit warmer and has slightly fewer reported incidents, but both are not recommended. Suggest maybe consider other months. Keep within 120 words."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.004750562,
+   "prompt_tokens": 509,
+   "prompt_time": 0.027153375,
+   "completion_tokens": 304,
+   "completion_time": 0.634634072,
+   "total_tokens": 813,
+   "total_time": 0.661787447,
+   "completion_tokens_details": {
+    "reasoning_tokens": 183
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_0708ac49a5",
+  "x_groq": {
+   "id": "req_01m94syn9ye3k9vps94cy9e4ze",
+   "seed": 75030112
+  },
+  "service_tier": "on_demand"
+ }
+}

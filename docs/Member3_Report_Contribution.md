@@ -257,10 +257,10 @@ prices cannot change between runs.
 | Route accuracy (answer turns) | 6/6 | 15/15 |
 | Number checks passed | 6/6 | 15/15 |
 | Key number shown correctly | 1/6 | 6/6 |
-| Mean / max time per turn | 25.3 s / 136.0 s | 2.4 s / 20.3 s |
-| LLM calls (answered from cache) | 36 (8) | 45 (39) |
+| Mean / max time per turn | 25.3 s / 136.0 s | 6.7 s / 88.6 s |
+| LLM calls (answered from cache) | 36 (8) | 47 (30) |
 | Other API calls, live / cached | 180 / 0 | 0 / 360 |
-| Backup model used | 1 turn | 0 turns |
+| Backup model used | 1 turn | 1 turn (B10.2, Groq tokens-per-minute limit) |
 
 **What changed between the runs.** The test labels were never changed.
 
@@ -274,17 +274,25 @@ prices cannot change between runs.
    final figures are not a fully blind test.
 3. **The Groq retry was added.** An intermediate run (not saved) used the backup model on 14 turns
    because of Groq rate limits. The client now waits and retries Groq before falling back.
-4. **Three number-check false alarms were fixed.** Each one blocked a correct answer:
+4. **Four number-check false alarms were fixed.** Each one blocked a correct answer:
    - Unicode hyphens in dates;
    - two evidence rows with the same name (the places map points repeated the top-10 rows, which are
      now left out of the evidence);
-   - "0 cheaper hotels" rejected as a misattributed number.
+   - "0 cheaper hotels" rejected as a misattributed number;
+   - hotels nested inside a row (the cheaper hotels within 2 km) were not recognised as entities. A
+     live test near Times Square showed this.
+
+   The answer prompt also changed: evidence numbers are rounded to 2 decimals (27.666666666667 became
+   27.67), and the model is told to write plain words instead of field names such as "nightly_price".
 5. **The key-number result in run 1 (1 of 6) was a measurement artifact.** The independent check ran
    after the assistant and fetched more live prices, so the cheapest hotel changed in between. With
    saved prices it is 6 of 6.
 
-**Timing.** The final run's times are short because 39 of 45 LLM replies came from the cache. Live
-first answers took about 16 to 28 s in the transcripts, and run 1, which was all live, averaged 25.3 s.
+**Timing and the backup model.** 30 of 47 LLM replies in the final run came from the cache. B10.2
+took 88.6 s: Groq's tokens-per-minute limit was reached, the client waited and retried 3 times, then
+used the disclosed backup model. Its answer still passed the number check. Run 1, which was all live,
+averaged 25.3 s per turn. In a live test, a hotel search with no saved prices took about 110 s, because
+prices are fetched hotel by hotel with at least 1 s between calls.
 
 **Remaining failures.** All 5 are preference wording; the answer itself was correct in each case:
 
@@ -301,7 +309,7 @@ runs even at temperature 0. That was the "0 cheaper hotels" false alarm describe
   Under-reporting varies by area, and the counts include incidents against residents and businesses,
   not only visitors.
 - **Groq's replies vary** between runs even at temperature 0. The evaluation measures one run, using
-  cached replies.
+  cached replies where available, and Groq's free-tier rate limit can force the backup model.
 - **The number checker checks numbers, not meaning.** A correct number with a misleading word ("only")
   would pass. Unknown precincts and hotel names inside free text are not checked.
 - **The evaluation is small** (30 turns), was labelled by one person, and its prompt was revised once

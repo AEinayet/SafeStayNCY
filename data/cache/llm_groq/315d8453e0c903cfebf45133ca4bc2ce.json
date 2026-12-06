@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Cheapest NYC hotel from next Friday for 2 nights, 1 adult, under $200 a night.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2026-12-11\", \"nights\": 2, \"guests\": 1, \"max_price_per_night\": 200, \"month\": 12, \"preferences\": [\"cheapest\"]}\nNOTES: [\"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"cheapest within budget\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 108.0, \"stay_total\": 216.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 108; Vio.com: 130; Booking.com: 187; Trip.com: 196; Official Site: 204\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-13\", \"nights\": 2, \"guests\": 1, \"price_source\": \"cache\", \"cache_age\": \"1 d 1 h\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 108.0, \"stay_total\": 216.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 108; Vio.com: 130; Booking.com: 187; Trip.com: 196; Official Site: 204\", \"currency\": \"USD\", \"check_in\": \"2026-12-11\", \"check_out\": \"2026-12-13\", \"nights\": 2, \"guests\": 1, \"price_source\": \"cache\", \"cache_age\": \"1 d 1 h\"}, {\"role\": \"search summary\", \"hotels_within_budget\": 2, \"budget_per_night\": 200, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"1 d 1 h\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:35:30.246163+00:00",
+ "response": {
+  "id": "chatcmpl-133d785c-2686-44e4-b914-a27fc65b2b86",
+  "object": "chat.completion",
+  "created": 1796531729,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "West Side YMCA – $108 per night (total $216 for 2 nights) – is the cheapest option that meets your $200‑per‑night budget. You can book it through Agoda.com.  \n\n**Safety note:** Precinct 116 opened on 2024‑12‑18; its low historical counts and seasonal ratio are not evidence of safety or a recurring pattern. Reported‑incident numbers are not a measure of personal risk.",
+     "reasoning": "We need to answer: cheapest NYC hotel from next Friday for 2 nights, 1 adult, under $200 a night. Evidence shows West Side YMCA with nightly_price 108.0, stay_total 216.0, cheapest provider Agoda.com. Also search summary says hotels within budget: 2. So we can recommend West Side YMCA as cheapest. Must include numbers exactly as appear. Provide short helpful answer <=120 words. Also note warning about precinct 116 etc. The note says: \"Display this warning with the rankings\". So we need to include warning about reported incidents. Probably mention that precinct 116 opened etc. Provide warning that incident counts are not a measure of personal risk. So answer: West Side YMCA, $108 per night, total $216, available via Agoda.com. Include warning. No tables. Use plain text. Ensure numbers as digits. No mention of JSON. Let's craft."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.222818836,
+   "prompt_tokens": 808,
+   "prompt_time": 0.035203687,
+   "completion_tokens": 285,
+   "completion_time": 0.587660667,
+   "total_tokens": 1093,
+   "total_time": 0.622864354,
+   "completion_tokens_details": {
+    "reasoning_tokens": 185
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_5a93aea882",
+  "x_groq": {
+   "id": "req_01m94t5cfhezda163tr8pvqnvc",
+   "seed": 1419779636
+  },
+  "service_tier": "on_demand"
+ }
+}

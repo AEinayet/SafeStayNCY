@@ -1,0 +1,46 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d611947",
+  "chk_in": "2026-12-07",
+  "chk_out": "2026-12-10",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d611947&chk_in=2026-12-07&chk_out=2026-12-10&adults=2",
+ "retrieved_utc": "2026-12-06T04:32:26.832463+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2026-12-07",
+   "chk_out": "2026-12-10",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "BookingCom",
+     "name": "Booking.com",
+     "rate": 1152,
+     "tax": null
+    },
+    {
+     "code": "Agoda",
+     "name": "Agoda.com",
+     "rate": 1132,
+     "tax": null
+    },
+    {
+     "code": "CtripTA",
+     "name": "Trip.com",
+     "rate": 1132,
+     "tax": null
+    },
+    {
+     "code": "HiltonImages",
+     "name": "Hilton",
+     "rate": 1132,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796531543569
+ }
+}

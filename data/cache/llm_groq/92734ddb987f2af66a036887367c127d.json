@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Is June or September a better month to visit NYC?\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": [\"better month to visit\", \"compare june and september\"]}\nNOTES: []\nEVIDENCE: [{\"month\": 9, \"avg_temperature_f\": 69.44, \"temperature_days\": 150, \"avg_incidents\": 46663.0, \"distance_from_70_f\": 0.56, \"temperature_penalty\": 0.0, \"incident_penalty\": 0.71, \"combined_score\": 0.36, \"rank\": 1, \"month_name\": \"September\", \"recommended\": true}, {\"month\": 6, \"avg_temperature_f\": 70.45, \"temperature_days\": 150, \"avg_incidents\": 48319.33, \"distance_from_70_f\": 0.45, \"temperature_penalty\": 0.0, \"incident_penalty\": 0.9, \"combined_score\": 0.45, \"rank\": 2, \"month_name\": \"June\", \"recommended\": true}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:34:59.291039+00:00",
+ "response": {
+  "id": "chatcmpl-622ddad3-bfe4-4988-a463-80cda092046b",
+  "object": "chat.completion",
+  "created": 1796531698,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "September is the better month to visit NYC. It ranks 1 with a combined score 0.36, an average temperature of 69.44 °F, and about 46,663 reported incidents. June ranks 2 with a combined score 0.45, an average temperature of 70.45 °F, and about 48,319.33 reported incidents. Both months are marked as recommended, but September scores higher overall.",
+     "reasoning": "We need to answer: Is June or September a better month to visit NYC? Use evidence JSON. Provide short helpful answer <=120 words. Must copy numbers exactly. Use plain text, short list maybe. Mention avg temperature, avg incidents, combined score, rank, recommended. Should say September has rank 1, combined_score 0.36, avg temperature 69.44°F, avg incidents 46663.0, recommended true. June rank 2, combined_score 0.45, avg temperature 70.45°F, avg incidents 48319.33, recommended true. So September is better per combined_score and rank. Provide answer."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.086074024,
+   "prompt_tokens": 536,
+   "prompt_time": 0.027513942,
+   "completion_tokens": 235,
+   "completion_time": 0.489816737,
+   "total_tokens": 771,
+   "total_time": 0.517330679,
+   "completion_tokens_details": {
+    "reasoning_tokens": 134
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_93703442d9",
+  "x_groq": {
+   "id": "req_01m94t4efteatrna66m869kkdv",
+   "seed": 731020173
+  },
+  "service_tier": "on_demand"
+ }
+}

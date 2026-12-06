@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Cheapest hotel in New York for three nights from March 15, 2027, two adults, under $250 a night.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-03-15\", \"nights\": 3, \"guests\": 2, \"max_price_per_night\": 250, \"month\": 3, \"preferences\": [\"cheapest hotel\", \"under $250 a night\"]}\nNOTES: [\"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"cheapest within budget\", \"name\": \"Central Park West Hostel\", \"area_id\": \"24\", \"neighbourhood\": \"Precinct 24\", \"nightly_price\": 83.0, \"stay_total\": 249.0, \"cheapest_provider\": \"Official Site\", \"prices_by_site\": \"Official Site: 83; Agoda.com: 114; Trip.com: 114; Vio.com: 117\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 d 4 h\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"Central Park West Hostel\", \"area_id\": \"24\", \"neighbourhood\": \"Precinct 24\", \"nightly_price\": 83.0, \"stay_total\": 249.0, \"cheapest_provider\": \"Official Site\", \"prices_by_site\": \"Official Site: 83; Agoda.com: 114; Trip.com: 114; Vio.com: 117\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 d 4 h\"}, {\"role\": \"search summary\", \"hotels_within_budget\": 137, \"budget_per_night\": 250, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"2 d 5 h\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:13:29.477001+00:00",
+ "response": {
+  "id": "chatcmpl-576e2848-4cb2-4049-bd53-449dc024b76d",
+  "object": "chat.completion",
+  "created": 1796530409,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Central Park West Hostel (Precinct 24) – $83.0 per night, total $249.0 for 3 nights (2 adults, check‑in 2027‑03‑15, check‑out 2027‑03‑18). Book via the Official Site for that rate. Note: this hotel is outside the five precincts with the most reported incidents. There are 137 hotels within your budget.",
+     "reasoning": "We need to answer with short helpful answer (max 120 words) using only evidence JSON. Provide cheapest hotel info. Evidence shows Central Park West Hostel, nightly_price 83.0, stay_total 249.0, check-in/out dates, etc. Also note precinct 24. Also note warning about precincts with most reported incidents. Provide recommendation. Must not calculate new numbers. Use numbers as given. Provide mention of \"reported incidents\" warning. No tables. Plain text or short list. Ensure under 120 words.\n\nLet's craft: \"Central Park West Hostel (Precinct 24) – $83.0 per night, total $249.0 for 3 nights (2 adults, check‑in 2027‑03‑15, check‑out 2027‑03‑18). Book via Official Site for that rate. Note: this hotel is outside the five precincts with the most reported incidents.\" Also maybe mention there are 137 hotels within budget. Keep under 120 words.\n\nCount words: Let's count roughly: \"Central (1) Park (2) West (3) Hostel (4) (Precinct (5) 24) – (6) $83.0 (7) per (8) night, (9) total (10) $249.0 (11) for (12) 3 (13) nights (14) (2 (15) adults, (16) check‑in (17) 2027‑03‑15, (18) check‑out (19) 2027‑03‑18). (20) Book (21) via (22) Official (23) Site (24) for (25) that (26) rate. (27) Note: (28) this (29) hotel (30) is (31) outside (32) the (33) five (34) precincts (35) with (36) the (37) most (38) reported (39) incidents. (40) There (41) are (42) 137 (43) hotels (44) within (45) your (46) budget. (47) \"\n\n47 words, fine.\n\nNow produce final answer."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.22214121,
+   "prompt_tokens": 787,
+   "prompt_time": 0.032438307,
+   "completion_tokens": 548,
+   "completion_time": 1.135872282,
+   "total_tokens": 1335,
+   "total_time": 1.168310589,
+   "completion_tokens_details": {
+    "reasoning_tokens": 452
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c3da0d4bb9",
+  "x_groq": {
+   "id": "req_01m94rx25qegxav6nkqvzdkhz1",
+   "seed": 1360985483
+  },
+  "service_tier": "on_demand"
+ }
+}

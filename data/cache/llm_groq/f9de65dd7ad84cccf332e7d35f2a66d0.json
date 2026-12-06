@@ -1,0 +1,63 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Two adults, up to $250 a night.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-03-15\", \"nights\": 3, \"guests\": 2, \"max_price_per_night\": 250, \"month\": 3, \"preferences\": [\"near union square\", \"cheaper nearby\"]}\nNOTES: [\"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"closest hotel within budget to Union Square Park\", \"name\": \"Chelsea Inn Hotel\", \"area_id\": \"13\", \"neighbourhood\": \"Precinct 13\", \"nightly_price\": 207.0, \"stay_total\": 621.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 207; Booking.com: 267\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 d 4 h\", \"distance_to_landmark_km\": 0.47}, {\"role\": \"cheapest within budget\", \"name\": \"Central Park West Hostel\", \"area_id\": \"24\", \"neighbourhood\": \"Precinct 24\", \"nightly_price\": 83.0, \"stay_total\": 249.0, \"cheapest_provider\": \"Official Site\", \"prices_by_site\": \"Official Site: 83; Agoda.com: 114; Trip.com: 114; Vio.com: 117\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 d 4 h\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"Central Park West Hostel\", \"area_id\": \"24\", \"neighbourhood\": \"Precinct 24\", \"nightly_price\": 83.0, \"stay_total\": 249.0, \"cheapest_provider\": \"Official Site\", \"prices_by_site\": \"Official Site: 83; Agoda.com: 114; Trip.com: 114; Vio.com: 117\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 d 4 h\"}, {\"role\": \"cheaper hotels within 2 km of Chelsea Inn Hotel\", \"count\": 21, \"hotels\": [{\"name\": \"Carlton Arms Hotel\", \"area_id\": \"13\", \"neighbourhood\": \"Precinct 13\", \"nightly_price\": 119.0, \"stay_total\": 357.0, \"cheapest_provider\": \"Official Site\", \"prices_by_site\": \"Official Site: 119; Agoda.com: 136; Booking.com: 136; Trip.com: 154\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 d 4 h\", \"distance_km\": 1.01}, {\"name\": \"Lamartine Chelsea\", \"area_id\": \"14\", \"neighbourhood\": \"Precinct 14\", \"nightly_price\": 123.0, \"stay_total\": 369.0, \"cheapest_provider\": \"Vio.com\", \"prices_by_site\": \"Vio.com: 123; Agoda.com: 146; Trip.com: 149; Booking.com: 191\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 d 4 h\", \"distance_km\": 1.19}, {\"name\": \"American Dream Hostel\", \"area_id\": \"13\", \"neighbourhood\": \"Precinct 13\", \"nightly_price\": 134.0, \"stay_total\": 402.0, \"cheapest_provider\": \"Official Site\", \"prices_by_site\": \"Official Site: 134\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 d 4 h\", \"distance_km\": 0.97}, {\"name\": \"Americana Inn\", \"area_id\": \"14\", \"neighbourhood\": \"Precinct 14\", \"nightly_price\": 139.0, \"stay_total\": 417.0, \"cheapest_provider\": \"Trip.com\", \"prices_by_site\": \"Trip.com: 139; Agoda.com: 153; Booking.com: 157\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 d 4 h\", \"distance_km\": 1.68}, {\"name\": \"The Flat NYC\", \"area_id\": \"13\", \"neighbourhood\": \"Precinct 13\", \"nightly_price\": 154.0, \"stay_total\": 462.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 154; Trip.com: 159; Booking.com: 176\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 d 4 h\", \"distance_km\": 0.57}]}, {\"role\": \"search summary\", \"hotels_within_budget\": 137, \"budget_per_night\": 250, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"2 d 5 h\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:36:01.112303+00:00",
+ "response": {
+  "id": "chatcmpl-c643066c-2cc6-437c-bd7d-978fe2e00b2c",
+  "object": "chat.completion",
+  "created": 1796531760,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "- **Chelsea Inn Hotel** – 0.47 km from Union Square, $207 per night (total $621 for 3 nights).  \n- **Central Park West Hostel** – the cheapest option, $83 per night (total $249).  \n- Cheaper nearby alternatives (within 2 km of Chelsea Inn):  \n  • **Carlton Arms Hotel** – $119 per night, $357 total, 1.01 km away.  \n  • **Lamartine Chelsea** – $123 per night, $369 total, 1.19 km away.  \n  • **American Dream Hostel** – $134 per night, $402 total, 0.97 km away.  \n\nAll prices are before taxes and fees. Note: incident counts are reported for precincts but do not indicate personal risk.",
+     "reasoning": "We need to produce short helpful answer (max 120 words) using only evidence JSON. Must copy numbers exactly. Provide options: closest hotel within budget to Union Square: Chelsea Inn Hotel nightly 207, total 621, distance 0.47 km. Also cheapest within budget: Central Park West Hostel nightly 83, total 249. Also cheaper hotels within 2 km of Chelsea Inn: list some with nightly prices. Provide recommendation based on preferences: near Union Square and cheaper nearby. So suggest Chelsea Inn as closest, but also cheaper options like Carlton Arms Hotel (119, 1.01 km) etc. Must not mention evidence or JSON. Use plain text. Also include warning about reported incidents per note. Provide at most 120 words.\n\nLet's craft ~100 words.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.223661821,
+   "prompt_tokens": 1734,
+   "prompt_time": 0.070783552,
+   "completion_tokens": 368,
+   "completion_time": 1.014573135,
+   "total_tokens": 2102,
+   "total_time": 1.085356687,
+   "prompt_tokens_details": {
+    "cached_tokens": 256
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 159
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_69334c0be3",
+  "x_groq": {
+   "id": "req_01m94t6a5aewhrp8y83njf81ym",
+   "seed": 265698382
+  },
+  "service_tier": "on_demand"
+ }
+}

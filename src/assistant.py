@@ -497,7 +497,18 @@ Rules:
 - Say "reported incidents", never "dangerous" or "safe areas". Incident counts are not a measure of personal risk.
 - SafeStay compares prices; it never books or takes payment.
 - If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).
-- Plain text or a short list. No tables. Do not mention JSON or "evidence"."""
+- Plain text or a short list. No tables. Do not mention JSON or "evidence", and write plain words instead of field names (say "per night", not "nightly_price")."""
+
+
+def _round(obj, nd=2):
+    """Round floats in nested evidence so answers read naturally (checked on the same values)."""
+    if isinstance(obj, float):
+        return round(obj, nd)
+    if isinstance(obj, dict):
+        return {k: _round(v, nd) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_round(v, nd) for v in obj]
+    return obj
 
 
 def _answer_prompt(message, fields, evidence, notes):
@@ -597,6 +608,7 @@ class Assistant:
     def _answer(self, message, fields, hints, intent, out):
         route = [intent] + (["nearby"] if intent == "hotels" and hints.get("wants_nearby") else [])
         evidence, tables, sources, status, notes, pts = RUNNERS[intent](fields, hints, self.allow_live)
+        evidence = _round(evidence)        # 27.666666666667 -> 27.67 before the LLM copies it
         if intent == "places" and fields["check_in"] is None:
             pass                                   # scenario note already added
         out.update(route=route, tables=tables, sources=sources, data_status=status,

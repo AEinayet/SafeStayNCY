@@ -1,5 +1,5 @@
 Task 3: LLM ratings vs reported incident data (Member 3)
-Created 2026-12-05 22:15 UTC
+Created 2026-12-06 04:11 UTC
 Target: average monthly reported incidents per precinct, 2022-2024 (Task 1 total_incidents summed over 36 months / 36).
 Precincts asked: 78 (NYC Police Precincts y76i-bdw7).
 

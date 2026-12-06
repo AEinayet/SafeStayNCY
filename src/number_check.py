@@ -160,9 +160,17 @@ def _date_ok(d, dates):
 def _entities(rows, id_key, name_keys):
     """[(label regex, row values)] so sentences can be matched to their entity."""
     ents = []
-    for r in rows or []:
-        if not isinstance(r, dict):
-            continue
+
+    def walk(obj):                       # nested rows (e.g. nearby hotels) are entities too
+        if isinstance(obj, dict):
+            yield obj
+            for v in obj.values():
+                yield from walk(v)
+        elif isinstance(obj, (list, tuple)):
+            for v in obj:
+                yield from walk(v)
+
+    for r in walk(list(rows or [])):
         vals, _ = evidence_values(r)
         pats = []
         rid = r.get(id_key)

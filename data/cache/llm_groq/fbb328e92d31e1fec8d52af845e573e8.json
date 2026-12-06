@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Hotel near Times Square in New York from 2027-04-09 for 2 nights, 2 adults, max $250 a night, and cheaper ones nearby.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-04-09\", \"nights\": 2, \"guests\": 2, \"max_price_per_night\": 250, \"month\": 4, \"preferences\": [\"near times square\", \"cheaper nearby\"]}\nNOTES: [\"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"closest hotel within budget to Times Square\", \"name\": \"Pod Times Square\", \"area_id\": \"10\", \"neighbourhood\": \"Precinct 10\", \"nightly_price\": 245.0, \"stay_total\": 490.0, \"cheapest_provider\": \"Vio.com\", \"prices_by_site\": \"Vio.com: 245; Agoda.com: 253; Booking.com: 275\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"3 min\", \"distance_to_landmark_km\": 0.61}, {\"role\": \"cheapest within budget\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 130.0, \"stay_total\": 260.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 130; Trip.com: 140; Vio.com: 155; Booking.com: 173; Official Site: 182\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 min\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 130.0, \"stay_total\": 260.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 130; Trip.com: 140; Vio.com: 155; Booking.com: 173; Official Site: 182\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 min\"}, {\"role\": \"cheaper hotels within 2 km of Pod Times Square\", \"count\": 2, \"hotels\": [{\"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 130.0, \"stay_total\": 260.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 130; Trip.com: 140; Vio.com: 155; Booking.com: 173; Official Site: 182\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 min\", \"distance_km\": 1.733}, {\"name\": \"Ace Hotel New York\", \"area_id\": \"13\", \"neighbourhood\": \"Precinct 13\", \"nightly_price\": 174.0, \"stay_total\": 348.0, \"cheapest_provider\": \"Vio.com\", \"prices_by_site\": \"Vio.com: 174; Agoda.com: 225; Booking.com: 225; Trip.com: 267\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"3 min\", \"distance_km\": 1.473}]}, {\"role\": \"search summary\", \"hotels_within_budget\": 6, \"budget_per_night\": 250, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"5 min\"}]\n\nYour previous answer failed the number check (numbers attached to the wrong item: 1.733 (next to West Side YMCA)). Rewrite it using ONLY numbers copied exactly from the data above, each next to the item it belongs to. Do not compute new numbers."
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:30:49.858327+00:00",
+ "response": {
+  "id": "chatcmpl-4ceacacf-9b9e-4bde-bc69-9409029b2910",
+  "object": "chat.completion",
+  "created": 1796531449,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**Pod Times Square** – $245.0 per night, $490.0 total for 2 nights, 0.61 km from Times Square.  \n\n**Cheaper nearby options (within ~2 km):**  \n- **West Side YMCA** – $130.0 per night, $260.0 total for 2 nights, 1.733 km from Pod Times Square (the cheapest within budget).  \n- **Ace Hotel New York** – $174.0 per night, $348.0 total for 2 nights, 1.473 km from Pod Times Square.  \n\nAll prices are USD before taxes/fees. Reported incidents are listed for precincts but do not indicate personal risk.",
+     "reasoning": "We need to produce short helpful answer <=120 words, using only numbers from evidence, each next to the item it belongs to. Must not compute new numbers. Must include numbers exactly as they appear. Must avoid attaching numbers incorrectly. Provide list of options: closest hotel within budget (Pod Times Square) with nightly_price 245.0, stay_total 490.0, distance 0.61 km. Then cheaper nearby hotels: West Side YMCA nightly_price 130.0, stay_total 260.0, distance 1.733 km; Ace Hotel New York nightly_price 174.0, stay_total 348.0, distance 1.473 km. Also mention that West Side YMCA is cheapest within budget. Ensure numbers are placed correctly. No extra numbers. Also mention max budget $250 per night. Provide warning about reported incidents? The note says display warning with rankings. Probably need to include a warning about reported incidents. But we have no incident counts. Just mention that incident counts are not a measure of personal risk. Provide short answer.\n\nMake sure each number is next to correct item. Eg: \"Pod Times Square – nightly price $245.0, total $490.0, 0.61 km from Times Square.\" Ensure numbers are exactly as in evidence: 245.0, 490.0, 0.61. For West Side YMCA: nightly price $130.0, total $260.0, 1.733 km from Pod Times Square. For Ace Hotel New York: nightly price $174.0, total $348.0, 1.473 km from Pod Times Square.\n\nAlso mention that West Side YMCA is the cheapest within budget. No extra numbers like 2 nights etc? Could mention nights 2 but that's okay as number appears in evidence (nights: 2). Should we include? Might be okay. Ensure numbers are from evidence. Use \"2 nights\". That's fine.\n\nWord count: keep under 120.\n\nLet's craft."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.106446285,
+   "prompt_tokens": 1361,
+   "prompt_time": 0.077710653,
+   "completion_tokens": 571,
+   "completion_time": 1.190404862,
+   "total_tokens": 1932,
+   "total_time": 1.268115515,
+   "completion_tokens_details": {
+    "reasoning_tokens": 411
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_df9620fe21",
+  "x_groq": {
+   "id": "req_01m94swt5deppbk22sq39mts7k",
+   "seed": 1742715124
+  },
+  "service_tier": "on_demand"
+ }
+}

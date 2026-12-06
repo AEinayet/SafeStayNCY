@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Cheapest hotel in Manhattan from February 3, 2027 for 2 nights, 1 adult, under $20 a night.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-02-03\", \"nights\": 2, \"guests\": 1, \"max_price_per_night\": 20, \"month\": 2, \"preferences\": [\"cheapest\", \"under $20\"]}\nNOTES: [\"No SafeStay hotels match these dates and budget. Try a higher nightly budget or different dates.\", \"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"search summary\", \"hotels_within_budget\": 0, \"budget_per_night\": 20, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"1 d 2 h\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:34:50.435984+00:00",
+ "response": {
+  "id": "chatcmpl-3135f531-1b86-4d25-b22d-79da87cf1ec6",
+  "object": "chat.completion",
+  "created": 1796531689,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "No hotels match your dates and budget. Try increasing the nightly budget or changing dates. Note: Precinct 116 opened on 2024‑12‑18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113.",
+     "reasoning": "We need to respond per instructions: Use only evidence JSON. Evidence says hotels_within_budget: 0. So no matches. Must say so plainly and suggest one change (e.g., a higher budget). Must be short, at most 120 words. No tables. No mention of JSON. Provide plain text. Also include the warning about precinct? The notes mention a warning about precinct 116 etc. The instruction says \"Display this warning with the rankings\". But there are no rankings because no hotels. Probably still need to display the warning. The note says: \"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\" Since there are no rankings, maybe just include the warning. We'll include the warning text.\n\nAnswer: \"No hotels match your dates and budget. Try increasing the nightly budget or changing dates. Note: Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113.\"\n\nWord count: let's count. \"No (1) hotels2 match3 your4 dates5 and6 budget.7 Try8 increasing9 the10 nightly11 budget12 or13 changing14 dates.15 Note:16 Precinct17 11618 opened19 on20 2024-12-18.21 Its22 low23 historical24 counts25 and26 large27 seasonal28 ratio29 are30 not31 evidence32 of33 safety34 or35 a36 recurring37 seasonal38 pattern.39 Boundary40 changes41 also42 affect43 precincts44 10545 and46 11347.\" That's 47 words, under 120.\n\nProceed."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.077238666,
+   "prompt_tokens": 501,
+   "prompt_time": 0.021788125,
+   "completion_tokens": 457,
+   "completion_time": 0.946453157,
+   "total_tokens": 958,
+   "total_time": 0.968241282,
+   "completion_tokens_details": {
+    "reasoning_tokens": 384
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_bb691ea66b",
+  "x_groq": {
+   "id": "req_01m94t45cvexat251111ny8s5t",
+   "seed": 2011852730
+  },
+  "service_tier": "on_demand"
+ }
+}

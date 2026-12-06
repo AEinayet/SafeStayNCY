@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Hotel near Times Square in New York from 2027-04-09 for 2 nights, 2 adults, max $250 a night, and cheaper ones nearby.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-04-09\", \"nights\": 2, \"guests\": 2, \"max_price_per_night\": 250, \"month\": 4, \"preferences\": [\"near times square\", \"cheaper nearby\"]}\nNOTES: [\"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"closest hotel within budget to Times Square\", \"name\": \"Pod Times Square\", \"area_id\": \"10\", \"neighbourhood\": \"Precinct 10\", \"nightly_price\": 245.0, \"stay_total\": 490.0, \"cheapest_provider\": \"Vio.com\", \"prices_by_site\": \"Vio.com: 245; Agoda.com: 253; Booking.com: 275\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"3 min\", \"distance_to_landmark_km\": 0.61}, {\"role\": \"cheapest within budget\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 130.0, \"stay_total\": 260.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 130; Trip.com: 140; Vio.com: 155; Booking.com: 173; Official Site: 182\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 min\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 130.0, \"stay_total\": 260.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 130; Trip.com: 140; Vio.com: 155; Booking.com: 173; Official Site: 182\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 min\"}, {\"role\": \"cheaper hotels within 2 km of Pod Times Square\", \"count\": 2, \"hotels\": [{\"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 130.0, \"stay_total\": 260.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 130; Trip.com: 140; Vio.com: 155; Booking.com: 173; Official Site: 182\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 min\", \"distance_km\": 1.733}, {\"name\": \"Ace Hotel New York\", \"area_id\": \"13\", \"neighbourhood\": \"Precinct 13\", \"nightly_price\": 174.0, \"stay_total\": 348.0, \"cheapest_provider\": \"Vio.com\", \"prices_by_site\": \"Vio.com: 174; Agoda.com: 225; Booking.com: 225; Trip.com: 267\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"3 min\", \"distance_km\": 1.473}]}, {\"role\": \"search summary\", \"hotels_within_budget\": 6, \"budget_per_night\": 250, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"5 min\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:30:23.738085+00:00",
+ "response": {
+  "id": "chatcmpl-cbe7bbcb-8917-44b6-8cf8-cd1f42ba80ee",
+  "object": "chat.completion",
+  "created": 1796531423,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Pod Times Square is 0.61 km from Times Square, nightly_price 245.0 USD (stay_total 490.0 USD) – fits your $250 limit. Cheaper nearby options within ~2 km: West Side YMCA, nightly_price 130.0 USD (stay_total 260.0 USD, distance 1.733 km); Ace Hotel New York, nightly_price 174.0 USD (stay_total 348.0 USD, distance 1.473 km). All prices are before taxes and fees. Note: reported incident counts are not a measure of personal risk.",
+     "reasoning": "We need to produce short helpful answer (max 120 words) using only evidence JSON. Must copy numbers exactly as they appear. Provide hotel near Times Square within budget, and cheaper ones nearby.\n\nEvidence includes:\n\n- Pod Times Square: nightly_price 245.0, stay_total 490.0, distance_to_landmark_km 0.61.\n- West Side YMCA: nightly_price 130.0, stay_total 260.0, distance_km 1.733 (cheaper within 2 km of Pod Times Square)\n- Ace Hotel New York: nightly_price 174.0, stay_total 348.0, distance_km 1.473\n\nWe should mention these. Also note \"reported incidents\" warning? The note says display warning with rankings. Probably we need to include a warning about precinct incident counts not being a measure of personal risk. But we have no incident counts in evidence. However note says \"Precinct 116 opened... Display this warning with the rankings\". So we should include a generic warning: \"Incident counts are not a measure of personal risk.\" Probably.\n\nWe must not exceed 120 words. Let's craft:\n\n\"Pod Times Square is 0.61 km from Times Square, nightly_price 245.0 USD (stay_total 490.0 USD) – fits your $250 limit. Cheaper nearby options within ~2 km: West Side YMCA, nightly_price 130.0 USD (stay_total 260.0 USD, distance 1.733 km); Ace Hotel New York, nightly_price 174.0 USD (stay_total 348.0 USD, distance 1.473 km). All prices are before taxes and fees. Note: reported incident counts are not a measure of personal risk.\"\n\nCount words: Let's count roughly.\n\n\"Pod Times Square is 0.61 km from Times Square, nightly_price 245.0 USD (stay_total 490.0 USD) – fits your $250 limit. Cheaper nearby options within ~2 km: West Side YMCA, nightly_price 130.0 USD (stay_total 260.0 USD, distance 1.733 km); Ace Hotel New York, nightly_price 174.0 USD (stay_total 348.0 USD, distance 1.473 km). All prices are before taxes and fees. Note: reported incident counts are not a measure of personal risk.\"\n\nWord count: Pod(1) Times(2) Square(3) is4 0.61km5 from6 Times7 Square,8 nightly_price245.0USD9 (stay_total490.0USD)10 –11 fits12 your13 $25014 limit.15 Cheaper16 nearby17 options18 within19 ~2km:20 West21 Side22 YMCA,23 nightly_price130.0USD24 (stay_total260.0USD,25 distance1.733km);26 Ace27 Hotel28 New29 York,30 nightly_price174.0USD31 (stay_total348.0USD,32 distance1.473km).33 All34 prices35 are36 before37 taxes38 and39 fees.40 Note:41 reported42 incident43 counts44 are45 not46 a47 measure48 of49 personal50 risk.51\n\n51 words, under limit.\n\nWe must ensure numbers exactly as in evidence: 0.61, 245.0, 490.0, 130.0, 260.0, 1.733, 174.0, 348.0, 1.473. Yes.\n\nWe should not mention \"USD per night before taxes and fees unless evidence says otherwise.\" Already said.\n\nReturn plain text."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.087773245,
+   "prompt_tokens": 1308,
+   "prompt_time": 0.112861058,
+   "completion_tokens": 908,
+   "completion_time": 1.886807984,
+   "total_tokens": 2216,
+   "total_time": 1.9996690419999998,
+   "completion_tokens_details": {
+    "reasoning_tokens": 768
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_b1dd3e7a63",
+  "x_groq": {
+   "id": "req_01m94svzw3e9er9rjbpj53b3rn",
+   "seed": 1456421170
+  },
+  "service_tier": "on_demand"
+ }
+}

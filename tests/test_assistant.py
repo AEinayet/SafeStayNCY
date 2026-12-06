@@ -100,3 +100,9 @@ def test_missing_teammate_function_is_reported_not_faked(monkeypatch):
     bot = A.Assistant(llm=FakeLLM([json.dumps(raw)]), today=TODAY)
     r = bot.handle("When is the best month to visit New York?")
     assert r["action"] == "error" and "isn't available yet" in r["text"]
+
+
+def test_round_nested_evidence():
+    import assistant as A
+    assert A._round([{"a": 27.666666666667, "b": [60.354193548387, 3], "c": "x"}]) == \
+        [{"a": 27.67, "b": [60.35, 3], "c": "x"}]

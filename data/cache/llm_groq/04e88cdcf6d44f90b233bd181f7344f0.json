@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Hotel near Times Square in New York from 2027-04-09 for 2 nights, 2 adults, max $250 a night, and cheaper ones nearby.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-04-09\", \"nights\": 2, \"guests\": 2, \"max_price_per_night\": 250, \"month\": 4, \"preferences\": [\"near times square\", \"cheaper nearby\"]}\nNOTES: [\"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"closest hotel within budget to Times Square\", \"name\": \"Pod Times Square\", \"area_id\": \"10\", \"neighbourhood\": \"Precinct 10\", \"nightly_price\": 245.0, \"stay_total\": 490.0, \"cheapest_provider\": \"Vio.com\", \"prices_by_site\": \"Vio.com: 245; Agoda.com: 253; Booking.com: 275\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"5 min\", \"distance_to_landmark_km\": 0.61}, {\"role\": \"cheapest within budget\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 130.0, \"stay_total\": 260.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 130; Trip.com: 140; Vio.com: 155; Booking.com: 173; Official Site: 182\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"3 min\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 130.0, \"stay_total\": 260.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 130; Trip.com: 140; Vio.com: 155; Booking.com: 173; Official Site: 182\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"3 min\"}, {\"role\": \"cheaper hotels within 2 km of Pod Times Square\", \"count\": 2, \"hotels\": [{\"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 130.0, \"stay_total\": 260.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 130; Trip.com: 140; Vio.com: 155; Booking.com: 173; Official Site: 182\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"3 min\", \"distance_km\": 1.73}, {\"name\": \"Ace Hotel New York\", \"area_id\": \"13\", \"neighbourhood\": \"Precinct 13\", \"nightly_price\": 174.0, \"stay_total\": 348.0, \"cheapest_provider\": \"Vio.com\", \"prices_by_site\": \"Vio.com: 174; Agoda.com: 225; Booking.com: 225; Trip.com: 267\", \"currency\": \"USD\", \"check_in\": \"2027-04-09\", \"check_out\": \"2027-04-11\", \"nights\": 2, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"4 min\", \"distance_km\": 1.47}]}, {\"role\": \"search summary\", \"hotels_within_budget\": 6, \"budget_per_night\": 250, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"6 min\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:31:47.775551+00:00",
+ "response": {
+  "id": "chatcmpl-a0daa84c-df33-4c6e-b830-53ab9d3b9593",
+  "object": "chat.completion",
+  "created": 1796531507,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**Pod Times Square** – 0.61 km from Times Square, nightly_price 245.0 USD (stay_total 490.0 USD).  \n\n**Cheaper nearby options (within 2 km):**  \n- **West Side YMCA** – 1.73 km away, nightly_price 130.0 USD (stay_total 260.0 USD).  \n- **Ace Hotel New York** – 1.47 km away, nightly_price 174.0 USD (stay_total 348.0 USD).  \n\nThere are **2** cheaper hotels within 2 km of Pod Times Square.  \n\n*Note: Precincts with the most reported incidents are highlighted in rankings, but incident counts are not a measure of personal risk.*",
+     "reasoning": "We need to produce short helpful answer (max 120 words) using only evidence JSON. Must copy numbers exactly. Provide hotel near Times Square within budget: Pod Times Square nightly_price 245.0. Also cheaper ones nearby: West Side YMCA nightly_price 130.0 distance 1.73 km; Ace Hotel New York nightly_price 174.0 distance 1.47 km. Also mention count of cheaper hotels within 2 km is 2. Also note warning about precincts with most reported incidents? The note says display warning with rankings. Probably need to include warning about reported incidents. Provide short list. Ensure no tables. Use digits. No calculations. Provide max price per night 250. Provide that Pod Times Square is 0.61 km from Times Square. Provide that West Side YMCA is in Precinct 20, Ace Hotel in Precinct 13. Keep under 120 words.\n\nLet's draft ~80 words.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.147342384,
+   "prompt_tokens": 1308,
+   "prompt_time": 0.06706424,
+   "completion_tokens": 366,
+   "completion_time": 0.759802878,
+   "total_tokens": 1674,
+   "total_time": 0.826867118,
+   "completion_tokens_details": {
+    "reasoning_tokens": 191
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_fe269835c7",
+  "x_groq": {
+   "id": "req_01m94syk3jetdbk66fw8cwb1mm",
+   "seed": 959532268
+  },
+  "service_tier": "on_demand"
+ }
+}

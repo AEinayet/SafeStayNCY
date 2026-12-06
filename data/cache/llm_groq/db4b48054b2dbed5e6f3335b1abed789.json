@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\"."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Which precincts had the fewest reported incidents in October?\nREQUEST DETAILS: {\"city\": null, \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": 10, \"preferences\": [\"fewest reported incidents\"]}\nNOTES: [\"Counts are reported incidents (NYPD complaints 2022-2024), not a measure of personal risk or a guarantee of safety.\"]\nEVIDENCE: [{\"area_id\": \"116\", \"neighbourhood\": \"Precinct 116\", \"avg_incidents\": 5.0, \"avg_persons_incidents\": 1.666666666667, \"avg_property_incidents\": 3.0, \"avg_other_incidents\": 0.333333333333, \"baseline_avg_incidents\": 9.0, \"city_share_pct\": 0.010264621954, \"seasonal_ratio\": 0.555555555556, \"month\": 10, \"higher_than_usual\": false, \"years_with_incidents\": 2, \"months_with_incidents\": 23, \"known_precinct_change\": true, \"list_key\": \"fewest_incidents\", \"rank\": 1}, {\"area_id\": \"22\", \"neighbourhood\": \"Precinct 22\", \"avg_incidents\": 27.666666666667, \"avg_persons_incidents\": 14.333333333333, \"avg_property_incidents\": 8.666666666667, \"avg_other_incidents\": 4.666666666667, \"baseline_avg_incidents\": 26.944444444444, \"city_share_pct\": 0.056797574812, \"seasonal_ratio\": 1.026804123711, \"month\": 10, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"fewest_incidents\", \"rank\": 2}, {\"area_id\": \"100\", \"neighbourhood\": \"Precinct 100\", \"avg_incidents\": 227.333333333333, \"avg_persons_incidents\": 85.666666666667, \"avg_property_incidents\": 106.0, \"avg_other_incidents\": 35.666666666667, \"baseline_avg_incidents\": 234.75, \"city_share_pct\": 0.466698144841, \"seasonal_ratio\": 0.968406105786, \"month\": 10, \"higher_than_usual\": false, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"fewest_incidents\", \"rank\": 3}, {\"area_id\": \"76\", \"neighbourhood\": \"Precinct 76\", \"avg_incidents\": 236.333333333333, \"avg_persons_incidents\": 61.666666666667, \"avg_property_incidents\": 112.0, \"avg_other_incidents\": 62.666666666667, \"baseline_avg_incidents\": 226.055555555556, \"city_share_pct\": 0.485174464358, \"seasonal_ratio\": 1.045465716392, \"month\": 10, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"fewest_incidents\", \"rank\": 4}, {\"area_id\": \"123\", \"neighbourhood\": \"Precinct 123\", \"avg_incidents\": 259.333333333333, \"avg_persons_incidents\": 86.666666666667, \"avg_property_incidents\": 117.333333333333, \"avg_other_incidents\": 55.333333333333, \"baseline_avg_incidents\": 237.722222222222, \"city_share_pct\": 0.532391725346, \"seasonal_ratio\": 1.090909090909, \"month\": 10, \"higher_than_usual\": true, \"years_with_incidents\": 3, \"months_with_incidents\": 36, \"known_precinct_change\": false, \"list_key\": \"fewest_incidents\", \"rank\": 5}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:28:54.494014+00:00",
+ "response": {
+  "id": "chatcmpl-4aefb199-c07b-4426-b583-0ae0bce05760",
+  "object": "chat.completion",
+  "created": 1796531333,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "The precincts with the fewest reported incidents in October were:\n\n- Precinct 116 – avg incidents 5.0 (rank 1)  \n- Precinct 22 – avg incidents 27.666666666667 (rank 2)  \n- Precinct 100 – avg incidents 227.333333333333 (rank 3)  \n- Precinct 76 – avg incidents 236.333333333333 (rank 4)  \n- Precinct 123 – avg incidents 259.333333333333 (rank 5)\n\nThese counts are reported incidents (NYPD complaints 2022‑2024) and are not a measure of personal risk.",
+     "reasoning": "We need to answer: Which precincts had the fewest reported incidents in October? Use evidence JSON. Provide short helpful answer, at most 120 words. Must copy numbers exactly as they appear. Provide precinct names and avg_incidents maybe. The evidence includes ranks 1-5. So we list precincts with fewest incidents: Precinct 116 (avg_incidents 5.0), Precinct 22 (avg_incidents 27.666666666667), Precinct 100 (avg_incidents 227.333333333333), Precinct 76 (avg_incidents 236.333333333333), Precinct 123 (avg_incidents 259.333333333333). Probably list top few. Provide note that counts are reported incidents, not a measure of personal risk. Keep under 120 words."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.283172735,
+   "prompt_tokens": 1184,
+   "prompt_time": 0.054935389,
+   "completion_tokens": 331,
+   "completion_time": 0.689957305,
+   "total_tokens": 1515,
+   "total_time": 0.744892694,
+   "completion_tokens_details": {
+    "reasoning_tokens": 172
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_02b0d31eca",
+  "x_groq": {
+   "id": "req_01m94ss9z1ecrth7zwk6zp4bxm",
+   "seed": 1426464977
+  },
+  "service_tier": "on_demand"
+ }
+}

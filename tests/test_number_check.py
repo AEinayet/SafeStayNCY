@@ -72,3 +72,15 @@ def test_zero_count_next_to_a_hotel_is_not_misattributed():
     rows = [{"hotel_name": "West Side YMCA", "nightly_price": 120.0}, {"cheaper_nearby_count": 0}]
     res = nc.check("West Side YMCA costs $120 a night. There are 0 cheaper hotels within 2 km of West Side YMCA.", rows)
     assert res["ok"], res
+
+
+def test_nested_rows_are_entities():
+    rows = [{"name": "Pod Times Square", "nightly_price": 245.0},
+            {"role": "cheaper hotels within 2 km", "count": 2,
+             "hotels": [{"name": "West Side YMCA", "nightly_price": 130.0, "distance_km": 1.733},
+                        {"name": "Ace Hotel New York", "nightly_price": 174.0, "distance_km": 1.473}]}]
+    ok = nc.check("Pod Times Square is $245.0. West Side YMCA is $130.0, 1.733 km away. "
+                  "Ace Hotel New York is $174.0, 1.473 km away.", rows)
+    assert ok["ok"], ok
+    bad = nc.check("Pod Times Square is $174.0 a night.", rows)
+    assert bad["misattributed"], bad

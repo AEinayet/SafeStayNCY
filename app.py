@@ -246,6 +246,29 @@ with tab_map:
     for w in (res.get("data_quality_warnings") or []) if res else []:
         st.caption("Incident data note: " + w)
 
+    st.subheader(f"Hotels within budget ({len(hotels_df)})")
+    if not hotels_df.empty:
+        picks = {}
+        for key, label in (("answer_a", "Cheapest within budget"),
+                           ("answer_b", "Cheapest outside the top-5 precincts")):
+            a = res.get(key) or {}
+            if a.get("name"):
+                picks[a["name"]] = (picks[a["name"]] + " · " if a["name"] in picks else "") + label
+        cols = [c for c in ("pick", "name", "neighbourhood", "nightly_price", "stay_total",
+                            "cheapest_provider", "prices_by_site", "price_source")
+                if c in hotels_df.columns or c == "pick"]
+        tbl = hotels_df.assign(pick=hotels_df["name"].map(picks).fillna(""))
+        tbl = tbl.sort_values("nightly_price")[cols].rename(columns={
+            "pick": "Task 4 pick", "name": "Hotel", "neighbourhood": "Precinct",
+            "nightly_price": "Per night (USD)", "stay_total": f"Total, {int(nights)} nights (USD)",
+            "cheapest_provider": "Cheapest site", "prices_by_site": "All sites",
+            "price_source": "Price source"})
+        st.dataframe(tbl, hide_index=True, width="stretch")
+        st.caption("Prices are per night before taxes and fees, cheapest booking site first. "
+                   "Click a column header to sort.")
+    else:
+        st.info("No hotel within this budget for these dates. Try a higher budget or other dates.")
+
     left, right = st.columns(2)
     with left:
         st.subheader(f"Top 10 attractions · {MONTHS[month - 1]}")

@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: When is the best month to visit New York?\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": []}\nNOTES: []\nEVIDENCE: [{\"month\": 9, \"avg_temperature_f\": 69.44, \"temperature_days\": 150, \"avg_incidents\": 46663.0, \"distance_from_70_f\": 0.56, \"temperature_penalty\": 0.0, \"incident_penalty\": 0.71, \"combined_score\": 0.36, \"rank\": 1, \"month_name\": \"September\", \"recommended\": true}, {\"month\": 6, \"avg_temperature_f\": 70.45, \"temperature_days\": 150, \"avg_incidents\": 48319.33, \"distance_from_70_f\": 0.45, \"temperature_penalty\": 0.0, \"incident_penalty\": 0.9, \"combined_score\": 0.45, \"rank\": 2, \"month_name\": \"June\", \"recommended\": true}, {\"month\": 2, \"avg_temperature_f\": 37.07, \"temperature_days\": 142, \"avg_incidents\": 40424.33, \"distance_from_70_f\": 32.93, \"temperature_penalty\": 0.98, \"incident_penalty\": 0.0, \"combined_score\": 0.49, \"rank\": 3, \"month_name\": \"February\", \"recommended\": true}, {\"month\": 4, \"avg_temperature_f\": 51.34, \"temperature_days\": 150, \"avg_incidents\": 44238.0, \"distance_from_70_f\": 18.66, \"temperature_penalty\": 0.55, \"incident_penalty\": 0.44, \"combined_score\": 0.49, \"rank\": 4, \"month_name\": \"April\", \"recommended\": false}, {\"month\": 8, \"avg_temperature_f\": 75.77, \"temperature_days\": 155, \"avg_incidents\": 48561.33, \"distance_from_70_f\": 5.77, \"temperature_penalty\": 0.16, \"incident_penalty\": 0.93, \"combined_score\": 0.55, \"rank\": 5, \"month_name\": \"August\", \"recommended\": false}, {\"month\": 5, \"avg_temperature_f\": 60.35, \"temperature_days\": 155, \"avg_incidents\": 48386.33, \"distance_from_70_f\": 9.65, \"temperature_penalty\": 0.28, \"incident_penalty\": 0.91, \"combined_score\": 0.59, \"rank\": 6, \"month_name\": \"May\", \"recommended\": false}, {\"month\": 7, \"avg_temperature_f\": 77.38, \"temperature_days\": 155, \"avg_incidents\": 49155.0, \"distance_from_70_f\": 7.38, \"temperature_penalty\": 0.21, \"incident_penalty\": 1.0, \"combined_score\": 0.6, \"rank\": 7, \"month_name\": \"July\", \"recommended\": false}, {\"month\": 11, \"avg_temperature_f\": 49.42, \"temperature_days\": 150, \"avg_incidents\": 45711.33, \"distance_from_70_f\": 20.58, \"temperature_penalty\": 0.61, \"incident_penalty\": 0.61, \"combined_score\": 0.61, \"rank\": 8, \"month_name\": \"November\", \"recommended\": false}, {\"month\": 10, \"avg_temperature_f\": 59.81, \"temperature_days\": 155, \"avg_incidents\": 48711.0, \"distance_from_70_f\": 10.19, \"temperature_penalty\": 0.29, \"incident_penalty\": 0.95, \"combined_score\": 0.62, \"rank\": 9, \"month_name\": \"October\", \"recommended\": false}, {\"month\": 12, \"avg_temperature_f\": 40.51, \"temperature_days\": 155, \"avg_incidents\": 44058.67, \"distance_from_70_f\": 29.49, \"temperature_penalty\": 0.88, \"incident_penalty\": 0.42, \"combined_score\": 0.65, \"rank\": 10, \"month_name\": \"December\", \"recommended\": false}, {\"month\": 3, \"avg_temperature_f\": 44.29, \"temperature_days\": 155, \"avg_incidents\": 45200.0, \"distance_from_70_f\": 25.71, \"temperature_penalty\": 0.76, \"incident_penalty\": 0.55, \"combined_score\": 0.66, \"rank\": 11, \"month_name\": \"March\", \"recommended\": false}, {\"month\": 1, \"avg_temperature_f\": 36.46, \"temperature_days\": 155, \"avg_incidents\": 43465.67, \"distance_from_70_f\": 33.54, \"temperature_penalty\": 1.0, \"incident_penalty\": 0.35, \"combined_score\": 0.67, \"rank\": 12, \"month_name\": \"January\", \"recommended\": false}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:32:19.917642+00:00",
+ "response": {
+  "id": "chatcmpl-fdc4b43e-764b-4ef6-b943-ad2e9bf410c7",
+  "object": "chat.completion",
+  "created": 1796531539,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "September is the top‑ranked month (rank 1) and is marked as recommended. It offers an average temperature of 69.44 °F, only 0.56 °F away from the ideal 70 °F, with about 46,663.0 reported incidents. This combination gives it the best combined score (0.36) for visiting New York.",
+     "reasoning": "We need to answer: \"When is the best month to visit New York?\" Use evidence. The evidence includes recommended months: September (rank 1), June (rank 2), February (rank 3) are recommended true. Best month likely September as rank 1, recommended true. Provide short answer with month name and maybe temperature and incidents. Must copy numbers exactly. Provide at most 120 words. Use plain text, no tables. Use \"reported incidents\". Provide numbers: avg temperature 69.44°F, avg incidents 46663.0, distance from 70°F 0.56, combined_score 0.36, rank 1. Also mention it's recommended. Provide suggestion. Ensure no more than 120 words. Let's craft.\n\nWord count: maybe ~50 words.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.149034664,
+   "prompt_tokens": 1455,
+   "prompt_time": 0.060506019,
+   "completion_tokens": 250,
+   "completion_time": 0.521389766,
+   "total_tokens": 1705,
+   "total_time": 0.581895785,
+   "completion_tokens_details": {
+    "reasoning_tokens": 163
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_02b0d31eca",
+  "x_groq": {
+   "id": "req_01m94szjfqe18ssktd2f46z6eg",
+   "seed": 702137210
+  },
+  "service_tier": "on_demand"
+ }
+}
