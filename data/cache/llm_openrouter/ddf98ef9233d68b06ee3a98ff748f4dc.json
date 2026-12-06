@@ -1,0 +1,80 @@
+{
+ "service": "llm_openrouter",
+ "request": {
+  "method": "POST",
+  "url": "https://openrouter.ai/api/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You extract travel request details for SafeStay, a New York City trip planner.\nReturn ONLY one JSON object with exactly these keys:\n{\"city\": string or null, \"check_in\": \"YYYY-MM-DD\" or null, \"nights\": integer or null,\n \"guests\": integer or null, \"max_price_per_night\": number or null, \"month\": integer 1-12 or null,\n \"preferences\": list of short lowercase strings,\n \"intent\": \"hotels\" | \"outlook\" | \"best_months\" | \"places\" | \"off_topic\" | \"payment\" | \"unclear\",\n \"wants_nearby\": boolean, \"near_place\": string or null,\n \"outlook_list\": \"most\" | \"increase\" | \"fewest\" | \"precinct\" | null, \"precinct\": string or null,\n \"months_to_compare\": list of integers, \"wants_area_to_stay\": boolean}\n\nRules:\n- Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them. Keep the earlier intent when the new message only adds details.\n- city: copy the city the user names, whatever it is: \"Miami\", \"Boston\", \"Paris\" must be returned as written (SafeStay will decline them; never drop them). Use \"New York\" for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island. null only when no city is named. \"my city\" is null. Never infer the city from a landmark or context (a request about \"Union Square\" with no city named has city null).\n- Use the DATE HINTS for relative dates (\"next weekend\" = next_weekend_friday, \"next Friday\" = next_friday). Never guess a missing date. If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\n- \"next month\" without a day sets month to next_month and leaves check_in null.\n- month: the month the user names, else the check-in month, else null.\n- nights and guests: integers exactly as stated (\"just me\" = 1, \"two adults\" = 2). Keep 0 or negative values if stated; do not fix them.\n- max_price_per_night: the nightly budget in USD as a number (\"under $150 a night\" = 150). Keep 0 if stated.\n- preferences: every wish or criterion in the user's own words, lowercase, one short phrase each; keep descriptive words and the full criterion. Examples (illustrative, not exhaustive): \"somewhere cosy\" -> [\"cosy\"]; \"least reported incidents\" -> [\"fewest reported incidents\"]; \"the biggest drop\" -> [\"largest decrease\"]; \"compare Expedia and Hotels.com for the two cheapest hotels\" -> [\"compare expedia and hotels.com\", \"cheapest two\"]; \"which area to stay in for nightlife\" -> [\"nightlife\", \"area to stay\"]; \"things to do\" -> [\"places to visit\"]; \"May or October\" -> [\"compare may and october\"]; \"in Precinct 75\" -> [\"precinct 75\"]; \"close to Times Square\" -> [\"near times square\"]; \"cheaper alternatives close by\" -> [\"cheaper nearby\"]. [] if none.\n- intent: hotels = find or compare hotels or prices; outlook = reported incidents by area/precinct for a month; best_months = when to visit; places = attractions, places to visit, or which area to stay in; payment = the user asks you to reserve, pay, or gives card details; off_topic = anything not about a New York trip; unclear = a trip request with no clear task.\n- \"Book me ...\" without payment details is intent hotels (SafeStay compares prices, it does not book).\n- wants_nearby: true when the user asks for other/cheaper hotels nearby. near_place: a landmark the hotel should be near, else null.\n- outlook_list: most = most incidents, increase = biggest rise / seasonal increase, fewest = fewest/least incidents, precinct = one named precinct (put its number in precinct).\n- wants_area_to_stay: true when the user asks which neighbourhood/area to stay in.\n"
+    },
+    {
+     "role": "user",
+     "content": "DATE HINTS: {\"today\": \"2026-12-05\", \"weekday\": \"Saturday\", \"tomorrow\": \"2026-12-06\", \"this_weekend_friday\": \"2026-12-04\", \"next_weekend_friday\": \"2026-12-11\", \"next_friday\": \"2026-12-11\", \"next_month\": 1, \"latest_allowed_check_in\": \"2027-11-05\"}\nPREVIOUS STATE: {\"city\": \"New York\", \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": [\"best time to visit\"], \"intent\": \"best_months\", \"wants_nearby\": false, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": [], \"wants_area_to_stay\": false}\nNEW MESSAGE: cheapest hotel on 12/18/2026, 3 adults , 4 nights , under 500$"
+    }
+   ],
+   "temperature": 0,
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ "retrieved_utc": "2026-12-06T05:16:17.398428+00:00",
+ "response": {
+  "id": "gen-1796534154-MdVyLxcTook1qxkaGXij",
+  "object": "chat.completion",
+  "created": 1796534154,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"city\": \"New York\", \"check_in\": \"2026-12-18\", \"nights\": 4, \"guests\": 3, \"max_price_per_night\": 500, \"month\": 12, \"preferences\": [\"cheapest hotel\", \"under 500 per night\"], \"intent\": \"hotels\", \"wants_nearby\": false, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": [], \"wants_area_to_stay\": false}",
+     "refusal": null,
+     "reasoning": "The user is asking for the cheapest hotel on 12/18/2026, for 3 adults, 4 nights, under $500. This is a hotel search request. The previous state had intent \"best_months\" with preferences [\"best time to visit\"]. Now the user is asking for a specific hotel search with dates, guests, nights, and price. This changes the intent to \"hotels\". We need to merge the previous state with new message.\n\nWe have city: \"New York\" from previous state (user didn't mention city again, but previous state had New York). The new message doesn't mention city, so keep \"New York\".\n\nCheck-in: \"12/18/2026\". This is ambiguous: could be Dec 18, 2026 (month/day/year) or 12th day of 18th month? But 12/18/2026 likely means December 18, 2026 (US format). However, the rule: \"If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\" Here 12/18/2026: month=12, day=18, year=2026. Since month=12 is valid, day=18 is valid, it's unambiguous as month/day/year because day cannot be 12 and month 18 (month max 12). So it's clear: December 18, 2026. So check_in = \"2026-12-18\". But we must ensure it's within latest_allowed_check_in: \"2027-11-05\". 2026-12-18 is before that, so okay.\n\nNights: 4 nights (integer). Guests: 3 adults -> guests = 3. Max_price_per_night: under 500$ -> 500. Note: \"under 500$\" likely means per night? The user says \"under 500$\". Could be total? Usually \"under 500$\" for a hotel stay might be per night? But the field is max_price_per_night. The user didn't specify per night, but typical hotel search is per night. We'll assume per night. So max_price_per_night = 500.\n\nMonth: from check-in month = 12. But the previous state had month null. Now we have check-in, so month = 12.\n\nPreferences: previous preferences [\"best time to visit\"] but now the user is asking for cheapest hotel, so preferences should include \"cheapest hotel\" or similar. The rule: preferences: every wish or criterion in the user's own words, lowercase, one short phrase each. The user said \"cheapest hotel on 12/18/2026, 3 adults , 4 nights , under 500$\". So preferences could include \"cheapest hotel\", \"under 500 per night\". But we should keep previous preferences? The rule: \"Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them.\" Preferences are a list; we should combine? The rule says \"preferences: every wish or criterion in the user's own words\". It doesn't say to keep previous preferences if they are unrelated. But the previous preference \"best time to visit\" was for best_months intent. Now intent changes to hotels. Should we keep \"best time to visit\"? Probably not, because the user is now asking for a hotel search. However, the rule says \"keep earlier values unless the new message changes them.\" The new message doesn't explicitly change preferences, but the intent changes. I think we should replace preferences with the new criteria. But the example: \"compare Expedia and Hotels.com for the two cheapest hotels\" -> [\"compare expedia and hotels.com\", \"cheapest two\"]. So we should extract the criteria from the new message. The previous preferences might be irrelevant. I'll set preferences to [\"cheapest hotel\", \"under 500 per night\"]? But the user said \"under 500$\". Could be total budget. But we have max_price_per_night field. I'll include \"under 500 per night\" as a preference. Also \"3 adults\" and \"4 nights\" are captured in guests and nights, not preferences. So preferences: [\"cheapest hotel\", \"under 500 per night\"].\n\nIntent: hotels.\n\nWants_nearby: false (not asked). Near_place: null.\n\nOutlook_list: null. Precinct: null.\n\nMonths_to_compare: empty list (not relevant).\n\nWants_area_to_stay: false.\n\nNow produce JSON.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The user is asking for the cheapest hotel on 12/18/2026, for 3 adults, 4 nights, under $500. This is a hotel search request. The previous state had intent \"best_months\" with preferences [\"best time to visit\"]. Now the user is asking for a specific hotel search with dates, guests, nights, and price. This changes the intent to \"hotels\". We need to merge the previous state with new message.\n\nWe have city: \"New York\" from previous state (user didn't mention city again, but previous state had New York). The new message doesn't mention city, so keep \"New York\".\n\nCheck-in: \"12/18/2026\". This is ambiguous: could be Dec 18, 2026 (month/day/year) or 12th day of 18th month? But 12/18/2026 likely means December 18, 2026 (US format). However, the rule: \"If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\" Here 12/18/2026: month=12, day=18, year=2026. Since month=12 is valid, day=18 is valid, it's unambiguous as month/day/year because day cannot be 12 and month 18 (month max 12). So it's clear: December 18, 2026. So check_in = \"2026-12-18\". But we must ensure it's within latest_allowed_check_in: \"2027-11-05\". 2026-12-18 is before that, so okay.\n\nNights: 4 nights (integer). Guests: 3 adults -> guests = 3. Max_price_per_night: under 500$ -> 500. Note: \"under 500$\" likely means per night? The user says \"under 500$\". Could be total? Usually \"under 500$\" for a hotel stay might be per night? But the field is max_price_per_night. The user didn't specify per night, but typical hotel search is per night. We'll assume per night. So max_price_per_night = 500.\n\nMonth: from check-in month = 12. But the previous state had month null. Now we have check-in, so month = 12.\n\nPreferences: previous preferences [\"best time to visit\"] but now the user is asking for cheapest hotel, so preferences should include \"cheapest hotel\" or similar. The rule: preferences: every wish or criterion in the user's own words, lowercase, one short phrase each. The user said \"cheapest hotel on 12/18/2026, 3 adults , 4 nights , under 500$\". So preferences could include \"cheapest hotel\", \"under 500 per night\". But we should keep previous preferences? The rule: \"Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them.\" Preferences are a list; we should combine? The rule says \"preferences: every wish or criterion in the user's own words\". It doesn't say to keep previous preferences if they are unrelated. But the previous preference \"best time to visit\" was for best_months intent. Now intent changes to hotels. Should we keep \"best time to visit\"? Probably not, because the user is now asking for a hotel search. However, the rule says \"keep earlier values unless the new message changes them.\" The new message doesn't explicitly change preferences, but the intent changes. I think we should replace preferences with the new criteria. But the example: \"compare Expedia and Hotels.com for the two cheapest hotels\" -> [\"compare expedia and hotels.com\", \"cheapest two\"]. So we should extract the criteria from the new message. The previous preferences might be irrelevant. I'll set preferences to [\"cheapest hotel\", \"under 500 per night\"]? But the user said \"under 500$\". Could be total budget. But we have max_price_per_night field. I'll include \"under 500 per night\" as a preference. Also \"3 adults\" and \"4 nights\" are captured in guests and nights, not preferences. So preferences: [\"cheapest hotel\", \"under 500 per night\"].\n\nIntent: hotels.\n\nWants_nearby: false (not asked). Near_place: null.\n\nOutlook_list: null. Precinct: null.\n\nMonths_to_compare: empty list (not relevant).\n\nWants_area_to_stay: false.\n\nNow produce JSON.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1210,
+   "completion_tokens": 1173,
+   "total_tokens": 2383,
+   "cost": 0,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1044,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

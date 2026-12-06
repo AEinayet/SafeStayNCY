@@ -345,5 +345,8 @@ runs even at temperature 0. That was the "0 cheaper hotels" false alarm describe
 - running the evaluations;
 - drafting this contribution.
 
-Member 3 directed the work, reviewed the changes, and decided what was committed. The full unedited chat
-is saved as `ai_transcripts/Mamoudou-ClaudeCode-1.pdf`.
+Member 3 directed the work, reviewed the changes, and decided what was committed. The chat is saved as
+`ai_transcripts/Mamoudou-ClaudeCode-1.pdf`. It is a condensed 10-page version: every user message and every Claude
+reply in order, with messages over 600 characters shortened (each cut marked). The 246 tool calls Claude made (file
+reads, edits and commands) and their outputs, the four pasted team-rules documents and the automatic summary are left
+out.

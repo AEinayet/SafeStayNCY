@@ -1,0 +1,40 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d27416412",
+  "chk_in": "2026-12-18",
+  "chk_out": "2026-12-22",
+  "adults": 3
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d27416412&chk_in=2026-12-18&chk_out=2026-12-22&adults=3",
+ "retrieved_utc": "2026-12-06T05:06:28.341186+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2026-12-18",
+   "chk_out": "2026-12-22",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "CtripTA",
+     "name": "Trip.com",
+     "rate": 330,
+     "tax": null
+    },
+    {
+     "code": "Agoda",
+     "name": "Agoda.com",
+     "rate": 367,
+     "tax": null
+    },
+    {
+     "code": "Vio",
+     "name": "Vio.com",
+     "rate": 302,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796533582781
+ }
+}

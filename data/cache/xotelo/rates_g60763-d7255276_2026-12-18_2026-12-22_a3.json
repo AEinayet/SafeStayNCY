@@ -1,0 +1,28 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d7255276",
+  "chk_in": "2026-12-18",
+  "chk_out": "2026-12-22",
+  "adults": 3
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d7255276&chk_in=2026-12-18&chk_out=2026-12-22&adults=3",
+ "retrieved_utc": "2026-12-06T05:05:34.558559+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2026-12-18",
+   "chk_out": "2026-12-22",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "Vio",
+     "name": "Vio.com",
+     "rate": 2067,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796533528936
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d93507",
+  "chk_in": "2026-12-18",
+  "chk_out": "2026-12-22",
+  "adults": 3
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d93507&chk_in=2026-12-18&chk_out=2026-12-22&adults=3",
+ "retrieved_utc": "2026-12-06T05:05:59.214461+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2026-12-18",
+   "chk_out": "2026-12-22",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "Marriott1",
+     "name": "Marriott Hotels",
+     "rate": 1598,
+     "tax": null
+    },
+    {
+     "code": "Agoda",
+     "name": "Agoda.com",
+     "rate": 1598,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796533555884
+ }
+}

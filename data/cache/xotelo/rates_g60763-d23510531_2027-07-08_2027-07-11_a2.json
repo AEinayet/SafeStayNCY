@@ -1,0 +1,46 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d23510531",
+  "chk_in": "2027-07-08",
+  "chk_out": "2027-07-11",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d23510531&chk_in=2027-07-08&chk_out=2027-07-11&adults=2",
+ "retrieved_utc": "2026-12-06T05:21:19.010274+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2027-07-08",
+   "chk_out": "2027-07-11",
+   "currency": "USD",
+   "rates": [
+    {
+     "code": "Pestana",
+     "name": "Pestana Hotel Group",
+     "rate": 250,
+     "tax": null
+    },
+    {
+     "code": "BookingCom",
+     "name": "Booking.com",
+     "rate": 303,
+     "tax": null
+    },
+    {
+     "code": "Agoda",
+     "name": "Agoda.com",
+     "rate": 272,
+     "tax": null
+    },
+    {
+     "code": "CtripTA",
+     "name": "Trip.com",
+     "rate": 287,
+     "tax": null
+    }
+   ]
+  },
+  "timestamp": 1796534475748
+ }
+}

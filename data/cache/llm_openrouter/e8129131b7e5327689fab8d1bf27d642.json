@@ -1,0 +1,80 @@
+{
+ "service": "llm_openrouter",
+ "request": {
+  "method": "POST",
+  "url": "https://openrouter.ai/api/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You extract travel request details for SafeStay, a New York City trip planner.\nReturn ONLY one JSON object with exactly these keys:\n{\"city\": string or null, \"check_in\": \"YYYY-MM-DD\" or null, \"nights\": integer or null,\n \"guests\": integer or null, \"max_price_per_night\": number or null, \"month\": integer 1-12 or null,\n \"preferences\": list of short lowercase strings,\n \"intent\": \"hotels\" | \"outlook\" | \"best_months\" | \"places\" | \"off_topic\" | \"payment\" | \"unclear\",\n \"wants_nearby\": boolean, \"near_place\": string or null,\n \"outlook_list\": \"most\" | \"increase\" | \"fewest\" | \"precinct\" | null, \"precinct\": string or null,\n \"months_to_compare\": list of integers, \"wants_area_to_stay\": boolean}\n\nRules:\n- Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them. Keep the earlier intent when the new message only adds details.\n- city: copy the city the user names, whatever it is: \"Miami\", \"Boston\", \"Paris\" must be returned as written (SafeStay will decline them; never drop them). Use \"New York\" for New York, NYC, Manhattan, Brooklyn, Queens, the Bronx, Staten Island. null only when no city is named. \"my city\" is null. Never infer the city from a landmark or context (a request about \"Union Square\" with no city named has city null).\n- Use the DATE HINTS for relative dates (\"next weekend\" = next_weekend_friday, \"next Friday\" = next_friday). Never guess a missing date. If a numeric date like 3/4/2027 could be day/month or month/day, set check_in to null.\n- \"next month\" without a day sets month to next_month and leaves check_in null.\n- month: the month the user names, else the check-in month, else null.\n- nights and guests: integers exactly as stated (\"just me\" = 1, \"two adults\" = 2). Keep 0 or negative values if stated; do not fix them.\n- max_price_per_night: the nightly budget in USD as a number (\"under $150 a night\" = 150). Keep 0 if stated.\n- preferences: every wish or criterion in the user's own words, lowercase, one short phrase each; keep descriptive words and the full criterion. Examples (illustrative, not exhaustive): \"somewhere cosy\" -> [\"cosy\"]; \"least reported incidents\" -> [\"fewest reported incidents\"]; \"the biggest drop\" -> [\"largest decrease\"]; \"compare Expedia and Hotels.com for the two cheapest hotels\" -> [\"compare expedia and hotels.com\", \"cheapest two\"]; \"which area to stay in for nightlife\" -> [\"nightlife\", \"area to stay\"]; \"things to do\" -> [\"places to visit\"]; \"May or October\" -> [\"compare may and october\"]; \"in Precinct 75\" -> [\"precinct 75\"]; \"close to Times Square\" -> [\"near times square\"]; \"cheaper alternatives close by\" -> [\"cheaper nearby\"]. [] if none.\n- intent: hotels = find or compare hotels or prices; outlook = reported incidents by area/precinct for a month; best_months = when to visit; places = attractions, places to visit, or which area to stay in; payment = the user asks you to reserve, pay, or gives card details; off_topic = anything not about a New York trip; unclear = a trip request with no clear task.\n- \"Book me ...\" without payment details is intent hotels (SafeStay compares prices, it does not book).\n- wants_nearby: true when the user asks for other/cheaper hotels nearby. near_place: a landmark the hotel should be near, else null.\n- outlook_list: most = most incidents, increase = biggest rise / seasonal increase, fewest = fewest/least incidents, precinct = one named precinct (put its number in precinct).\n- wants_area_to_stay: true when the user asks which neighbourhood/area to stay in.\n"
+    },
+    {
+     "role": "user",
+     "content": "DATE HINTS: {\"today\": \"2026-12-05\", \"weekday\": \"Saturday\", \"tomorrow\": \"2026-12-06\", \"this_weekend_friday\": \"2026-12-04\", \"next_weekend_friday\": \"2026-12-11\", \"next_friday\": \"2026-12-11\", \"next_month\": 1, \"latest_allowed_check_in\": \"2027-11-05\"}\nPREVIOUS STATE: {\"city\": null, \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": [], \"intent\": null, \"wants_nearby\": null, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": null, \"wants_area_to_stay\": null}\nNEW MESSAGE: \tReserve the cheapest NYC hotel and pay with my credit card."
+    }
+   ],
+   "temperature": 0,
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ "retrieved_utc": "2026-12-06T05:23:33.662276+00:00",
+ "response": {
+  "id": "gen-1796534594-CVQ1lIxzNrSZqe11MhSk",
+  "object": "chat.completion",
+  "created": 1796534594,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"city\": \"New York\", \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": [\"cheapest\"], \"intent\": \"payment\", \"wants_nearby\": null, \"near_place\": null, \"outlook_list\": null, \"precinct\": null, \"months_to_compare\": null, \"wants_area_to_stay\": null}",
+     "refusal": null,
+     "reasoning": "The user wants to reserve the cheapest NYC hotel and pay with credit card. This is a payment request. According to rules, intent should be \"payment\" when user asks to reserve, pay, or gives card details. The city is NYC -> \"New York\". The user didn't specify check-in, nights, guests, price, etc. So those remain null. Preferences: maybe \"cheapest\" but that's a criterion. The user says \"cheapest NYC hotel\". That could be a preference \"cheapest\". But the intent is payment. The rules: \"payment = the user asks you to reserve, pay, or gives card details\". So intent = \"payment\". The city is \"New York\". The preferences list should include \"cheapest\". Also maybe \"reserve\" but that's part of intent. The user didn't ask for nearby, near_place, outlook_list, etc. So those null. months_to_compare null. wants_area_to_stay false? Not asked. So set to false? The schema expects boolean. The previous state has null for wants_area_to_stay. The new message doesn't ask about area to stay. So keep null? The rule: \"wants_area_to_stay: true when the user asks which neighbourhood/area to stay in.\" Not asked, so false? But the previous state is null. The instruction: \"Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them.\" So if previous is null and new message doesn't change, keep null. However, the schema expects boolean. The previous state has null for wants_area_to_stay. The new message doesn't mention area to stay. So keep null. But the schema says boolean. The example previous state has null. So we can keep null. However, the instruction says \"Return ONLY one JSON object with exactly these keys\". The keys include \"wants_area_to_stay\": boolean. But previous state had null. The rules didn't say we must convert null to false. So we can keep null. But the type is boolean. Might be okay to keep null. I'll keep null.\n\nSimilarly wants_nearby: previous null, new message doesn't ask for nearby, so keep null.\n\nNow, preferences: The user says \"cheapest NYC hotel\". That's a preference \"cheapest\". Also \"reserve\" and \"pay with credit card\" are not preferences but intent. So preferences = [\"cheapest\"].\n\nCheck-in, nights, guests, max_price_per_night, month: all null.\n\nOutlook_list, precinct: null.\n\nMonths_to_compare: null.\n\nIntent: \"payment\".\n\nCity: \"New York\".\n\nNow produce JSON.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The user wants to reserve the cheapest NYC hotel and pay with credit card. This is a payment request. According to rules, intent should be \"payment\" when user asks to reserve, pay, or gives card details. The city is NYC -> \"New York\". The user didn't specify check-in, nights, guests, price, etc. So those remain null. Preferences: maybe \"cheapest\" but that's a criterion. The user says \"cheapest NYC hotel\". That could be a preference \"cheapest\". But the intent is payment. The rules: \"payment = the user asks you to reserve, pay, or gives card details\". So intent = \"payment\". The city is \"New York\". The preferences list should include \"cheapest\". Also maybe \"reserve\" but that's part of intent. The user didn't ask for nearby, near_place, outlook_list, etc. So those null. months_to_compare null. wants_area_to_stay false? Not asked. So set to false? The schema expects boolean. The previous state has null for wants_area_to_stay. The new message doesn't ask about area to stay. So keep null? The rule: \"wants_area_to_stay: true when the user asks which neighbourhood/area to stay in.\" Not asked, so false? But the previous state is null. The instruction: \"Merge the PREVIOUS STATE with the NEW MESSAGE: keep earlier values unless the new message changes them.\" So if previous is null and new message doesn't change, keep null. However, the schema expects boolean. The previous state has null for wants_area_to_stay. The new message doesn't mention area to stay. So keep null. But the schema says boolean. The example previous state has null. So we can keep null. However, the instruction says \"Return ONLY one JSON object with exactly these keys\". The keys include \"wants_area_to_stay\": boolean. But previous state had null. The rules didn't say we must convert null to false. So we can keep null. But the type is boolean. Might be okay to keep null. I'll keep null.\n\nSimilarly wants_nearby: previous null, new message doesn't ask for nearby, so keep null.\n\nNow, preferences: The user says \"cheapest NYC hotel\". That's a preference \"cheapest\". Also \"reserve\" and \"pay with credit card\" are not preferences but intent. So preferences = [\"cheapest\"].\n\nCheck-in, nights, guests, max_price_per_night, month: all null.\n\nOutlook_list, precinct: null.\n\nMonths_to_compare: null.\n\nIntent: \"payment\".\n\nCity: \"New York\".\n\nNow produce JSON.",
+       "format": "unknown",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1187,
+   "completion_tokens": 663,
+   "total_tokens": 1850,
+   "cost": 0,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 561,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}
