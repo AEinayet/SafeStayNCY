@@ -1,0 +1,63 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: cheapest hotel on 12/18/2026, 3 adults , 4 nights , under 500$\nREQUEST DETAILS: {\"city\": null, \"check_in\": \"2026-12-18\", \"nights\": 4, \"guests\": 3, \"max_price_per_night\": 500, \"month\": 12, \"preferences\": [\"cheapest\"]}\nNOTES: [\"There are no saved hotel prices for these dates yet. Turn on Live hotel prices to fetch them (this takes about 2 minutes), or try other dates.\", \"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"search summary\", \"prices_checked\": 0, \"reason\": \"There are no saved hotel prices for these dates yet. Turn on Live hotel prices to fetch them (this takes about 2 minutes), or try other dates.\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:55:14.895749+00:00",
+ "response": {
+  "id": "chatcmpl-21546b5b-9af5-4a98-9dea-924ce1dda7e2",
+  "object": "chat.completion",
+  "created": 1796532914,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "I’m sorry—I don’t have any hotel price information for a stay starting 12/18/2026. Try adjusting your search, such as selecting different dates or a higher budget, and then check again.",
+     "reasoning": "We need to respond per developer instructions: Use only evidence JSON. Evidence says no saved hotel prices for these dates. So we must say that no matching hotels found, suggest a change (e.g., higher budget or different dates). Must be short, at most 120 words. No tables. No mention of JSON. Provide plain text."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.077354188,
+   "prompt_tokens": 498,
+   "prompt_time": 0.01476724,
+   "completion_tokens": 121,
+   "completion_time": 0.252657855,
+   "total_tokens": 619,
+   "total_time": 0.267425095,
+   "prompt_tokens_details": {
+    "cached_tokens": 256
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 69
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_e1a78f200e",
+  "x_groq": {
+   "id": "req_01m94v9htye3k9cppvacqs9vq5",
+   "seed": 703796505
+  },
+  "service_tier": "on_demand"
+ }
+}

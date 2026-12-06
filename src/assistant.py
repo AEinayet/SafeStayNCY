@@ -357,12 +357,36 @@ def _slim(row, cols):
     return {k: row.get(k) for k in cols if k in row}
 
 
+NO_SAVED_PRICES = ("There are no saved hotel prices for these dates yet. Turn on Live hotel prices "
+                   "to fetch them (this takes about 2 minutes), or try other dates.")
+_ISO = re.compile(r"`?\b(\d{4})-(\d{2})-(\d{2})\b`?")
+
+
+def pretty_dates(text):
+    """2024-12-18 -> December 18, 2024 for display (after the number check has run)."""
+    def fmt(m):
+        try:
+            d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            return m.group(0)
+        return f"{MONTH_NAMES[d.month - 1]} {d.day}, {d.year}"
+    return _ISO.sub(fmt, number_check.normalize_text(text or "")).replace("`", "")
+
+
 def run_hotels(f, hints, allow_live):
     search = TASKS["hotels"]()
     res = search(f["check_in"], f["nights"], f["guests"], f["max_price_per_night"],
                  f["month"], allow_live=allow_live)
     hotels = res.get("hotels") or []
-    notes = [res["message"]] if res.get("message") else []
+    fs = res.get("filter_stats") or {}
+    # No hotel checked at all: no saved prices for these dates and live calls are off.
+    # Say so instead of "no hotels match", which would be untrue.
+    no_saved_prices = (not hotels and not allow_live and not fs.get("cache_hits")
+                       and fs.get("not_checked", 0) > 0)
+    if no_saved_prices:
+        notes = [NO_SAVED_PRICES]
+    else:
+        notes = [res["message"]] if res.get("message") else []
     if res.get("top5_note", "").startswith("STUB"):
         notes.append("The five precincts used for 'outside the top five' are a "
                      "placeholder until Member 1's incident results are connected.")
@@ -414,6 +438,10 @@ def run_hotels(f, hints, allow_live):
               # hotels.py keeps its own Xotelo cache; pass its call counts on (Task 7)
               "xotelo_live_calls": (res.get("filter_stats") or {}).get("live_calls", 0),
               "xotelo_cached_reads": (res.get("filter_stats") or {}).get("cache_hits", 0)}
+    if no_saved_prices:
+        evidence.append({"role": "search summary", "prices_checked": 0,
+                         "reason": NO_SAVED_PRICES})
+        return evidence, tables, _sources(res, []), status, notes, {"hotels": map_hotels}
     evidence.append({"role": "search summary", "hotels_within_budget": len(hotels),
                      "budget_per_night": f["max_price_per_night"], "currency": "USD",
                      "taxes_fees": "not included", "oldest_cache_age": ds.get("oldest_cache_age")})
@@ -634,7 +662,7 @@ class Assistant:
         out["check"] = res["checks"][-1]
         out["check_attempts"] = res["attempts"]
         if res["ok"]:
-            out.update(action="answer", text=res["text"])
+            out.update(action="answer", text=pretty_dates(res["text"]))
         else:
             out.update(action="answer", text=(
                 "I couldn't write a summary whose numbers all match the data, so here "

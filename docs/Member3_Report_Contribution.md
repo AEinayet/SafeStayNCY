@@ -257,10 +257,10 @@ prices cannot change between runs.
 | Route accuracy (answer turns) | 6/6 | 15/15 |
 | Number checks passed | 6/6 | 15/15 |
 | Key number shown correctly | 1/6 | 6/6 |
-| Mean / max time per turn | 25.3 s / 136.0 s | 6.7 s / 88.6 s |
-| LLM calls (answered from cache) | 36 (8) | 47 (30) |
+| Mean / max time per turn | 25.3 s / 136.0 s | 2.3 s / 20.3 s |
+| LLM calls (answered from cache) | 36 (8) | 48 (44) |
 | Other API calls, live / cached | 180 / 0 | 0 / 360 |
-| Backup model used | 1 turn | 1 turn (B10.2, Groq tokens-per-minute limit) |
+| Backup model used | 1 turn | 0 turns |
 
 **What changed between the runs.** The test labels were never changed.
 
@@ -284,13 +284,16 @@ prices cannot change between runs.
 
    The answer prompt also changed: evidence numbers are rounded to 2 decimals (27.666666666667 became
    27.67), and the model is told to write plain words instead of field names such as "nightly_price".
+   Dates are shown as "December 18, 2024" after the check. When no saved prices exist and live
+   prices are off, the assistant now says so instead of "no hotels match".
 5. **The key-number result in run 1 (1 of 6) was a measurement artifact.** The independent check ran
    after the assistant and fetched more live prices, so the cheapest hotel changed in between. With
    saved prices it is 6 of 6.
 
-**Timing and the backup model.** 30 of 47 LLM replies in the final run came from the cache. B10.2
-took 88.6 s: Groq's tokens-per-minute limit was reached, the client waited and retried 3 times, then
-used the disclosed backup model. Its answer still passed the number check. Run 1, which was all live,
+**Timing and the backup model.** 44 of 48 LLM replies in the final run came from the cache, so its
+times are short. In the run just before it, after the answer prompt changed and many answers were
+regenerated live, B10.2 took 88.6 s: Groq's tokens-per-minute limit was reached, the client waited and
+retried 3 times, then used the disclosed backup model. That answer still passed the number check. Run 1, which was all live,
 averaged 25.3 s per turn. In a live test, a hotel search with no saved prices took about 110 s, because
 prices are fetched hotel by hotel with at least 1 s between calls.
 

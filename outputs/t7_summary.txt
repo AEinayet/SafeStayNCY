@@ -12,9 +12,9 @@ Action accuracy: 30/30 (100%)
 Route accuracy (answer turns): 15/15 (100%)
 Number checks passed: 15/15 (100%)
 Key number shown correctly (hotel answers vs direct Task 4 result): 6/6 (100%)
-Elapsed per turn: mean 6.7 s, max 88.6 s
-LLM calls: 47 total (30 answered from the LLM cache); other API calls: 0 live, 360 from cache
-Backup model used: 1 turn(s)
+Elapsed per turn: mean 2.3 s, max 20.3 s
+LLM calls: 48 total (44 answered from the LLM cache); other API calls: 0 live, 360 from cache
+Backup model used: 0 turn(s)
 
 Failures:
   B04.1 Task 6 best months: field mismatch: preferences

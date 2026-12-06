@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: Cheapest hotel in New York for 3 nights from March 15, 2027, two adults, under $200 a night.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-03-15\", \"nights\": 3, \"guests\": 2, \"max_price_per_night\": 200, \"month\": 3, \"preferences\": [\"cheapest\"]}\nNOTES: [\"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"cheapest within budget\", \"name\": \"Central Park West Hostel\", \"area_id\": \"24\", \"neighbourhood\": \"Precinct 24\", \"nightly_price\": 83.0, \"stay_total\": 249.0, \"cheapest_provider\": \"Official Site\", \"prices_by_site\": \"Official Site: 83; Agoda.com: 114; Trip.com: 114; Vio.com: 117\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 d 4 h\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"Central Park West Hostel\", \"area_id\": \"24\", \"neighbourhood\": \"Precinct 24\", \"nightly_price\": 83.0, \"stay_total\": 249.0, \"cheapest_provider\": \"Official Site\", \"prices_by_site\": \"Official Site: 83; Agoda.com: 114; Trip.com: 114; Vio.com: 117\", \"currency\": \"USD\", \"check_in\": \"2027-03-15\", \"check_out\": \"2027-03-18\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"2 d 4 h\"}, {\"role\": \"search summary\", \"hotels_within_budget\": 65, \"budget_per_night\": 200, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"2 d 5 h\"}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:50:41.267860+00:00",
+ "response": {
+  "id": "chatcmpl-123c6f6c-4250-4d15-9353-66847bbc515d",
+  "object": "chat.completion",
+  "created": 1796532640,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "The cheapest option is Central Park West Hostel in Precinct 24 at **$83 per night**, total **$249** for 3 nights. It meets your budget. Note: Precinct 24 is not among the five precincts with the most reported incidents; reported incidents are not a measure of personal risk.",
+     "reasoning": "We need to answer: cheapest hotel under $200 per night for 3 nights March 15-18, two adults. Evidence shows Central Park West Hostel with nightly_price 83.0, stay_total 249.0. Provide short helpful answer, max 120 words. Also note warning about precincts with most reported incidents. The note says: \"Display this warning with the rankings\". So we should include a warning about reported incidents. Probably something like: \"Note: Precinct 24 is not among the 5 precincts with most reported incidents.\" Or \"Precinct 24 has reported incidents; this is not a measure of personal risk.\" Provide the recommendation.\n\nWe must not mention JSON, field names. Use plain words. Provide price per night and total. No tables.\n\nLet's craft answer: \"The cheapest option is Central Park West Hostel in Precinct 24 at $83 per night, total $249 for 3 nights. It fits your budget. Note: Precinct 24 is not in the five precincts with the most reported incidents; reported incidents are not a measure of personal risk.\"\n\nWord count: let's count. \"The cheapest option is Central Park West Hostel in Precinct 24 at $83 per night, total $249 for 3 nights. It fits your budget. Note: Precinct 24 is not in the five precincts with the most reported incidents; reported incidents are not a measure of personal risk.\" That's about 45 words. Good.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.13915037,
+   "prompt_tokens": 800,
+   "prompt_time": 0.038338815,
+   "completion_tokens": 380,
+   "completion_time": 0.792933684,
+   "total_tokens": 1180,
+   "total_time": 0.831272499,
+   "completion_tokens_details": {
+    "reasoning_tokens": 302
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_fe269835c7",
+  "x_groq": {
+   "id": "req_01m94v160redk8ddc14rnr1fgc",
+   "seed": 57399546
+  },
+  "service_tier": "on_demand"
+ }
+}

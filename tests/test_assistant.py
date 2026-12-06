@@ -106,3 +106,10 @@ def test_round_nested_evidence():
     import assistant as A
     assert A._round([{"a": 27.666666666667, "b": [60.354193548387, 3], "c": "x"}]) == \
         [{"a": 27.67, "b": [60.35, 3], "c": "x"}]
+
+
+def test_pretty_dates():
+    import assistant as A
+    assert A.pretty_dates("Precinct 116 opened on `2024-12-18`.") == "Precinct 116 opened on December 18, 2024."
+    assert A.pretty_dates("Check-in 2027‑03‑15, $120.") == "Check-in March 15, 2027, $120."
+    assert A.pretty_dates("Not a date 2027-13-40") == "Not a date 2027-13-40"

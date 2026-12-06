@@ -115,15 +115,15 @@ if "bot" not in st.session_state:
 
 
 def render_result(r):
-    st.markdown(r["text"])
+    st.markdown(A.pretty_dates(r["text"]))
     if r.get("action") == "answer":
         if r.get("summary_verified"):
             st.caption("Every number in this answer was checked against the results below.")
         elif r.get("summary_verified") is False:
             st.warning("The written summary failed the number check, so only the result "
                        "tables are shown.")
-    for n in r.get("notes") or []:
-        st.caption(n)
+    for n in dict.fromkeys(r.get("notes") or []):     # same note once
+        st.caption(A.pretty_dates(n))
     line = status_line(r.get("data_status"))
     if line:
         st.caption(line)

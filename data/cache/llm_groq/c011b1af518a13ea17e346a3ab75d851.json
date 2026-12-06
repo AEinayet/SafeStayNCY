@@ -1,0 +1,63 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: cheapest hotel on 12/18/2026, 3 adults , 4 nights , under 500$\nREQUEST DETAILS: {\"city\": null, \"check_in\": \"2026-12-18\", \"nights\": 4, \"guests\": 3, \"max_price_per_night\": 500, \"month\": 12, \"preferences\": [\"cheapest\"]}\nNOTES: [\"There are no saved hotel prices for these dates yet. Turn on Live hotel prices to fetch them (this takes about 2 minutes), or try other dates.\", \"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"search summary\", \"prices_checked\": 0, \"reason\": \"There are no saved hotel prices for these dates yet. Turn on Live hotel prices to fetch them (this takes about 2 minutes), or try other dates.\"}]\n\nYour previous answer failed the number check (numbers not in the data: 18, 2026). Rewrite it using ONLY numbers copied exactly from the data above, each next to the item it belongs to. Do not compute new numbers."
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:55:17.446504+00:00",
+ "response": {
+  "id": "chatcmpl-dbcd9630-189c-4470-8397-21cc1543bc9c",
+  "object": "chat.completion",
+  "created": 1796532916,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "We have no saved rates for your stay; 0 prices were checked. To see options, turn on Live hotel prices (it takes about 2 minutes) or try different dates. Note: Precinct 116 opened on 2024-12-18; boundary changes also affect precincts 105 and 113.",
+     "reasoning": "We need to respond with short helpful answer (max 120 words) using only numbers from evidence. Evidence contains numbers: \"0\" (prices_checked), maybe also dates? The evidence text includes \"2024-12-18\", \"2025\"? Actually: \"Precinct 116 opened on 2024-12-18.\" Also \"2026-12-18\" appears in user request but not in evidence. We cannot use numbers not in evidence. So we can only use numbers from evidence: 0, 2024-12-18, 116, 105, 113? The evidence includes \"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113.\" So numbers: 116, 2024-12-18, 105, 113, 0. Also maybe \"12\" month? Not in evidence. So we must not include numbers like 500, 3, 4, 12, 2026. So we need to say there are no saved hotel prices for these dates yet. Suggest turning on live prices or try other dates. Use numbers from evidence: 0 (prices_checked). Also mention precinct numbers? Not needed. Provide suggestion. Must not include any numbers not in evidence. So we cannot mention \"500\". We can say \"under your budget\". But we cannot mention the budget amount. That's okay. Provide answer: \"No saved prices; 0 prices checked. Turn on live hotel prices (takes about 2 minutes) or choose different dates.\" Use numbers: 0. Also maybe mention precinct 116? Not needed. But we can include it as part of warning? The note says display warning with rankings. But we can mention precinct 116 opened on 2024-12-18. That's allowed because number appears. Provide short answer.\n\nMake sure numbers are exactly as in evidence: \"0\", \"2024-12-18\", \"116\", \"105\", \"113\". Use them appropriately.\n\nLet's craft: \"We have no saved rates for your stay; 0 prices were checked. To get options, turn on Live hotel prices (about 2 minutes) or pick other dates. Note: Precinct 116 opened on 2024-12-18; boundary changes also affect precincts 105 and 113.\" That's within 120 words. Ensure no other numbers. No mention of 500, 3, 4, 12, 2026. Good."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.076909895,
+   "prompt_tokens": 547,
+   "prompt_time": 0.012585161,
+   "completion_tokens": 615,
+   "completion_time": 1.727380578,
+   "total_tokens": 1162,
+   "total_time": 1.739965739,
+   "prompt_tokens_details": {
+    "cached_tokens": 256
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 536
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c868cf1eaa",
+  "x_groq": {
+   "id": "req_01m94v9jwhewn978vcbcvy3e0w",
+   "seed": 731052673
+  },
+  "service_tier": "on_demand"
+ }
+}

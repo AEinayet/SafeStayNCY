@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: What best time to visit new york?\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": null, \"nights\": null, \"guests\": null, \"max_price_per_night\": null, \"month\": null, \"preferences\": []}\nNOTES: []\nEVIDENCE: [{\"month\": 9, \"avg_temperature_f\": 69.44, \"temperature_days\": 150, \"avg_incidents\": 46663.0, \"distance_from_70_f\": 0.56, \"temperature_penalty\": 0.0, \"incident_penalty\": 0.71, \"combined_score\": 0.36, \"rank\": 1, \"month_name\": \"September\", \"recommended\": true}, {\"month\": 6, \"avg_temperature_f\": 70.45, \"temperature_days\": 150, \"avg_incidents\": 48319.33, \"distance_from_70_f\": 0.45, \"temperature_penalty\": 0.0, \"incident_penalty\": 0.9, \"combined_score\": 0.45, \"rank\": 2, \"month_name\": \"June\", \"recommended\": true}, {\"month\": 2, \"avg_temperature_f\": 37.07, \"temperature_days\": 142, \"avg_incidents\": 40424.33, \"distance_from_70_f\": 32.93, \"temperature_penalty\": 0.98, \"incident_penalty\": 0.0, \"combined_score\": 0.49, \"rank\": 3, \"month_name\": \"February\", \"recommended\": true}, {\"month\": 4, \"avg_temperature_f\": 51.34, \"temperature_days\": 150, \"avg_incidents\": 44238.0, \"distance_from_70_f\": 18.66, \"temperature_penalty\": 0.55, \"incident_penalty\": 0.44, \"combined_score\": 0.49, \"rank\": 4, \"month_name\": \"April\", \"recommended\": false}, {\"month\": 8, \"avg_temperature_f\": 75.77, \"temperature_days\": 155, \"avg_incidents\": 48561.33, \"distance_from_70_f\": 5.77, \"temperature_penalty\": 0.16, \"incident_penalty\": 0.93, \"combined_score\": 0.55, \"rank\": 5, \"month_name\": \"August\", \"recommended\": false}, {\"month\": 5, \"avg_temperature_f\": 60.35, \"temperature_days\": 155, \"avg_incidents\": 48386.33, \"distance_from_70_f\": 9.65, \"temperature_penalty\": 0.28, \"incident_penalty\": 0.91, \"combined_score\": 0.59, \"rank\": 6, \"month_name\": \"May\", \"recommended\": false}, {\"month\": 7, \"avg_temperature_f\": 77.38, \"temperature_days\": 155, \"avg_incidents\": 49155.0, \"distance_from_70_f\": 7.38, \"temperature_penalty\": 0.21, \"incident_penalty\": 1.0, \"combined_score\": 0.6, \"rank\": 7, \"month_name\": \"July\", \"recommended\": false}, {\"month\": 11, \"avg_temperature_f\": 49.42, \"temperature_days\": 150, \"avg_incidents\": 45711.33, \"distance_from_70_f\": 20.58, \"temperature_penalty\": 0.61, \"incident_penalty\": 0.61, \"combined_score\": 0.61, \"rank\": 8, \"month_name\": \"November\", \"recommended\": false}, {\"month\": 10, \"avg_temperature_f\": 59.81, \"temperature_days\": 155, \"avg_incidents\": 48711.0, \"distance_from_70_f\": 10.19, \"temperature_penalty\": 0.29, \"incident_penalty\": 0.95, \"combined_score\": 0.62, \"rank\": 9, \"month_name\": \"October\", \"recommended\": false}, {\"month\": 12, \"avg_temperature_f\": 40.51, \"temperature_days\": 155, \"avg_incidents\": 44058.67, \"distance_from_70_f\": 29.49, \"temperature_penalty\": 0.88, \"incident_penalty\": 0.42, \"combined_score\": 0.65, \"rank\": 10, \"month_name\": \"December\", \"recommended\": false}, {\"month\": 3, \"avg_temperature_f\": 44.29, \"temperature_days\": 155, \"avg_incidents\": 45200.0, \"distance_from_70_f\": 25.71, \"temperature_penalty\": 0.76, \"incident_penalty\": 0.55, \"combined_score\": 0.66, \"rank\": 11, \"month_name\": \"March\", \"recommended\": false}, {\"month\": 1, \"avg_temperature_f\": 36.46, \"temperature_days\": 155, \"avg_incidents\": 43465.67, \"distance_from_70_f\": 33.54, \"temperature_penalty\": 1.0, \"incident_penalty\": 0.35, \"combined_score\": 0.67, \"rank\": 12, \"month_name\": \"January\", \"recommended\": false}]"
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:48:22.365038+00:00",
+ "response": {
+  "id": "chatcmpl-f6ea5f68-ea38-455a-bccf-83f9d8c06ffa",
+  "object": "chat.completion",
+  "created": 1796532501,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "The top recommended times are:\n\n- **September** – average temperature 69.44 °F, reported incidents 46663.0.  \n- **June** – average temperature 70.45 °F, reported incidents 48319.33.  \n- **February** – average temperature 37.07 °F, reported incidents 40424.33.  \n\nThese months score highest for a comfortable climate and lower incident counts.",
+     "reasoning": "We need to answer best time to visit NYC. Use evidence. Recommended months: September (rank1), June (rank2), February (rank3). Provide average temperature and reported incidents. Must say \"reported incidents\". Provide short answer <=120 words. No tables. Use plain text. Include numbers exactly as in evidence. So:\n\n- September: avg temp 69.44°F, reported incidents 46663.0\n- June: avg temp 70.45°F, reported incidents 48319.33\n- February: avg temp 37.07°F, reported incidents 40424.33\n\nMention they are recommended. Keep under 120 words."
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.076790497,
+   "prompt_tokens": 1453,
+   "prompt_time": 0.060456881,
+   "completion_tokens": 233,
+   "completion_time": 0.482475635,
+   "total_tokens": 1686,
+   "total_time": 0.542932516,
+   "completion_tokens_details": {
+    "reasoning_tokens": 136
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c868cf1eaa",
+  "x_groq": {
+   "id": "req_01m94twyp5e1zab2sdpy5t20jr",
+   "seed": 84751756
+  },
+  "service_tier": "on_demand"
+ }
+}

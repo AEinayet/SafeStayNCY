@@ -1,0 +1,21 @@
+{
+ "endpoint": "rates",
+ "params": {
+  "hotel_key": "g60763-d99327",
+  "chk_in": "2027-07-08",
+  "chk_out": "2027-07-11",
+  "adults": 2
+ },
+ "url": "https://data.xotelo.com/api/rates?hotel_key=g60763-d99327&chk_in=2027-07-08&chk_out=2027-07-11&adults=2",
+ "retrieved_utc": "2026-12-06T04:45:52.621336+00:00",
+ "response": {
+  "error": null,
+  "result": {
+   "chk_in": "2027-07-08",
+   "chk_out": "2027-07-11",
+   "currency": "USD",
+   "rates": []
+  },
+  "timestamp": 1796532344911
+ }
+}

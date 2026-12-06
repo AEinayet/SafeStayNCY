@@ -1,0 +1,60 @@
+{
+ "service": "llm_groq",
+ "request": {
+  "method": "POST",
+  "url": "https://api.groq.com/openai/v1/chat/completions",
+  "params": null,
+  "body": {
+   "model": "openai/gpt-oss-120b",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are SafeStay, a New York City trip assistant. Write a short, helpful answer (at most 120 words) to the user's request using ONLY the EVIDENCE JSON.\nRules:\n- Copy every number exactly as it appears in the evidence, next to the item it belongs to. Do not calculate new numbers, totals, differences or percentages.\n- Write numbers as digits. Prices are USD per night before taxes and fees unless the evidence says otherwise.\n- Say \"reported incidents\", never \"dangerous\" or \"safe areas\". Incident counts are not a measure of personal risk.\n- SafeStay compares prices; it never books or takes payment.\n- If the evidence is empty or says nothing matches, say so plainly and suggest one change (e.g. a higher budget).\n- Plain text or a short list. No tables. Do not mention JSON or \"evidence\", and write plain words instead of field names (say \"per night\", not \"nightly_price\")."
+    },
+    {
+     "role": "user",
+     "content": "USER REQUEST: 3 nights, 2 people, $180 max per night.\nREQUEST DETAILS: {\"city\": \"New York\", \"check_in\": \"2027-05-20\", \"nights\": 3, \"guests\": 2, \"max_price_per_night\": 180, \"month\": 5, \"preferences\": []}\nNOTES: [\"Precinct 116 opened on 2024-12-18. Its low historical counts and large seasonal ratio are not evidence of safety or a recurring seasonal pattern. Boundary changes also affect precincts 105 and 113. Display this warning with the rankings.\"]\nEVIDENCE: [{\"role\": \"cheapest within budget\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 134.0, \"stay_total\": 402.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 134; Vio.com: 160; Booking.com: 174; Official Site: 184\", \"currency\": \"USD\", \"check_in\": \"2027-05-20\", \"check_out\": \"2027-05-23\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"1 d 2 h\"}, {\"role\": \"cheapest within budget outside the 5 precincts with most reported incidents\", \"name\": \"West Side YMCA\", \"area_id\": \"20\", \"neighbourhood\": \"Precinct 20\", \"nightly_price\": 134.0, \"stay_total\": 402.0, \"cheapest_provider\": \"Agoda.com\", \"prices_by_site\": \"Agoda.com: 134; Vio.com: 160; Booking.com: 174; Official Site: 184\", \"currency\": \"USD\", \"check_in\": \"2027-05-20\", \"check_out\": \"2027-05-23\", \"nights\": 3, \"guests\": 2, \"price_source\": \"cache\", \"cache_age\": \"1 d 2 h\"}, {\"role\": \"search summary\", \"hotels_within_budget\": 1, \"budget_per_night\": 180, \"currency\": \"USD\", \"taxes_fees\": \"not included\", \"oldest_cache_age\": \"1 d 2 h\"}]\n\nYour previous answer failed the number check (numbers not in the data: 23, 2027). Rewrite it using ONLY numbers copied exactly from the data above, each next to the item it belongs to. Do not compute new numbers."
+    }
+   ],
+   "temperature": 0
+  }
+ },
+ "retrieved_utc": "2026-12-06T04:56:22.354600+00:00",
+ "response": {
+  "id": "chatcmpl-aa03eeb5-9de5-482e-87ef-3c43d454c0c1",
+  "object": "chat.completion",
+  "created": 1796532981,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "West Side YMCA in Precinct 20 is available. It costs **134.0** per night (Agoda.com) for **3** nights, total **402.0**, for **2** guests—well under your **180** limit.  \n\n*Note: Precinct rankings based on reported incidents are not a measure of personal risk.*",
+     "reasoning": "We need to produce short answer <=120 words, using only numbers from evidence, copied exactly, next to the item. Evidence includes numbers: nightly_price 134.0, stay_total 402.0, prices_by_site includes 134, 160, 174, 184. budget_per_night 180. nights 3, guests 2. Also check_in date 2027-05-20, check_out 2027-05-23, but dates are not numbers? They contain numbers but they are dates; the instruction says copy every number exactly as it appears. Dates contain numbers separated by hyphens; likely we should not include them as they are not requested. The user request: 3 nights, 2 people, $180 max per night. We need to suggest accommodation within budget. Evidence says only one hotel: West Side YMCA, nightly 134.0, total 402.0, within budget. Provide that. Must not compute new numbers; we can state nightly price 134.0, total 402.0, fits budget 180. Use numbers as they appear.\n\nWe must not mention JSON or field names. Use plain words: \"West Side YMCA in Precinct 20 costs 134.0 per night (Agoda.com) for 3 nights, total 402.0, for 2 guests, within your 180 limit.\" Ensure numbers are exactly as in evidence: 134.0, 3, 2, 180, 402.0. Also maybe mention other site prices: 160, 174, 184 but not necessary. Keep under 120 words.\n\nAlso note the warning about precincts with most reported incidents. The note says display warning with rankings. We need to include warning: \"Precinct rankings based on reported incidents are not a measure of personal risk.\" Something like that. Provide warning.\n\nLet's craft answer ~70 words.\n\n"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.223125324,
+   "prompt_tokens": 835,
+   "prompt_time": 0.043620445,
+   "completion_tokens": 472,
+   "completion_time": 0.98413956,
+   "total_tokens": 1307,
+   "total_time": 1.027760005,
+   "completion_tokens_details": {
+    "reasoning_tokens": 393
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c3da0d4bb9",
+  "x_groq": {
+   "id": "req_01m94vbjs3et7bv8qd4pswg7hz",
+   "seed": 546762917
+  },
+  "service_tier": "on_demand"
+ }
+}
